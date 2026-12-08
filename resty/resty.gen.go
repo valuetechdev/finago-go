@@ -54,15 +54,18 @@ func (e BadRequestErrorErrorName) Valid() bool {
 
 // Defines values for BadRequestErrorErrorPayloadErrorsType.
 const (
-	DepartmentMissing BadRequestErrorErrorPayloadErrorsType = "DepartmentMissing"
-	NoLines           BadRequestErrorErrorPayloadErrorsType = "NoLines"
-	ProjectMissing    BadRequestErrorErrorPayloadErrorsType = "ProjectMissing"
+	DepartmentMissing        BadRequestErrorErrorPayloadErrorsType = "DepartmentMissing"
+	InvalidOrMissingProperty BadRequestErrorErrorPayloadErrorsType = "InvalidOrMissingProperty"
+	NoLines                  BadRequestErrorErrorPayloadErrorsType = "NoLines"
+	ProjectMissing           BadRequestErrorErrorPayloadErrorsType = "ProjectMissing"
 )
 
 // Valid indicates whether the value is a known member of the BadRequestErrorErrorPayloadErrorsType enum.
 func (e BadRequestErrorErrorPayloadErrorsType) Valid() bool {
 	switch e {
 	case DepartmentMissing:
+		return true
+	case InvalidOrMissingProperty:
 		return true
 	case NoLines:
 		return true
@@ -207,31 +210,31 @@ func (e CustomerBankAccountType) Valid() bool {
 
 // Defines values for DistributionMethod.
 const (
-	Efakturadistribution DistributionMethod = "efakturadistribution"
-	Ehfdistribution      DistributionMethod = "ehfdistribution"
-	Emaildistribution    DistributionMethod = "emaildistribution"
-	Empty                DistributionMethod = ""
-	Manualdistribution   DistributionMethod = "manualdistribution"
-	Postaldistribution   DistributionMethod = "postaldistribution"
-	Printdistribution    DistributionMethod = "printdistribution"
+	DistributionMethodEfakturadistribution DistributionMethod = "efakturadistribution"
+	DistributionMethodEhfdistribution      DistributionMethod = "ehfdistribution"
+	DistributionMethodEmaildistribution    DistributionMethod = "emaildistribution"
+	DistributionMethodEmpty                DistributionMethod = ""
+	DistributionMethodManualdistribution   DistributionMethod = "manualdistribution"
+	DistributionMethodPostaldistribution   DistributionMethod = "postaldistribution"
+	DistributionMethodPrintdistribution    DistributionMethod = "printdistribution"
 )
 
 // Valid indicates whether the value is a known member of the DistributionMethod enum.
 func (e DistributionMethod) Valid() bool {
 	switch e {
-	case Efakturadistribution:
+	case DistributionMethodEfakturadistribution:
 		return true
-	case Ehfdistribution:
+	case DistributionMethodEhfdistribution:
 		return true
-	case Emaildistribution:
+	case DistributionMethodEmaildistribution:
 		return true
-	case Empty:
+	case DistributionMethodEmpty:
 		return true
-	case Manualdistribution:
+	case DistributionMethodManualdistribution:
 		return true
-	case Postaldistribution:
+	case DistributionMethodPostaldistribution:
 		return true
-	case Printdistribution:
+	case DistributionMethodPrintdistribution:
 		return true
 	default:
 		return false
@@ -460,6 +463,159 @@ func (e ValidationErrorErrorName) Valid() bool {
 	}
 }
 
+// Defines values for VoucherDocumentType.
+const (
+	BankStatement      VoucherDocumentType = "BankStatement"
+	Expense            VoucherDocumentType = "Expense"
+	IncomingCreditNote VoucherDocumentType = "IncomingCreditNote"
+	IncomingInvoice    VoucherDocumentType = "IncomingInvoice"
+	Misc               VoucherDocumentType = "Misc"
+	OutgoingCreditNote VoucherDocumentType = "OutgoingCreditNote"
+	OutgoingInvoice    VoucherDocumentType = "OutgoingInvoice"
+	Receipt            VoucherDocumentType = "Receipt"
+)
+
+// Valid indicates whether the value is a known member of the VoucherDocumentType enum.
+func (e VoucherDocumentType) Valid() bool {
+	switch e {
+	case BankStatement:
+		return true
+	case Expense:
+		return true
+	case IncomingCreditNote:
+		return true
+	case IncomingInvoice:
+		return true
+	case Misc:
+		return true
+	case OutgoingCreditNote:
+		return true
+	case OutgoingInvoice:
+		return true
+	case Receipt:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoucherSourceEhfType.
+const (
+	Ehf VoucherSourceEhfType = "Ehf"
+)
+
+// Valid indicates whether the value is a known member of the VoucherSourceEhfType enum.
+func (e VoucherSourceEhfType) Valid() bool {
+	switch e {
+	case Ehf:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoucherSourceEmailType.
+const (
+	Email VoucherSourceEmailType = "Email"
+)
+
+// Valid indicates whether the value is a known member of the VoucherSourceEmailType enum.
+func (e VoucherSourceEmailType) Valid() bool {
+	switch e {
+	case Email:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoucherSourceIntegrationType.
+const (
+	Integration VoucherSourceIntegrationType = "Integration"
+)
+
+// Valid indicates whether the value is a known member of the VoucherSourceIntegrationType enum.
+func (e VoucherSourceIntegrationType) Valid() bool {
+	switch e {
+	case Integration:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoucherSourceLegacyType.
+const (
+	Legacy VoucherSourceLegacyType = "Legacy"
+)
+
+// Valid indicates whether the value is a known member of the VoucherSourceLegacyType enum.
+func (e VoucherSourceLegacyType) Valid() bool {
+	switch e {
+	case Legacy:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoucherSourceUploadedByUserType.
+const (
+	UploadedByUser VoucherSourceUploadedByUserType = "UploadedByUser"
+)
+
+// Valid indicates whether the value is a known member of the VoucherSourceUploadedByUserType enum.
+func (e VoucherSourceUploadedByUserType) Valid() bool {
+	switch e {
+	case UploadedByUser:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for VoucherStatus.
+const (
+	VoucherStatusAwaitingApproval VoucherStatus = "AwaitingApproval"
+	VoucherStatusAwaitingReview   VoucherStatus = "AwaitingReview"
+	VoucherStatusDeclined         VoucherStatus = "Declined"
+	VoucherStatusEmpty            VoucherStatus = "Empty"
+	VoucherStatusInProgress       VoucherStatus = "InProgress"
+	VoucherStatusNotProcessed     VoucherStatus = "NotProcessed"
+	VoucherStatusOnHold           VoucherStatus = "OnHold"
+	VoucherStatusPosted           VoucherStatus = "Posted"
+	VoucherStatusPostingFailed    VoucherStatus = "PostingFailed"
+	VoucherStatusPostingPending   VoucherStatus = "PostingPending"
+)
+
+// Valid indicates whether the value is a known member of the VoucherStatus enum.
+func (e VoucherStatus) Valid() bool {
+	switch e {
+	case VoucherStatusAwaitingApproval:
+		return true
+	case VoucherStatusAwaitingReview:
+		return true
+	case VoucherStatusDeclined:
+		return true
+	case VoucherStatusEmpty:
+		return true
+	case VoucherStatusInProgress:
+		return true
+	case VoucherStatusNotProcessed:
+		return true
+	case VoucherStatusOnHold:
+		return true
+	case VoucherStatusPosted:
+		return true
+	case VoucherStatusPostingFailed:
+		return true
+	case VoucherStatusPostingPending:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for GetFiscalperiodsParamsType.
 const (
 	GetFiscalperiodsParamsTypeAll    GetFiscalperiodsParamsType = "All"
@@ -649,6 +805,22 @@ type AmountElement struct {
 	//
 	// Example: 50000
 	Opening *float32 `json:"opening,omitempty"`
+}
+
+// ApplicationClientModel defines model for ApplicationClientModel.
+type ApplicationClientModel struct {
+	// ConsentedAt The point in time the organization granted the application access.
+	//
+	// Example: 2026-01-15T09:30:00Z
+	ConsentedAt *time.Time `json:"consentedAt,omitempty"`
+
+	// Consents The consents the organization has granted the application.
+	Consents *[]ConsentModel `json:"consents,omitempty"`
+
+	// OrganizationId The identifier for the organization that granted the application access.
+	//
+	// Example: 12345
+	OrganizationId *int64 `json:"organizationId,omitempty"`
 }
 
 // BadRequestError defines model for BadRequestError.
@@ -1363,6 +1535,11 @@ type CompanyCustomerPostRequest struct {
 	// Name A human-readable name or label for a customer, making it easily identifiable to users.
 	Name string `json:"name"`
 
+	// Note A free-text note about the customer.
+	//
+	// Example: Prefers to be contacted by email.
+	Note *string `json:"note,omitempty"`
+
 	// OrganizationNumber The organization number issued by authorities, like a VAT number, of the customer.
 	//
 	// Example: 123456789
@@ -1376,6 +1553,17 @@ type CompanyCustomerPostRequest struct {
 
 // CompanyCustomerPostRequestIsCompany Discriminator flag set to true - indicating that the customer is a company.
 type CompanyCustomerPostRequestIsCompany bool
+
+// ConsentModel defines model for ConsentModel.
+type ConsentModel struct {
+	// Audience The API the consent applies to.
+	//
+	// Example: https://api.24sevenoffice.com
+	Audience *string `json:"audience,omitempty"`
+
+	// Scopes The scopes granted for the audience.
+	Scopes *[]string `json:"scopes,omitempty"`
+}
 
 // CreatedAt A timestamp for when a record was created, in ISO 8601 format.
 //
@@ -1464,7 +1652,8 @@ type Customer struct {
 
 // CustomerBankAccount defines model for CustomerBankAccount.
 type CustomerBankAccount struct {
-	// Address Bank address
+	// Address Bank address (No longer in use. Address is fetched from the CRM customer directly - see https://finago.no/support/hybrid-adresse-ved-betaling-erstatter-ustrukturert-adresse)
+	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 	Address *string `json:"address,omitempty"`
 
 	// Bic Bank Identifier Code (SWIFT code)
@@ -1519,6 +1708,11 @@ type CustomerPatchRequest struct {
 	//
 	// Example: ABC Corporation
 	Name *string `json:"name,omitempty"`
+
+	// Note A free-text note about the customer.
+	//
+	// Example: Prefers to be contacted by email.
+	Note *string `json:"note,omitempty"`
 
 	// OrganizationNumber The organization number issued by authorities, like a VAT number, of the customer if the customer is a company.
 	//
@@ -1587,6 +1781,11 @@ type CustomerProperties struct {
 	// Example: ABC Corporation
 	Name *string `json:"name,omitempty"`
 
+	// Note A free-text note about the customer.
+	//
+	// Example: Prefers to be contacted by email.
+	Note *string `json:"note,omitempty"`
+
 	// OrganizationNumber The organization number issued by authorities, like a VAT number, of the customer if the customer is a company.
 	//
 	// Example: 123456789
@@ -1631,6 +1830,11 @@ type CustomerSharedProperties struct {
 	//
 	// Example: +47-98765432
 	MobilePhone *string `json:"mobilePhone,omitempty"`
+
+	// Note A free-text note about the customer.
+	//
+	// Example: Prefers to be contacted by email.
+	Note *string `json:"note,omitempty"`
 
 	// Phone A phone number for contacting the customer.
 	//
@@ -1808,6 +2012,11 @@ type DocumentInfo struct {
 
 	// Pages List of pages in the document, if available. This may be used to display document content in client applications.
 	Pages *[]DocumentPageInfo `json:"pages,omitempty"`
+
+	// RawFileUrls List of URLs to download the raw files associated with the document, if available. This is typically the XML-file carrying the EHF-format of the invoice received through PEPPOL.
+	//
+	// Example: ["https://attachment.api.24sevenoffice.com/raw/abc123?signature=xyz"]
+	RawFileUrls *[]string `json:"rawFileUrls,omitempty"`
 }
 
 // DocumentPageInfo defines model for DocumentPageInfo.
@@ -1912,6 +2121,14 @@ type FixedDateTerms struct {
 
 // FixedDateTermsType defines model for FixedDateTerms.Type.
 type FixedDateTermsType string
+
+// GatewayIdempotencyError defines model for GatewayIdempotencyError.
+type GatewayIdempotencyError struct {
+	Error struct {
+		Message string `json:"message"`
+		Name    string `json:"name"`
+	} `json:"error"`
+}
 
 // IdentifierModel defines model for IdentifierModel.
 type IdentifierModel struct {
@@ -2162,6 +2379,21 @@ type LineWithoutIdTaxDto struct {
 	Rate *float32 `json:"rate,omitempty"`
 }
 
+// Link Details of the link associated with the transaction line.
+//
+// If no link is set on the line, the line is treated as open.
+type Link struct {
+	// Id The unique identifier of the link.
+	//
+	// Example: 7306316
+	Id *int `json:"id,omitempty"`
+
+	// IsOpen Whether the link is open (`true`) or closed (`false`).
+	//
+	// Example: true
+	IsOpen *bool `json:"isOpen,omitempty"`
+}
+
 // ModifiedAt A timestamp for when one of the properties of a record was last modified, in ISO 8601 format.
 //
 // Example: 2023-12-31 18:00:00.000Z
@@ -2325,6 +2557,11 @@ type PersonCustomerPostRequest struct {
 	//
 	// Example: +47-98765432
 	MobilePhone *string `json:"mobilePhone,omitempty"`
+
+	// Note A free-text note about the customer.
+	//
+	// Example: Prefers to be contacted by email.
+	Note *string `json:"note,omitempty"`
 
 	// Person Email addresses for the customer.
 	Person FirstnameLastnameDto `json:"person"`
@@ -2860,7 +3097,12 @@ type SalesOrder struct {
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
 
-	// PaymentMethod Reference to the payment method used for the sales order. See GET /paymentmethods. Send with id set to null to remove the payment method from the sales order.
+	// PaymentDate The payment date for the sales order, if available. If set, the invoice is registered as paid in full in our system.
+	//
+	// Example: 2023-06-15
+	PaymentDate *openapi_types.Date `json:"paymentDate,omitempty"`
+
+	// PaymentMethod Reference to the payment method used for the sales order. Setting a payment method causes the invoice to be marked as paid, and the money booked to the account associated with the payment method (instead of accounts receivable). See `GET /paymentmethods`. Send with id set to null to remove the payment method from the sales order.
 	PaymentMethod *struct {
 		// Id Identifier of the payment method. (Set to null to remove the payment method from the sales order).
 		//
@@ -2892,6 +3134,45 @@ type SalesOrder struct {
 
 // SalesOrderAttachment Details of an attachment associated with a sales order.
 type SalesOrderAttachment struct {
+	// FileId The unique identifier for the file associated with the attachment.
+	//
+	// Example: file-1234567890
+	FileId *string `json:"fileId,omitempty"`
+
+	// FileName The name of the attached file.
+	//
+	// Example: attachment.pdf
+	FileName *string `json:"fileName,omitempty"`
+
+	// MediaType The media type (MIME type) of the attached file.
+	//
+	// Example: application/pdf
+	MediaType *string `json:"mediaType,omitempty"`
+
+	// OrderId The unique identifier for the sales order to which the attachment belongs.
+	//
+	// Example: 1234
+	OrderId *int `json:"orderId,omitempty"`
+
+	// Size The size of the attached file in bytes.
+	//
+	// Example: 2048000
+	Size *int64    `json:"size,omitempty"`
+	Tags *[]string `json:"tags,omitempty"`
+
+	// Timestamp A timestamp for when the attachment was created, in ISO 8601 format.
+	//
+	// Example: 2023-06-01T12:00:00Z
+	Timestamp *time.Time `json:"timestamp,omitempty"`
+}
+
+// SalesOrderAttachmentWithDownloadUrl defines model for SalesOrderAttachmentWithDownloadUrl.
+type SalesOrderAttachmentWithDownloadUrl struct {
+	// FileContentDownloadUrl A short-lived signed URL for downloading the attachment content. Omitted if a URL could not be generated.
+	//
+	// Example: https://files.example.com/attachment.pdf
+	FileContentDownloadUrl *string `json:"fileContentDownloadUrl,omitempty"`
+
 	// FileId The unique identifier for the file associated with the attachment.
 	//
 	// Example: file-1234567890
@@ -2969,7 +3250,7 @@ type SalesOrderBasic struct {
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
 
-	// PaymentMethod Reference to the payment method used for the sales order. See GET /paymentmethods. Send with id set to null to remove the payment method from the sales order.
+	// PaymentMethod Reference to the payment method used for the sales order. Setting a payment method causes the invoice to be marked as paid, and the money booked to the account associated with the payment method (instead of accounts receivable). See `GET /paymentmethods`. Send with id set to null to remove the payment method from the sales order.
 	PaymentMethod *struct {
 		// Id Identifier of the payment method. (Set to null to remove the payment method from the sales order).
 		//
@@ -3060,7 +3341,12 @@ type SalesOrderExtended struct {
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
 
-	// PaymentMethod Reference to the payment method used for the sales order. See GET /paymentmethods. Send with id set to null to remove the payment method from the sales order.
+	// PaymentDate The payment date for the sales order, if available. If set, the invoice is registered as paid in full in our system.
+	//
+	// Example: 2023-06-15
+	PaymentDate *openapi_types.Date `json:"paymentDate,omitempty"`
+
+	// PaymentMethod Reference to the payment method used for the sales order. Setting a payment method causes the invoice to be marked as paid, and the money booked to the account associated with the payment method (instead of accounts receivable). See `GET /paymentmethods`. Send with id set to null to remove the payment method from the sales order.
 	PaymentMethod *struct {
 		// Id Identifier of the payment method. (Set to null to remove the payment method from the sales order).
 		//
@@ -3141,7 +3427,7 @@ type SalesOrderRequestPatch struct {
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
 
-	// PaymentMethod Reference to the payment method used for the sales order. See GET /paymentmethods. Send with id set to null to remove the payment method from the sales order.
+	// PaymentMethod Reference to the payment method used for the sales order. Setting a payment method causes the invoice to be marked as paid, and the money booked to the account associated with the payment method (instead of accounts receivable). See `GET /paymentmethods`. Send with id set to null to remove the payment method from the sales order.
 	PaymentMethod *struct {
 		// Id Identifier of the payment method. (Set to null to remove the payment method from the sales order).
 		//
@@ -3268,7 +3554,7 @@ type SalesOrderRequestPost struct {
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
 
-	// PaymentMethod Reference to the payment method used for the sales order. See GET /paymentmethods. Send with id set to null to remove the payment method from the sales order.
+	// PaymentMethod Reference to the payment method used for the sales order. Setting a payment method causes the invoice to be marked as paid, and the money booked to the account associated with the payment method (instead of accounts receivable). See `GET /paymentmethods`. Send with id set to null to remove the payment method from the sales order.
 	PaymentMethod *struct {
 		// Id Identifier of the payment method. (Set to null to remove the payment method from the sales order).
 		//
@@ -3525,6 +3811,11 @@ type Transaction struct {
 	// Invoice Details of an invoice used within Finago Office.
 	Invoice *Invoice `json:"invoice,omitempty"`
 
+	// Link Details of the link associated with the transaction line.
+	//
+	// If no link is set on the line, the line is treated as open.
+	Link *Link `json:"link,omitempty"`
+
 	// ModifiedAt A timestamp for when one of the properties of a record was last modified, in ISO 8601 format.
 	//
 	// Example: 2023-12-31T18:00:00Z
@@ -3568,7 +3859,7 @@ type TransactionInput struct {
 	// Example: 2025-04-09
 	Date openapi_types.Date `json:"date"`
 
-	// DocumentId Optional identifier (Document number) for a document/attachment associated with this transaction.
+	// DocumentId Optional identifier (Document number) for a document/attachment associated with this transaction. Only documents uploaded by the same integration (using POST /fileUpload) are allowed.
 	//
 	// Example: 12345
 	DocumentId *int `json:"documentId,omitempty"`
@@ -3828,6 +4119,303 @@ type Voucher struct {
 	Number *int `json:"number,omitempty"`
 }
 
+// Voucher1 defines model for Voucher1.
+type Voucher1 struct {
+	// Amount The total amount of the voucher, in the currency specified by `currency`.
+	//
+	// Example: 1500
+	Amount *float32 `json:"amount,omitempty"`
+
+	// Comment Example: Invoice #12345
+	Comment *string `json:"comment,omitempty"`
+
+	// CreatedAt A timestamp for when the voucher was created, in ISO 8601 format.
+	//
+	// Example: 2025-04-09T08:00:00Z
+	CreatedAt *time.Time `json:"createdAt,omitempty"`
+
+	// Currency The currency of the voucher or transaction line. A voucher or line without an explicit currency is in the organization's base currency, and is returned with that currency code and rate 1. Omitted only if the organization's base currency cannot be determined.
+	Currency *VoucherCurrency `json:"currency,omitempty"`
+
+	// Customer The counterparty associated with the voucher, if applicable. This is the customer for outgoing documents, and the supplier for incoming documents (`documentType` `IncomingInvoice` or `IncomingCreditNote`).
+	Customer *VoucherCustomer `json:"customer,omitempty"`
+
+	// Dimensions A list of dimensions such as department or project.
+	Dimensions *[]VoucherDimension `json:"dimensions,omitempty"`
+
+	// DocumentId The document number associated with the transactions posted to the general ledger from this voucher. Present only when `status` is `Posted` and a document reference is available; otherwise this property is omitted. Use with `GET /documents/{documentId}` to retrieve the document. Its absence does not mean the voucher has no pages; use `GET /vouchers/{voucherId}/pages` to retrieve them regardless of posting status.
+	//
+	// Example: 12345
+	DocumentId *int64 `json:"documentId,omitempty"`
+
+	// DocumentType The type of source document the voucher originates from. Possible values are the following:
+	// - `IncomingInvoice`: An invoice received from a supplier.
+	// - `OutgoingInvoice`: An invoice issued to a customer.
+	// - `IncomingCreditNote`: A credit note received from a supplier.
+	// - `OutgoingCreditNote`: A credit note issued to a customer.
+	// - `Receipt`: A receipt (e.g. expense or till receipt).
+	// - `BankStatement`: A transaction imported from a bank statement.
+	// - `Expense`: An expense.
+	// - `Misc`: Any other document type.
+	//
+	//
+	// Example: IncomingInvoice
+	DocumentType *VoucherDocumentType `json:"documentType,omitempty"`
+
+	// Id A unique identifier for the voucher within Finago Office ERP modules.
+	//
+	// Example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	Id openapi_types.UUID `json:"id"`
+
+	// Invoice Details of the invoice associated with the voucher, if applicable.
+	Invoice *VoucherInvoice `json:"invoice,omitempty"`
+
+	// ModifiedAt A timestamp for when one of the properties of the voucher was last modified, in ISO 8601 format.
+	//
+	// Example: 2025-04-09T09:30:00Z
+	ModifiedAt *time.Time `json:"modifiedAt,omitempty"`
+
+	// OnHoldInfo Present when `status` is `OnHold`. Since a voucher can be put on hold from almost any status, this records what status it was held from and why.
+	OnHoldInfo *VoucherOnHoldInfo `json:"onHoldInfo,omitempty"`
+
+	// Source How the voucher was received or created. A discriminated union keyed on `type`, with additional properties depending on the value.
+	Source *VoucherSource `json:"source,omitempty"`
+
+	// Status Current status of the voucher. Possible values are the following:
+	// - `Empty`: The voucher has been created and is waiting for content to be filled in, typically via automated processing of an uploaded file.
+	// - `NotProcessed`: The voucher has been analysed but no action has been taken yet.
+	// - `InProgress`: The voucher is being worked on.
+	// - `AwaitingApproval`: The voucher is waiting for approval.
+	// - `AwaitingReview`: The voucher is waiting for review.
+	// - `Declined`: The voucher has been declined.
+	// - `OnHold`: The voucher has been put on hold. See `onHoldInfo` for the reason and the status it was held from.
+	// - `PostingPending`: The voucher is queued for posting to the general ledger.
+	// - `PostingFailed`: Posting the voucher to the general ledger failed.
+	// - `Posted`: The voucher has been posted to the general ledger.
+	//
+	// Note that the Finago Office user interface shows `AwaitingReview` and `PostingFailed` together as "Awaiting review", while the API keeps them as separate statuses.
+	//
+	//
+	// Example: Posted
+	Status VoucherStatus `json:"status"`
+
+	// TransactionDate The accounting date of the voucher.
+	//
+	// Example: 2025-04-09
+	TransactionDate *openapi_types.Date `json:"transactionDate,omitempty"`
+
+	// TransactionLines The individual transaction lines making up the voucher. The lines do not carry their own date, invoice details or dimensions; the voucher's `transactionDate`, `invoice` and `dimensions` apply to all lines.
+	TransactionLines *[]VoucherTransactionLine `json:"transactionLines,omitempty"`
+
+	// TransactionNumber The transaction number of the posted transaction in the general ledger, corresponding to `transaction.number` in `GET /transactionlines`, not the UUID `transaction.id`. Use the `transactionNumber` query parameter on that endpoint to find its lines. Only set when `status` is `Posted`.
+	//
+	// Example: 50123
+	TransactionNumber *int `json:"transactionNumber,omitempty"`
+
+	// TransactionTypeNumber The transaction type of the voucher. Affects the number-series used for the posted transaction. See `GET /transactiontypes` for a list of available types.
+	//
+	// Example: 1001
+	TransactionTypeNumber *int `json:"transactionTypeNumber,omitempty"`
+}
+
+// VoucherCurrency The currency of the voucher or transaction line. A voucher or line without an explicit currency is in the organization's base currency, and is returned with that currency code and rate 1. Omitted only if the organization's base currency cannot be determined.
+type VoucherCurrency struct {
+	// Code Example: NOK
+	Code string `json:"code"`
+
+	// Rate Example: 1
+	Rate float32 `json:"rate"`
+}
+
+// VoucherCustomer The counterparty associated with the voucher, if applicable. This is the customer for outgoing documents, and the supplier for incoming documents (`documentType` `IncomingInvoice` or `IncomingCreditNote`).
+type VoucherCustomer struct {
+	// Id The identifier of the customer or supplier.
+	//
+	// Example: 6001
+	Id *int `json:"id,omitempty"`
+
+	// Name The name of the customer or supplier.
+	//
+	// Example: Acme AS
+	Name *string `json:"name,omitempty"`
+}
+
+// VoucherDimension defines model for VoucherDimension.
+type VoucherDimension struct {
+	// DimensionType The unique identifier for the dimension within Finago Office ERP modules.
+	//
+	// Example: 1
+	DimensionType int `json:"dimensionType"`
+
+	// Name The display name associated with the value of the dimension.
+	//
+	// Example: Project with ID 13
+	Name string `json:"name"`
+
+	// Value The value (ie key) for the dimension.
+	//
+	// Example: 13
+	Value string `json:"value"`
+}
+
+// VoucherDocumentPage defines model for VoucherDocumentPage.
+type VoucherDocumentPage struct {
+	// PreviewUrl A pre-signed link to the full-size page preview image. It needs no authentication and returns the image directly. The image is a JPEG, but is served with the content type `application/octet-stream`. It expires after 15 minutes (the storage service then answers 403), re-fetch the pages to obtain a fresh one.
+	PreviewUrl string `json:"previewUrl"`
+
+	// SequenceNumber Example: 1
+	SequenceNumber int `json:"sequenceNumber"`
+
+	// ThumbnailUrl A pre-signed link to the page thumbnail image. It needs no authentication and returns the image directly. The image is a JPEG, but is served with the content type `application/octet-stream`. It expires after 15 minutes (the storage service then answers 403), re-fetch the pages to obtain a fresh one.
+	ThumbnailUrl string `json:"thumbnailUrl"`
+}
+
+// VoucherDocumentType The type of source document the voucher originates from. Possible values are the following:
+// - `IncomingInvoice`: An invoice received from a supplier.
+// - `OutgoingInvoice`: An invoice issued to a customer.
+// - `IncomingCreditNote`: A credit note received from a supplier.
+// - `OutgoingCreditNote`: A credit note issued to a customer.
+// - `Receipt`: A receipt (e.g. expense or till receipt).
+// - `BankStatement`: A transaction imported from a bank statement.
+// - `Expense`: An expense.
+// - `Misc`: Any other document type.
+//
+// Example: IncomingInvoice
+type VoucherDocumentType string
+
+// VoucherInvoice Details of the invoice associated with the voucher, if applicable.
+type VoucherInvoice struct {
+	// BankAccount Example: 1234.56.78901
+	BankAccount *string `json:"bankAccount,omitempty"`
+
+	// DueDate Example: 2025-05-05
+	DueDate *openapi_types.Date `json:"dueDate,omitempty"`
+
+	// Number Example: INV-12345
+	Number *string `json:"number,omitempty"`
+
+	// RemittanceReference Example: 1234567890
+	RemittanceReference *string `json:"remittanceReference,omitempty"`
+}
+
+// VoucherOnHoldInfo Present when `status` is `OnHold`. Since a voucher can be put on hold from almost any status, this records what status it was held from and why.
+type VoucherOnHoldInfo struct {
+	// HeldAt A timestamp for when the voucher was put on hold, in ISO 8601 format.
+	//
+	// Example: 2025-04-09T09:30:00Z
+	HeldAt time.Time `json:"heldAt"`
+
+	// HeldFromStatus The status the voucher was in when it was put on hold. Never `OnHold` itself.
+	//
+	// Example: AwaitingApproval
+	HeldFromStatus VoucherStatus `json:"heldFromStatus"`
+
+	// Reason Free-text reason for why the voucher was put on hold.
+	//
+	// Example: Waiting for clarification from supplier
+	Reason string `json:"reason"`
+}
+
+// VoucherSource How the voucher was received or created. A discriminated union keyed on `type`, with additional properties depending on the value.
+type VoucherSource struct {
+	union json.RawMessage
+}
+
+// VoucherSourceEhf defines model for VoucherSourceEhf.
+type VoucherSourceEhf struct {
+	Type VoucherSourceEhfType `json:"type"`
+}
+
+// VoucherSourceEhfType defines model for VoucherSourceEhf.Type.
+type VoucherSourceEhfType string
+
+// VoucherSourceEmail defines model for VoucherSourceEmail.
+type VoucherSourceEmail struct {
+	Type VoucherSourceEmailType `json:"type"`
+}
+
+// VoucherSourceEmailType defines model for VoucherSourceEmail.Type.
+type VoucherSourceEmailType string
+
+// VoucherSourceIntegration defines model for VoucherSourceIntegration.
+type VoucherSourceIntegration struct {
+	// ApplicationId The Application ID of the integration that created the voucher.
+	//
+	// Example: a1B2c3D4e5F6g7H8i9J0k1L2m3N4o5P6
+	ApplicationId string `json:"applicationId"`
+
+	// ApplicationName Example: Acme Expense App
+	ApplicationName *string                      `json:"applicationName,omitempty"`
+	Type            VoucherSourceIntegrationType `json:"type"`
+}
+
+// VoucherSourceIntegrationType defines model for VoucherSourceIntegration.Type.
+type VoucherSourceIntegrationType string
+
+// VoucherSourceLegacy defines model for VoucherSourceLegacy.
+type VoucherSourceLegacy struct {
+	Type VoucherSourceLegacyType `json:"type"`
+}
+
+// VoucherSourceLegacyType defines model for VoucherSourceLegacy.Type.
+type VoucherSourceLegacyType string
+
+// VoucherSourceUploadedByUser The voucher was uploaded manually by a user.
+type VoucherSourceUploadedByUser struct {
+	Type VoucherSourceUploadedByUserType `json:"type"`
+
+	// UserId Example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+	UserId openapi_types.UUID `json:"userId"`
+
+	// UserName Example: Jane Doe
+	UserName *string `json:"userName,omitempty"`
+}
+
+// VoucherSourceUploadedByUserType defines model for VoucherSourceUploadedByUser.Type.
+type VoucherSourceUploadedByUserType string
+
+// VoucherStatus Current status of the voucher. Possible values are the following:
+// - `Empty`: The voucher has been created and is waiting for content to be filled in, typically via automated processing of an uploaded file.
+// - `NotProcessed`: The voucher has been analysed but no action has been taken yet.
+// - `InProgress`: The voucher is being worked on.
+// - `AwaitingApproval`: The voucher is waiting for approval.
+// - `AwaitingReview`: The voucher is waiting for review.
+// - `Declined`: The voucher has been declined.
+// - `OnHold`: The voucher has been put on hold. See `onHoldInfo` for the reason and the status it was held from.
+// - `PostingPending`: The voucher is queued for posting to the general ledger.
+// - `PostingFailed`: Posting the voucher to the general ledger failed.
+// - `Posted`: The voucher has been posted to the general ledger.
+//
+// Note that the Finago Office user interface shows `AwaitingReview` and `PostingFailed` together as "Awaiting review", while the API keeps them as separate statuses.
+//
+// Example: Posted
+type VoucherStatus string
+
+// VoucherTax The tax code applied to the transaction line. Only the tax code number is returned; see `GET /taxes` for its name and rate.
+type VoucherTax struct {
+	// Number The number of the tax code.
+	//
+	// Example: 1
+	Number *int `json:"number,omitempty"`
+}
+
+// VoucherTransactionLine A transaction line on the voucher. The date, invoice details and dimensions are not repeated per line; use `transactionDate`, `invoice` and `dimensions` of the voucher.
+type VoucherTransactionLine struct {
+	// AccountNumber Example: 1920
+	AccountNumber *int `json:"accountNumber,omitempty"`
+
+	// Amount Example: 1500
+	Amount  *float32 `json:"amount,omitempty"`
+	Comment *string  `json:"comment,omitempty"`
+
+	// Currency The currency of the voucher or transaction line. A voucher or line without an explicit currency is in the organization's base currency, and is returned with that currency code and rate 1. Omitted only if the organization's base currency cannot be determined.
+	Currency   *VoucherCurrency    `json:"currency,omitempty"`
+	PeriodDate *openapi_types.Date `json:"periodDate,omitempty"`
+
+	// Tax The tax code applied to the transaction line. Only the tax code number is returned; see `GET /taxes` for its name and rate.
+	Tax *VoucherTax `json:"tax,omitempty"`
+}
+
 // YourReferenceContactPersonDto Details of the contact person at the customer side who is the sales order's point of contact at the customer
 type YourReferenceContactPersonDto struct {
 	// Id Identifier of the contact person. Used for reference only, as the 'name'-property contains the actual name of the contact person.
@@ -3843,6 +4431,9 @@ type YourReferenceContactPersonDto struct {
 
 // CustomerId defines model for customerId.
 type CustomerId = int32
+
+// VoucherId defines model for voucherId.
+type VoucherId = openapi_types.UUID
 
 // GetAccountbalancesParams defines parameters for GetAccountbalances.
 type GetAccountbalancesParams struct {
@@ -3892,10 +4483,22 @@ type GetBankaccountsParams struct {
 	Before *openapi_types.Date `form:"before,omitempty" json:"before,omitempty"`
 }
 
+// PostBankaccountsParams defines parameters for PostBankaccounts.
+type PostBankaccountsParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // GetBankaccountsIdParams defines parameters for GetBankaccountsId.
 type GetBankaccountsIdParams struct {
 	// Before The date to get the balance from. The balance returned will be the last balance before this date. If omitted, the current date is used. The date format here is YYYY-MM-DD.
 	Before *openapi_types.Date `form:"before,omitempty" json:"before,omitempty"`
+}
+
+// PostBankaccountsIdBalancesParams defines parameters for PostBankaccountsIdBalances.
+type PostBankaccountsIdBalancesParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetBanktransactionsParams defines parameters for GetBanktransactions.
@@ -3914,6 +4517,12 @@ type GetBanktransactionsParams struct {
 
 	// Page Specify the page number to fetch, defaults to 1.
 	Page *int `form:"page,omitempty" json:"page,omitempty"`
+}
+
+// PostBanktransactionsParams defines parameters for PostBanktransactions.
+type PostBanktransactionsParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetCustomersParams defines parameters for GetCustomers.
@@ -3948,13 +4557,49 @@ type GetCustomersParams struct {
 	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
 }
 
+// CreateCustomerParams defines parameters for CreateCustomer.
+type CreateCustomerParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// DeleteCustomersCustomerIdParams defines parameters for DeleteCustomersCustomerId.
+type DeleteCustomersCustomerIdParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateCustomerParams defines parameters for UpdateCustomer.
+type UpdateCustomerParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// CreateCustomerBankAccountParams defines parameters for CreateCustomerBankAccount.
+type CreateCustomerBankAccountParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateCustomerBankAccountParams defines parameters for UpdateCustomerBankAccount.
+type UpdateCustomerBankAccountParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // GetDimensionsDimensionTypeElementsParams defines parameters for GetDimensionsDimensionTypeElements.
 type GetDimensionsDimensionTypeElementsParams struct {
-	// Limit The maximum number of elements to retrieve.
+	// Limit The maximum number of elements to retrieve. Omitted or empty values default to 50.
 	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
 
-	// ContinuationToken A token for continuing the retrieval of dimension elements. This is used for pagination and is prepopulated from the Link-header with rel=next from a previous request.
+	// ContinuationToken Use the continuation token from the Link header with rel=next from a previous request. Omitted or empty values start from the first page. Invalid tokens return HTTP 400.
 	ContinuationToken *string `form:"continuationToken,omitempty" json:"continuationToken,omitempty"`
+}
+
+// PostFileUploadParams defines parameters for PostFileUpload.
+type PostFileUploadParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetFiscalperiodsParams defines parameters for GetFiscalperiods.
@@ -4014,6 +4659,24 @@ type GetPricelistPricesParams struct {
 	ProductIds *string `form:"productIds,omitempty" json:"productIds,omitempty"`
 }
 
+// CreateCategoryParams defines parameters for CreateCategory.
+type CreateCategoryParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// DeleteCategoryParams defines parameters for DeleteCategory.
+type DeleteCategoryParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateCategoryParams defines parameters for UpdateCategory.
+type UpdateCategoryParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
 // GetProductsParams defines parameters for GetProducts.
 type GetProductsParams struct {
 	// Page Specify the page number to fetch, defaults to 1.
@@ -4033,6 +4696,57 @@ type GetProductsParams struct {
 
 	// ProductNumber Searches for product number.
 	ProductNumber *string `form:"productNumber,omitempty" json:"productNumber,omitempty"`
+
+	// Ean Filter products by their EAN. Will find match on both ean and eanAlternative.
+	Ean *string `form:"ean,omitempty" json:"ean,omitempty"`
+}
+
+// CreateProductParams defines parameters for CreateProduct.
+type CreateProductParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// DeleteProductParams defines parameters for DeleteProduct.
+type DeleteProductParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateProductParams defines parameters for UpdateProduct.
+type UpdateProductParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// DeleteProductDimensionParams defines parameters for DeleteProductDimension.
+type DeleteProductDimensionParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// UpdateProductDimensionParams defines parameters for UpdateProductDimension.
+type UpdateProductDimensionParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// GetProductSalesTypeOverridesParams defines parameters for GetProductSalesTypeOverrides.
+type GetProductSalesTypeOverridesParams struct {
+	// Resolved When true, return the account used for every sales type instead of only the overrides. The account is resolved from the override of the product, then the override of the product's category, then the default account of the sales type.
+	Resolved *bool `form:"resolved,omitempty" json:"resolved,omitempty"`
+}
+
+// DeleteProductSalesTypeOverrideParams defines parameters for DeleteProductSalesTypeOverride.
+type DeleteProductSalesTypeOverrideParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PutProductSalesTypeOverrideParams defines parameters for PutProductSalesTypeOverride.
+type PutProductSalesTypeOverrideParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
 }
 
 // GetSalesordersParams defines parameters for GetSalesorders.
@@ -4061,6 +4775,9 @@ type GetSalesordersParams struct {
 	// InvoiceNumber Filter sales orders by invoice number.
 	InvoiceNumber *string `form:"invoiceNumber,omitempty" json:"invoiceNumber,omitempty"`
 
+	// ReferenceNumber Filter sales orders by reference number.
+	ReferenceNumber *string `form:"referenceNumber,omitempty" json:"referenceNumber,omitempty"`
+
 	// CreatedFrom A start date-time to filter sales orders by creation time.
 	CreatedFrom *time.Time `form:"createdFrom,omitempty" json:"createdFrom,omitempty"`
 
@@ -4074,8 +4791,36 @@ type GetSalesordersParams struct {
 	ModifiedTo *time.Time `form:"modifiedTo,omitempty" json:"modifiedTo,omitempty"`
 }
 
+// PostSalesordersParams defines parameters for PostSalesorders.
+type PostSalesordersParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PostSalesorders400JSONResponseBody0 defines parameters for PostSalesorders.
+type PostSalesorders400JSONResponseBody0 struct {
+	union json.RawMessage
+}
+
 // PostSalesorders400JSONResponseBody defines parameters for PostSalesorders.
 type PostSalesorders400JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// DeleteSalesordersIdParams defines parameters for DeleteSalesordersId.
+type DeleteSalesordersIdParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PatchSalesordersIdParams defines parameters for PatchSalesordersId.
+type PatchSalesordersIdParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PatchSalesordersId400JSONResponseBody0 defines parameters for PatchSalesordersId.
+type PatchSalesordersId400JSONResponseBody0 struct {
 	union json.RawMessage
 }
 
@@ -4093,10 +4838,41 @@ type PostSalesordersIdAttachmentsParams struct {
 
 	// ContentType The Content-Type for the attachment
 	ContentType string `json:"Content-Type"`
+
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PostSalesordersIdLinesParams defines parameters for PostSalesordersIdLines.
+type PostSalesordersIdLinesParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PostSalesordersIdLines400JSONResponseBody0 defines parameters for PostSalesordersIdLines.
+type PostSalesordersIdLines400JSONResponseBody0 struct {
+	union json.RawMessage
 }
 
 // PostSalesordersIdLines400JSONResponseBody defines parameters for PostSalesordersIdLines.
 type PostSalesordersIdLines400JSONResponseBody struct {
+	union json.RawMessage
+}
+
+// DeleteSalesordersIdLinesLineIdParams defines parameters for DeleteSalesordersIdLinesLineId.
+type DeleteSalesordersIdLinesLineIdParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PatchSalesordersIdLinesLineIdParams defines parameters for PatchSalesordersIdLinesLineId.
+type PatchSalesordersIdLinesLineIdParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// PatchSalesordersIdLinesLineId400JSONResponseBody0 defines parameters for PatchSalesordersIdLinesLineId.
+type PatchSalesordersIdLinesLineId400JSONResponseBody0 struct {
 	union json.RawMessage
 }
 
@@ -4131,34 +4907,109 @@ type GetTransactionlinesParams struct {
 	TransactionId *openapi_types.UUID `form:"transactionId,omitempty" json:"transactionId,omitempty"`
 
 	// TransactionNumber Filter on the transaction number (returned as transaction.number).
-	TransactionNumber *int `form:"transactionNumber,omitempty" json:"transactionNumber,omitempty"`
+	TransactionNumber *int32 `form:"transactionNumber,omitempty" json:"transactionNumber,omitempty"`
 
 	// TransactionTypeId ID representing the type of transaction.
-	TransactionTypeId *int `form:"transactionTypeId,omitempty" json:"transactionTypeId,omitempty"`
+	TransactionTypeId *int32 `form:"transactionTypeId,omitempty" json:"transactionTypeId,omitempty"`
 
 	// CustomerId ID of the customer involved in the transaction.
-	CustomerId *int `form:"customerId,omitempty" json:"customerId,omitempty"`
+	CustomerId *int32 `form:"customerId,omitempty" json:"customerId,omitempty"`
 
 	// AccountId ID of the account involved in the transaction.
-	AccountId *int `form:"accountId,omitempty" json:"accountId,omitempty"`
+	AccountId *int32 `form:"accountId,omitempty" json:"accountId,omitempty"`
 
 	// AccountNumber The number of the account involved in the transaction.
-	AccountNumber *int `form:"accountNumber,omitempty" json:"accountNumber,omitempty"`
+	AccountNumber *int32 `form:"accountNumber,omitempty" json:"accountNumber,omitempty"`
+
+	// LinkId Filter by link ID associated with the transaction line.
+	LinkId *int32 `form:"linkId,omitempty" json:"linkId,omitempty"`
 
 	// InvoiceNumber The invoice number associated with the transaction.
 	InvoiceNumber *string `form:"invoiceNumber,omitempty" json:"invoiceNumber,omitempty"`
+
+	// InvoiceRemittanceReference The remittance reference (KID/OCR) of the invoice associated with the transaction.
+	InvoiceRemittanceReference *string `form:"invoiceRemittanceReference,omitempty" json:"invoiceRemittanceReference,omitempty"`
 
 	// CurrencyCode The currency code used in the transaction.
 	CurrencyCode *string `form:"currencyCode,omitempty" json:"currencyCode,omitempty"`
 
 	// Limit The maximum number of transactions to retrieve.
-	Limit *int `form:"limit,omitempty" json:"limit,omitempty"`
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
 
 	// IncludeDimensions Whether to include dimension information in the response.
 	IncludeDimensions *bool `form:"includeDimensions,omitempty" json:"includeDimensions,omitempty"`
 
 	// Page The page number of the results to retrieve.
-	Page *int `form:"page,omitempty" json:"page,omitempty"`
+	Page *int32 `form:"page,omitempty" json:"page,omitempty"`
+}
+
+// PostTransactionsParams defines parameters for PostTransactions.
+type PostTransactionsParams struct {
+	// IdempotencyKey Optional key scoped to your authenticated application, caller and company; reuse the same key and request to replay the saved response, including errors, for 24 hours. Serialize once and reuse the exact body: JSON whitespace or property-order changes cause 422; a new or omitted key may repeat the operation.
+	IdempotencyKey *string `json:"Idempotency-Key,omitempty"`
+}
+
+// GetVouchersParams defines parameters for GetVouchers.
+type GetVouchersParams struct {
+	// Limit Maximum number of vouchers to return per page.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// ContinuationToken The continuation token for paginated results. Used by the URL in the link-header when there are more results available.
+	ContinuationToken *string `form:"continuationToken,omitempty" json:"continuationToken,omitempty"`
+
+	// Status Filter vouchers by status.
+	Status *VoucherStatus `form:"status,omitempty" json:"status,omitempty"`
+
+	// DocumentType Filter vouchers by document type.
+	DocumentType *VoucherDocumentType `form:"documentType,omitempty" json:"documentType,omitempty"`
+
+	// TransactionTypeNumber Filter vouchers by transaction type. See `GET /transactiontypes` for a list of available types.
+	TransactionTypeNumber *int32 `form:"transactionTypeNumber,omitempty" json:"transactionTypeNumber,omitempty"`
+
+	// CustomerId Filter vouchers by the identifier of the associated customer or, for incoming invoices and credit notes, the supplier. See the `customer` property of the voucher.
+	CustomerId *int32 `form:"customerId,omitempty" json:"customerId,omitempty"`
+
+	// InvoiceNumber Filter vouchers by the associated invoice number.
+	InvoiceNumber *string `form:"invoiceNumber,omitempty" json:"invoiceNumber,omitempty"`
+
+	// InvoiceDueDateFrom Filter vouchers by the associated invoice due date (start range).
+	InvoiceDueDateFrom *openapi_types.Date `form:"invoiceDueDateFrom,omitempty" json:"invoiceDueDateFrom,omitempty"`
+
+	// InvoiceDueDateTo Filter vouchers by the associated invoice due date (end range).
+	InvoiceDueDateTo *openapi_types.Date `form:"invoiceDueDateTo,omitempty" json:"invoiceDueDateTo,omitempty"`
+
+	// CurrencyCode Filter vouchers by currency code. The organization's base currency also matches vouchers stored without an explicit currency, since those are returned with the base currency.
+	CurrencyCode *string `form:"currencyCode,omitempty" json:"currencyCode,omitempty"`
+
+	// Comment Filter vouchers by comment.
+	Comment *string `form:"comment,omitempty" json:"comment,omitempty"`
+
+	// TransactionDateFrom Only return vouchers with a `transactionDate` on or after this date.
+	TransactionDateFrom *openapi_types.Date `form:"transactionDateFrom,omitempty" json:"transactionDateFrom,omitempty"`
+
+	// TransactionDateTo Only return vouchers with a `transactionDate` on or before this date.
+	TransactionDateTo *openapi_types.Date `form:"transactionDateTo,omitempty" json:"transactionDateTo,omitempty"`
+
+	// CreatedFrom Only return vouchers with a `createdAt` on or after this timestamp.
+	CreatedFrom *time.Time `form:"createdFrom,omitempty" json:"createdFrom,omitempty"`
+
+	// CreatedTo Only return vouchers with a `createdAt` on or before this timestamp.
+	CreatedTo *time.Time `form:"createdTo,omitempty" json:"createdTo,omitempty"`
+
+	// ModifiedFrom Only return vouchers with a `modifiedAt` on or after this timestamp.
+	ModifiedFrom *time.Time `form:"modifiedFrom,omitempty" json:"modifiedFrom,omitempty"`
+
+	// ModifiedTo Only return vouchers with a `modifiedAt` on or before this timestamp. Useful together with `status` to find vouchers stuck without recent activity.
+	ModifiedTo *time.Time `form:"modifiedTo,omitempty" json:"modifiedTo,omitempty"`
+}
+
+// GetVouchersVoucherIdPagesParams defines parameters for GetVouchersVoucherIdPages.
+type GetVouchersVoucherIdPagesParams struct {
+	// Limit Maximum number of pages to return per request.
+	Limit *int32 `form:"limit,omitempty" json:"limit,omitempty"`
+
+	// ContinuationToken The continuation token for paginated results. Used by the URL in the link-header when there are more results available.
+	ContinuationToken *string `form:"continuationToken,omitempty" json:"continuationToken,omitempty"`
 }
 
 // PostBankaccountsJSONRequestBody defines body for PostBankaccounts for application/json ContentType.
@@ -4482,22 +5333,231 @@ func (t *PaymentTerms) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsBadRequestError returns the union data inside the PostSalesorders400JSONResponseBody as a BadRequestError
-func (t PostSalesorders400JSONResponseBody) AsBadRequestError() (BadRequestError, error) {
+// AsVoucherSourceEhf returns the union data inside the VoucherSource as a VoucherSourceEhf
+func (t VoucherSource) AsVoucherSourceEhf() (VoucherSourceEhf, error) {
+	var body VoucherSourceEhf
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoucherSourceEhf overwrites any union data inside the VoucherSource as the provided VoucherSourceEhf
+func (t *VoucherSource) FromVoucherSourceEhf(v VoucherSourceEhf) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Ehf"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoucherSourceEhf performs a merge with any union data inside the VoucherSource, using the provided VoucherSourceEhf
+func (t *VoucherSource) MergeVoucherSourceEhf(v VoucherSourceEhf) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Ehf"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoucherSourceEmail returns the union data inside the VoucherSource as a VoucherSourceEmail
+func (t VoucherSource) AsVoucherSourceEmail() (VoucherSourceEmail, error) {
+	var body VoucherSourceEmail
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoucherSourceEmail overwrites any union data inside the VoucherSource as the provided VoucherSourceEmail
+func (t *VoucherSource) FromVoucherSourceEmail(v VoucherSourceEmail) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Email"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoucherSourceEmail performs a merge with any union data inside the VoucherSource, using the provided VoucherSourceEmail
+func (t *VoucherSource) MergeVoucherSourceEmail(v VoucherSourceEmail) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Email"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoucherSourceLegacy returns the union data inside the VoucherSource as a VoucherSourceLegacy
+func (t VoucherSource) AsVoucherSourceLegacy() (VoucherSourceLegacy, error) {
+	var body VoucherSourceLegacy
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoucherSourceLegacy overwrites any union data inside the VoucherSource as the provided VoucherSourceLegacy
+func (t *VoucherSource) FromVoucherSourceLegacy(v VoucherSourceLegacy) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Legacy"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoucherSourceLegacy performs a merge with any union data inside the VoucherSource, using the provided VoucherSourceLegacy
+func (t *VoucherSource) MergeVoucherSourceLegacy(v VoucherSourceLegacy) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Legacy"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoucherSourceIntegration returns the union data inside the VoucherSource as a VoucherSourceIntegration
+func (t VoucherSource) AsVoucherSourceIntegration() (VoucherSourceIntegration, error) {
+	var body VoucherSourceIntegration
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoucherSourceIntegration overwrites any union data inside the VoucherSource as the provided VoucherSourceIntegration
+func (t *VoucherSource) FromVoucherSourceIntegration(v VoucherSourceIntegration) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Integration"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoucherSourceIntegration performs a merge with any union data inside the VoucherSource, using the provided VoucherSourceIntegration
+func (t *VoucherSource) MergeVoucherSourceIntegration(v VoucherSourceIntegration) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"Integration"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsVoucherSourceUploadedByUser returns the union data inside the VoucherSource as a VoucherSourceUploadedByUser
+func (t VoucherSource) AsVoucherSourceUploadedByUser() (VoucherSourceUploadedByUser, error) {
+	var body VoucherSourceUploadedByUser
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromVoucherSourceUploadedByUser overwrites any union data inside the VoucherSource as the provided VoucherSourceUploadedByUser
+func (t *VoucherSource) FromVoucherSourceUploadedByUser(v VoucherSourceUploadedByUser) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"UploadedByUser"}`))
+	t.union = b
+	return err
+}
+
+// MergeVoucherSourceUploadedByUser performs a merge with any union data inside the VoucherSource, using the provided VoucherSourceUploadedByUser
+func (t *VoucherSource) MergeVoucherSourceUploadedByUser(v VoucherSourceUploadedByUser) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	b, err = runtime.JSONMerge(b, []byte(`{"type":"UploadedByUser"}`))
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t VoucherSource) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t VoucherSource) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "Ehf":
+		return t.AsVoucherSourceEhf()
+	case "Email":
+		return t.AsVoucherSourceEmail()
+	case "Integration":
+		return t.AsVoucherSourceIntegration()
+	case "Legacy":
+		return t.AsVoucherSourceLegacy()
+	case "UploadedByUser":
+		return t.AsVoucherSourceUploadedByUser()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t VoucherSource) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *VoucherSource) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsBadRequestError returns the union data inside the PostSalesorders400JSONResponseBody0 as a BadRequestError
+func (t PostSalesorders400JSONResponseBody0) AsBadRequestError() (BadRequestError, error) {
 	var body BadRequestError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBadRequestError overwrites any union data inside the PostSalesorders400JSONResponseBody as the provided BadRequestError
-func (t *PostSalesorders400JSONResponseBody) FromBadRequestError(v BadRequestError) error {
+// FromBadRequestError overwrites any union data inside the PostSalesorders400JSONResponseBody0 as the provided BadRequestError
+func (t *PostSalesorders400JSONResponseBody0) FromBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBadRequestError performs a merge with any union data inside the PostSalesorders400JSONResponseBody, using the provided BadRequestError
-func (t *PostSalesorders400JSONResponseBody) MergeBadRequestError(v BadRequestError) error {
+// MergeBadRequestError performs a merge with any union data inside the PostSalesorders400JSONResponseBody0, using the provided BadRequestError
+func (t *PostSalesorders400JSONResponseBody0) MergeBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4508,22 +5568,84 @@ func (t *PostSalesorders400JSONResponseBody) MergeBadRequestError(v BadRequestEr
 	return err
 }
 
-// AsValidationError returns the union data inside the PostSalesorders400JSONResponseBody as a ValidationError
-func (t PostSalesorders400JSONResponseBody) AsValidationError() (ValidationError, error) {
+// AsValidationError returns the union data inside the PostSalesorders400JSONResponseBody0 as a ValidationError
+func (t PostSalesorders400JSONResponseBody0) AsValidationError() (ValidationError, error) {
 	var body ValidationError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromValidationError overwrites any union data inside the PostSalesorders400JSONResponseBody as the provided ValidationError
-func (t *PostSalesorders400JSONResponseBody) FromValidationError(v ValidationError) error {
+// FromValidationError overwrites any union data inside the PostSalesorders400JSONResponseBody0 as the provided ValidationError
+func (t *PostSalesorders400JSONResponseBody0) FromValidationError(v ValidationError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeValidationError performs a merge with any union data inside the PostSalesorders400JSONResponseBody, using the provided ValidationError
-func (t *PostSalesorders400JSONResponseBody) MergeValidationError(v ValidationError) error {
+// MergeValidationError performs a merge with any union data inside the PostSalesorders400JSONResponseBody0, using the provided ValidationError
+func (t *PostSalesorders400JSONResponseBody0) MergeValidationError(v ValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PostSalesorders400JSONResponseBody0) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PostSalesorders400JSONResponseBody0) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPostSalesorders400JSONResponseBody0 returns the union data inside the PostSalesorders400JSONResponseBody as a PostSalesorders400JSONResponseBody0
+func (t PostSalesorders400JSONResponseBody) AsPostSalesorders400JSONResponseBody0() (PostSalesorders400JSONResponseBody0, error) {
+	var body PostSalesorders400JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPostSalesorders400JSONResponseBody0 overwrites any union data inside the PostSalesorders400JSONResponseBody as the provided PostSalesorders400JSONResponseBody0
+func (t *PostSalesorders400JSONResponseBody) FromPostSalesorders400JSONResponseBody0(v PostSalesorders400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePostSalesorders400JSONResponseBody0 performs a merge with any union data inside the PostSalesorders400JSONResponseBody, using the provided PostSalesorders400JSONResponseBody0
+func (t *PostSalesorders400JSONResponseBody) MergePostSalesorders400JSONResponseBody0(v PostSalesorders400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGatewayIdempotencyError returns the union data inside the PostSalesorders400JSONResponseBody as a GatewayIdempotencyError
+func (t PostSalesorders400JSONResponseBody) AsGatewayIdempotencyError() (GatewayIdempotencyError, error) {
+	var body GatewayIdempotencyError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGatewayIdempotencyError overwrites any union data inside the PostSalesorders400JSONResponseBody as the provided GatewayIdempotencyError
+func (t *PostSalesorders400JSONResponseBody) FromGatewayIdempotencyError(v GatewayIdempotencyError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGatewayIdempotencyError performs a merge with any union data inside the PostSalesorders400JSONResponseBody, using the provided GatewayIdempotencyError
+func (t *PostSalesorders400JSONResponseBody) MergeGatewayIdempotencyError(v GatewayIdempotencyError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4544,22 +5666,22 @@ func (t *PostSalesorders400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsBadRequestError returns the union data inside the PatchSalesordersId400JSONResponseBody as a BadRequestError
-func (t PatchSalesordersId400JSONResponseBody) AsBadRequestError() (BadRequestError, error) {
+// AsBadRequestError returns the union data inside the PatchSalesordersId400JSONResponseBody0 as a BadRequestError
+func (t PatchSalesordersId400JSONResponseBody0) AsBadRequestError() (BadRequestError, error) {
 	var body BadRequestError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBadRequestError overwrites any union data inside the PatchSalesordersId400JSONResponseBody as the provided BadRequestError
-func (t *PatchSalesordersId400JSONResponseBody) FromBadRequestError(v BadRequestError) error {
+// FromBadRequestError overwrites any union data inside the PatchSalesordersId400JSONResponseBody0 as the provided BadRequestError
+func (t *PatchSalesordersId400JSONResponseBody0) FromBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBadRequestError performs a merge with any union data inside the PatchSalesordersId400JSONResponseBody, using the provided BadRequestError
-func (t *PatchSalesordersId400JSONResponseBody) MergeBadRequestError(v BadRequestError) error {
+// MergeBadRequestError performs a merge with any union data inside the PatchSalesordersId400JSONResponseBody0, using the provided BadRequestError
+func (t *PatchSalesordersId400JSONResponseBody0) MergeBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4570,22 +5692,84 @@ func (t *PatchSalesordersId400JSONResponseBody) MergeBadRequestError(v BadReques
 	return err
 }
 
-// AsValidationError returns the union data inside the PatchSalesordersId400JSONResponseBody as a ValidationError
-func (t PatchSalesordersId400JSONResponseBody) AsValidationError() (ValidationError, error) {
+// AsValidationError returns the union data inside the PatchSalesordersId400JSONResponseBody0 as a ValidationError
+func (t PatchSalesordersId400JSONResponseBody0) AsValidationError() (ValidationError, error) {
 	var body ValidationError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromValidationError overwrites any union data inside the PatchSalesordersId400JSONResponseBody as the provided ValidationError
-func (t *PatchSalesordersId400JSONResponseBody) FromValidationError(v ValidationError) error {
+// FromValidationError overwrites any union data inside the PatchSalesordersId400JSONResponseBody0 as the provided ValidationError
+func (t *PatchSalesordersId400JSONResponseBody0) FromValidationError(v ValidationError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeValidationError performs a merge with any union data inside the PatchSalesordersId400JSONResponseBody, using the provided ValidationError
-func (t *PatchSalesordersId400JSONResponseBody) MergeValidationError(v ValidationError) error {
+// MergeValidationError performs a merge with any union data inside the PatchSalesordersId400JSONResponseBody0, using the provided ValidationError
+func (t *PatchSalesordersId400JSONResponseBody0) MergeValidationError(v ValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchSalesordersId400JSONResponseBody0) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchSalesordersId400JSONResponseBody0) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPatchSalesordersId400JSONResponseBody0 returns the union data inside the PatchSalesordersId400JSONResponseBody as a PatchSalesordersId400JSONResponseBody0
+func (t PatchSalesordersId400JSONResponseBody) AsPatchSalesordersId400JSONResponseBody0() (PatchSalesordersId400JSONResponseBody0, error) {
+	var body PatchSalesordersId400JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPatchSalesordersId400JSONResponseBody0 overwrites any union data inside the PatchSalesordersId400JSONResponseBody as the provided PatchSalesordersId400JSONResponseBody0
+func (t *PatchSalesordersId400JSONResponseBody) FromPatchSalesordersId400JSONResponseBody0(v PatchSalesordersId400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePatchSalesordersId400JSONResponseBody0 performs a merge with any union data inside the PatchSalesordersId400JSONResponseBody, using the provided PatchSalesordersId400JSONResponseBody0
+func (t *PatchSalesordersId400JSONResponseBody) MergePatchSalesordersId400JSONResponseBody0(v PatchSalesordersId400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGatewayIdempotencyError returns the union data inside the PatchSalesordersId400JSONResponseBody as a GatewayIdempotencyError
+func (t PatchSalesordersId400JSONResponseBody) AsGatewayIdempotencyError() (GatewayIdempotencyError, error) {
+	var body GatewayIdempotencyError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGatewayIdempotencyError overwrites any union data inside the PatchSalesordersId400JSONResponseBody as the provided GatewayIdempotencyError
+func (t *PatchSalesordersId400JSONResponseBody) FromGatewayIdempotencyError(v GatewayIdempotencyError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGatewayIdempotencyError performs a merge with any union data inside the PatchSalesordersId400JSONResponseBody, using the provided GatewayIdempotencyError
+func (t *PatchSalesordersId400JSONResponseBody) MergeGatewayIdempotencyError(v GatewayIdempotencyError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4606,22 +5790,22 @@ func (t *PatchSalesordersId400JSONResponseBody) UnmarshalJSON(b []byte) error {
 	return err
 }
 
-// AsBadRequestError returns the union data inside the PostSalesordersIdLines400JSONResponseBody as a BadRequestError
-func (t PostSalesordersIdLines400JSONResponseBody) AsBadRequestError() (BadRequestError, error) {
+// AsBadRequestError returns the union data inside the PostSalesordersIdLines400JSONResponseBody0 as a BadRequestError
+func (t PostSalesordersIdLines400JSONResponseBody0) AsBadRequestError() (BadRequestError, error) {
 	var body BadRequestError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBadRequestError overwrites any union data inside the PostSalesordersIdLines400JSONResponseBody as the provided BadRequestError
-func (t *PostSalesordersIdLines400JSONResponseBody) FromBadRequestError(v BadRequestError) error {
+// FromBadRequestError overwrites any union data inside the PostSalesordersIdLines400JSONResponseBody0 as the provided BadRequestError
+func (t *PostSalesordersIdLines400JSONResponseBody0) FromBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBadRequestError performs a merge with any union data inside the PostSalesordersIdLines400JSONResponseBody, using the provided BadRequestError
-func (t *PostSalesordersIdLines400JSONResponseBody) MergeBadRequestError(v BadRequestError) error {
+// MergeBadRequestError performs a merge with any union data inside the PostSalesordersIdLines400JSONResponseBody0, using the provided BadRequestError
+func (t *PostSalesordersIdLines400JSONResponseBody0) MergeBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4632,22 +5816,84 @@ func (t *PostSalesordersIdLines400JSONResponseBody) MergeBadRequestError(v BadRe
 	return err
 }
 
-// AsValidationError returns the union data inside the PostSalesordersIdLines400JSONResponseBody as a ValidationError
-func (t PostSalesordersIdLines400JSONResponseBody) AsValidationError() (ValidationError, error) {
+// AsValidationError returns the union data inside the PostSalesordersIdLines400JSONResponseBody0 as a ValidationError
+func (t PostSalesordersIdLines400JSONResponseBody0) AsValidationError() (ValidationError, error) {
 	var body ValidationError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromValidationError overwrites any union data inside the PostSalesordersIdLines400JSONResponseBody as the provided ValidationError
-func (t *PostSalesordersIdLines400JSONResponseBody) FromValidationError(v ValidationError) error {
+// FromValidationError overwrites any union data inside the PostSalesordersIdLines400JSONResponseBody0 as the provided ValidationError
+func (t *PostSalesordersIdLines400JSONResponseBody0) FromValidationError(v ValidationError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeValidationError performs a merge with any union data inside the PostSalesordersIdLines400JSONResponseBody, using the provided ValidationError
-func (t *PostSalesordersIdLines400JSONResponseBody) MergeValidationError(v ValidationError) error {
+// MergeValidationError performs a merge with any union data inside the PostSalesordersIdLines400JSONResponseBody0, using the provided ValidationError
+func (t *PostSalesordersIdLines400JSONResponseBody0) MergeValidationError(v ValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PostSalesordersIdLines400JSONResponseBody0) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PostSalesordersIdLines400JSONResponseBody0) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPostSalesordersIdLines400JSONResponseBody0 returns the union data inside the PostSalesordersIdLines400JSONResponseBody as a PostSalesordersIdLines400JSONResponseBody0
+func (t PostSalesordersIdLines400JSONResponseBody) AsPostSalesordersIdLines400JSONResponseBody0() (PostSalesordersIdLines400JSONResponseBody0, error) {
+	var body PostSalesordersIdLines400JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPostSalesordersIdLines400JSONResponseBody0 overwrites any union data inside the PostSalesordersIdLines400JSONResponseBody as the provided PostSalesordersIdLines400JSONResponseBody0
+func (t *PostSalesordersIdLines400JSONResponseBody) FromPostSalesordersIdLines400JSONResponseBody0(v PostSalesordersIdLines400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePostSalesordersIdLines400JSONResponseBody0 performs a merge with any union data inside the PostSalesordersIdLines400JSONResponseBody, using the provided PostSalesordersIdLines400JSONResponseBody0
+func (t *PostSalesordersIdLines400JSONResponseBody) MergePostSalesordersIdLines400JSONResponseBody0(v PostSalesordersIdLines400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGatewayIdempotencyError returns the union data inside the PostSalesordersIdLines400JSONResponseBody as a GatewayIdempotencyError
+func (t PostSalesordersIdLines400JSONResponseBody) AsGatewayIdempotencyError() (GatewayIdempotencyError, error) {
+	var body GatewayIdempotencyError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGatewayIdempotencyError overwrites any union data inside the PostSalesordersIdLines400JSONResponseBody as the provided GatewayIdempotencyError
+func (t *PostSalesordersIdLines400JSONResponseBody) FromGatewayIdempotencyError(v GatewayIdempotencyError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGatewayIdempotencyError performs a merge with any union data inside the PostSalesordersIdLines400JSONResponseBody, using the provided GatewayIdempotencyError
+func (t *PostSalesordersIdLines400JSONResponseBody) MergeGatewayIdempotencyError(v GatewayIdempotencyError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4668,22 +5914,22 @@ func (t *PostSalesordersIdLines400JSONResponseBody) UnmarshalJSON(b []byte) erro
 	return err
 }
 
-// AsBadRequestError returns the union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as a BadRequestError
-func (t PatchSalesordersIdLinesLineId400JSONResponseBody) AsBadRequestError() (BadRequestError, error) {
+// AsBadRequestError returns the union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody0 as a BadRequestError
+func (t PatchSalesordersIdLinesLineId400JSONResponseBody0) AsBadRequestError() (BadRequestError, error) {
 	var body BadRequestError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromBadRequestError overwrites any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as the provided BadRequestError
-func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) FromBadRequestError(v BadRequestError) error {
+// FromBadRequestError overwrites any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody0 as the provided BadRequestError
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody0) FromBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeBadRequestError performs a merge with any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody, using the provided BadRequestError
-func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) MergeBadRequestError(v BadRequestError) error {
+// MergeBadRequestError performs a merge with any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody0, using the provided BadRequestError
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody0) MergeBadRequestError(v BadRequestError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4694,22 +5940,84 @@ func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) MergeBadRequestError(
 	return err
 }
 
-// AsValidationError returns the union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as a ValidationError
-func (t PatchSalesordersIdLinesLineId400JSONResponseBody) AsValidationError() (ValidationError, error) {
+// AsValidationError returns the union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody0 as a ValidationError
+func (t PatchSalesordersIdLinesLineId400JSONResponseBody0) AsValidationError() (ValidationError, error) {
 	var body ValidationError
 	err := json.Unmarshal(t.union, &body)
 	return body, err
 }
 
-// FromValidationError overwrites any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as the provided ValidationError
-func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) FromValidationError(v ValidationError) error {
+// FromValidationError overwrites any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody0 as the provided ValidationError
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody0) FromValidationError(v ValidationError) error {
 	b, err := json.Marshal(v)
 	t.union = b
 	return err
 }
 
-// MergeValidationError performs a merge with any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody, using the provided ValidationError
-func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) MergeValidationError(v ValidationError) error {
+// MergeValidationError performs a merge with any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody0, using the provided ValidationError
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody0) MergeValidationError(v ValidationError) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t PatchSalesordersIdLinesLineId400JSONResponseBody0) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody0) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsPatchSalesordersIdLinesLineId400JSONResponseBody0 returns the union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as a PatchSalesordersIdLinesLineId400JSONResponseBody0
+func (t PatchSalesordersIdLinesLineId400JSONResponseBody) AsPatchSalesordersIdLinesLineId400JSONResponseBody0() (PatchSalesordersIdLinesLineId400JSONResponseBody0, error) {
+	var body PatchSalesordersIdLinesLineId400JSONResponseBody0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromPatchSalesordersIdLinesLineId400JSONResponseBody0 overwrites any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as the provided PatchSalesordersIdLinesLineId400JSONResponseBody0
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) FromPatchSalesordersIdLinesLineId400JSONResponseBody0(v PatchSalesordersIdLinesLineId400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergePatchSalesordersIdLinesLineId400JSONResponseBody0 performs a merge with any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody, using the provided PatchSalesordersIdLinesLineId400JSONResponseBody0
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) MergePatchSalesordersIdLinesLineId400JSONResponseBody0(v PatchSalesordersIdLinesLineId400JSONResponseBody0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsGatewayIdempotencyError returns the union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as a GatewayIdempotencyError
+func (t PatchSalesordersIdLinesLineId400JSONResponseBody) AsGatewayIdempotencyError() (GatewayIdempotencyError, error) {
+	var body GatewayIdempotencyError
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromGatewayIdempotencyError overwrites any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody as the provided GatewayIdempotencyError
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) FromGatewayIdempotencyError(v GatewayIdempotencyError) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeGatewayIdempotencyError performs a merge with any union data inside the PatchSalesordersIdLinesLineId400JSONResponseBody, using the provided GatewayIdempotencyError
+func (t *PatchSalesordersIdLinesLineId400JSONResponseBody) MergeGatewayIdempotencyError(v GatewayIdempotencyError) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -4846,7 +6154,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-	PostBankaccountsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostBankaccountsWithBody(ctx context.Context, params *PostBankaccountsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostBankaccounts Create a bank account
 	//
@@ -4855,7 +6163,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-	PostBankaccounts(ctx context.Context, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostBankaccounts(ctx context.Context, params *PostBankaccountsParams, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBankaccountsId Read a bank account by ID
 	//
@@ -4871,7 +6179,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-	PostBankaccountsIdBalancesWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostBankaccountsIdBalancesWithBody(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostBankaccountsIdBalances Create a new bank account balance
 	//
@@ -4880,7 +6188,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-	PostBankaccountsIdBalances(ctx context.Context, id string, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostBankaccountsIdBalances(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBanktransactions Read bank transactions
 	//
@@ -4903,7 +6211,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-	PostBanktransactionsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostBanktransactionsWithBody(ctx context.Context, params *PostBanktransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostBanktransactions Create a new bank transaction
 	//
@@ -4919,7 +6227,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-	PostBanktransactions(ctx context.Context, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostBanktransactions(ctx context.Context, params *PostBanktransactionsParams, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetBanktransactionsBankTransactionReference Read a bank transaction by bank transaction reference
 	//
@@ -4953,7 +6261,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /customers (the `CreateCustomer` operationId).
-	CreateCustomerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCustomerWithBody(ctx context.Context, params *CreateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCustomer Create a customer
 	//
@@ -4966,14 +6274,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /customers (the `CreateCustomer` operationId).
-	CreateCustomer(ctx context.Context, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCustomer(ctx context.Context, params *CreateCustomerParams, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCustomersCustomerId Delete a customer
 	//
 	// Delete a specific customer identified by its unique ID.
 	//
 	// Corresponds with DELETE /customers/{customerId} (the `DeleteCustomersCustomerId` operationId).
-	DeleteCustomersCustomerId(ctx context.Context, customerId CustomerId, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteCustomersCustomerId(ctx context.Context, customerId CustomerId, params *DeleteCustomersCustomerIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCustomersCustomerId Read a customer by ID
 	//
@@ -4989,7 +6297,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-	UpdateCustomerWithBody(ctx context.Context, customerId CustomerId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateCustomerWithBody(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateCustomer Update a customer
 	//
@@ -4998,7 +6306,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-	UpdateCustomer(ctx context.Context, customerId CustomerId, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateCustomer(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCustomerBankAccounts Read customer bank accounts
 	//
@@ -5014,7 +6322,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-	CreateCustomerBankAccountWithBody(ctx context.Context, customerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCustomerBankAccountWithBody(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCustomerBankAccount Create customer bank account
 	//
@@ -5023,7 +6331,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-	CreateCustomerBankAccount(ctx context.Context, customerId string, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCustomerBankAccount(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCustomerBankAccount Read specific customer bank account
 	//
@@ -5039,7 +6347,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-	UpdateCustomerBankAccountWithBody(ctx context.Context, customerId string, accountNumber string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateCustomerBankAccountWithBody(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateCustomerBankAccount Update customer bank account
 	//
@@ -5048,7 +6356,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-	UpdateCustomerBankAccount(ctx context.Context, customerId string, accountNumber string, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateCustomerBankAccount(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetDimensions performs a GET /dimensions (the `GetDimensions` operationId) request.
 	//
@@ -5082,14 +6390,14 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-	PostFileUploadWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostFileUploadWithBody(ctx context.Context, params *PostFileUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostFileUpload Initiate a file upload process
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-	PostFileUpload(ctx context.Context, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostFileUpload(ctx context.Context, params *PostFileUploadParams, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFileUploadStatus Get the status of a file upload
 	//
@@ -5124,6 +6432,18 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /me (the `GetMe` operationId).
 	GetMe(ctx context.Context, params *GetMeParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetApplicationClients Read clients that granted access
+	//
+	// Read the organizations that have granted the calling application access.
+	//
+	// The application is identified by the access token used for the request, so an application
+	// can only ever read its own grants. There is no way to ask on behalf of another application.
+	//
+	// An application with no grants gets an empty array.
+	//
+	// Corresponds with GET /me/application/clients (the `GetApplicationClients` operationId).
+	GetApplicationClients(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetMeIdentifiers Read identifiers
 	//
@@ -5239,7 +6559,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /productcategories (the `CreateCategory` operationId).
-	CreateCategoryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCategoryWithBody(ctx context.Context, params *CreateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateCategory Create a product category
 	//
@@ -5248,14 +6568,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /productcategories (the `CreateCategory` operationId).
-	CreateCategory(ctx context.Context, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateCategory(ctx context.Context, params *CreateCategoryParams, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCategory Delete a product category
 	//
 	// Delete a specific product category identified by its unique ID.
 	//
 	// Corresponds with DELETE /productcategories/{id} (the `DeleteCategory` operationId).
-	DeleteCategory(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteCategory(ctx context.Context, id int32, params *DeleteCategoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProductcategoriesId Read a product category by ID
 	//
@@ -5271,7 +6591,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-	UpdateCategoryWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateCategoryWithBody(ctx context.Context, id int32, params *UpdateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateCategory Update a product category
 	//
@@ -5280,7 +6600,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-	UpdateCategory(ctx context.Context, id int32, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateCategory(ctx context.Context, id int32, params *UpdateCategoryParams, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProducts Read products
 	//
@@ -5296,7 +6616,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /products (the `CreateProduct` operationId).
-	CreateProductWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProductWithBody(ctx context.Context, params *CreateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateProduct Create a product
 	//
@@ -5305,14 +6625,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /products (the `CreateProduct` operationId).
-	CreateProduct(ctx context.Context, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	CreateProduct(ctx context.Context, params *CreateProductParams, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteProduct Delete a product
 	//
 	// Delete a specific product identified by its unique ID.
 	//
 	// Corresponds with DELETE /products/{id} (the `DeleteProduct` operationId).
-	DeleteProduct(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteProduct(ctx context.Context, id int32, params *DeleteProductParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProductsId Read a product by ID
 	//
@@ -5328,7 +6648,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-	UpdateProductWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateProductWithBody(ctx context.Context, id int32, params *UpdateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateProduct Update a product
 	//
@@ -5337,7 +6657,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-	UpdateProduct(ctx context.Context, id int32, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateProduct(ctx context.Context, id int32, params *UpdateProductParams, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProductDimensions Read product dimensions
 	//
@@ -5351,7 +6671,7 @@ type ClientInterface interface {
 	// Delete a specific dimension-association from a product in the system.
 	//
 	// Corresponds with DELETE /products/{id}/dimensions/{dimensionId} (the `DeleteProductDimension` operationId).
-	DeleteProductDimension(ctx context.Context, id int, dimensionId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteProductDimension(ctx context.Context, id int, dimensionId int, params *DeleteProductDimensionParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateProductDimensionWithBody Update a product dimension
 	//
@@ -5360,7 +6680,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-	UpdateProductDimensionWithBody(ctx context.Context, id int, dimensionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateProductDimensionWithBody(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateProductDimension Update a product dimension
 	//
@@ -5369,31 +6689,31 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-	UpdateProductDimension(ctx context.Context, id int, dimensionId int, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateProductDimension(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProductSalesTypeOverrides Get the sales type overrides for a product
 	//
 	// Corresponds with GET /products/{id}/salestypeOverrides (the `GetProductSalesTypeOverrides` operationId).
-	GetProductSalesTypeOverrides(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetProductSalesTypeOverrides(ctx context.Context, id int, params *GetProductSalesTypeOverridesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteProductSalesTypeOverride Delete a sales type override for a product
 	//
 	// Corresponds with DELETE /products/{id}/salestypeOverrides/{salesTypeId} (the `DeleteProductSalesTypeOverride` operationId).
-	DeleteProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, params *DeleteProductSalesTypeOverrideParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutProductSalesTypeOverrideWithBody Create or update a sales type override for a product
 	//
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-	PutProductSalesTypeOverrideWithBody(ctx context.Context, id int, salesTypeId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutProductSalesTypeOverrideWithBody(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PutProductSalesTypeOverride Create or update a sales type override for a product
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-	PutProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PutProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetUnits Read product units
 	//
@@ -5416,7 +6736,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-	PostSalesordersWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostSalesordersWithBody(ctx context.Context, params *PostSalesordersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostSalesorders Create a sales order
 	//
@@ -5425,14 +6745,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-	PostSalesorders(ctx context.Context, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostSalesorders(ctx context.Context, params *PostSalesordersParams, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSalesordersId Delete a sales order
 	//
 	// Delete a specific sales order identified by its unique sales order ID.
 	//
 	// Corresponds with DELETE /salesorders/{id} (the `DeleteSalesordersId` operationId).
-	DeleteSalesordersId(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSalesordersId(ctx context.Context, id int32, params *DeleteSalesordersIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSalesordersId Read a sales order by ID
 	//
@@ -5448,7 +6768,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-	PatchSalesordersIdWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchSalesordersIdWithBody(ctx context.Context, id int32, params *PatchSalesordersIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchSalesordersId Update a sales order
 	//
@@ -5457,7 +6777,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-	PatchSalesordersId(ctx context.Context, id int32, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchSalesordersId(ctx context.Context, id int32, params *PatchSalesordersIdParams, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSalesordersIdAttachments Read sales order attachments
 	//
@@ -5489,7 +6809,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-	PostSalesordersIdLinesWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostSalesordersIdLinesWithBody(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostSalesordersIdLines Create a sales order line
 	//
@@ -5498,14 +6818,14 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-	PostSalesordersIdLines(ctx context.Context, id int32, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostSalesordersIdLines(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteSalesordersIdLinesLineId Delete a sales order line
 	//
 	// Delete a specific line from a sales order identified by its unique sales order ID and line ID.
 	//
 	// Corresponds with DELETE /salesorders/{id}/lines/{lineId} (the `DeleteSalesordersIdLinesLineId` operationId).
-	DeleteSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, params *DeleteSalesordersIdLinesLineIdParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSalesordersIdLinesLineId Read a sales order line by ID
 	//
@@ -5521,7 +6841,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-	PatchSalesordersIdLinesLineIdWithBody(ctx context.Context, id int32, lineId int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchSalesordersIdLinesLineIdWithBody(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PatchSalesordersIdLinesLineId Update a sales order line
 	//
@@ -5530,7 +6850,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-	PatchSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PatchSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetSalestypes Read sales types
 	//
@@ -5579,14 +6899,14 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with POST /transactions (the `PostTransactions` operationId).
-	PostTransactionsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostTransactionsWithBody(ctx context.Context, params *PostTransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// PostTransactions Post a transaction to the general ledger
 	//
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with POST /transactions (the `PostTransactions` operationId).
-	PostTransactions(ctx context.Context, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	PostTransactions(ctx context.Context, params *PostTransactionsParams, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetTransactiontypes Read transaction types
 	//
@@ -5594,6 +6914,22 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /transactiontypes (the `GetTransactiontypes` operationId).
 	GetTransactiontypes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVouchers Read vouchers
+	//
+	// Read a list of vouchers.
+	//
+	// Corresponds with GET /vouchers (the `GetVouchers` operationId).
+	GetVouchers(ctx context.Context, params *GetVouchersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetVouchersVoucherIdPages Read the attachment pages of a voucher
+	//
+	// Read the pages of the source file attached to a voucher, with pre-signed thumbnail and preview URLs.
+	// Pages are not included in `GET /vouchers`. Call this endpoint using the voucher ID regardless of whether `documentId` is present; a voucher without pages returns an empty list.
+	// The URLs expire after a limited time; re-fetch the pages to obtain fresh ones.
+	//
+	// Corresponds with GET /vouchers/{voucherId}/pages (the `GetVouchersVoucherIdPages` operationId).
+	GetVouchersVoucherIdPages(ctx context.Context, voucherId VoucherId, params *GetVouchersVoucherIdPagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // GetAccountbalances Read account balances
@@ -5688,8 +7024,8 @@ func (c *WriteClient) GetBankaccounts(ctx context.Context, params *GetBankaccoun
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-func (c *WriteClient) PostBankaccountsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostBankaccountsRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) PostBankaccountsWithBody(ctx context.Context, params *PostBankaccountsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostBankaccountsRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5707,8 +7043,8 @@ func (c *WriteClient) PostBankaccountsWithBody(ctx context.Context, contentType 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-func (c *WriteClient) PostBankaccounts(ctx context.Context, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostBankaccountsRequest(c.Server, body)
+func (c *WriteClient) PostBankaccounts(ctx context.Context, params *PostBankaccountsParams, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostBankaccountsRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5743,8 +7079,8 @@ func (c *WriteClient) GetBankaccountsId(ctx context.Context, id string, params *
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-func (c *WriteClient) PostBankaccountsIdBalancesWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostBankaccountsIdBalancesRequestWithBody(c.Server, id, contentType, body)
+func (c *WriteClient) PostBankaccountsIdBalancesWithBody(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostBankaccountsIdBalancesRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5762,8 +7098,8 @@ func (c *WriteClient) PostBankaccountsIdBalancesWithBody(ctx context.Context, id
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-func (c *WriteClient) PostBankaccountsIdBalances(ctx context.Context, id string, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostBankaccountsIdBalancesRequest(c.Server, id, body)
+func (c *WriteClient) PostBankaccountsIdBalances(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostBankaccountsIdBalancesRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5805,8 +7141,8 @@ func (c *WriteClient) GetBanktransactions(ctx context.Context, params *GetBanktr
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-func (c *WriteClient) PostBanktransactionsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostBanktransactionsRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) PostBanktransactionsWithBody(ctx context.Context, params *PostBanktransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostBanktransactionsRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5831,8 +7167,8 @@ func (c *WriteClient) PostBanktransactionsWithBody(ctx context.Context, contentT
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-func (c *WriteClient) PostBanktransactions(ctx context.Context, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostBanktransactionsRequest(c.Server, body)
+func (c *WriteClient) PostBanktransactions(ctx context.Context, params *PostBanktransactionsParams, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostBanktransactionsRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5905,8 +7241,8 @@ func (c *WriteClient) GetCustomers(ctx context.Context, params *GetCustomersPara
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /customers (the `CreateCustomer` operationId).
-func (c *WriteClient) CreateCustomerWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomerRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) CreateCustomerWithBody(ctx context.Context, params *CreateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomerRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5928,8 +7264,8 @@ func (c *WriteClient) CreateCustomerWithBody(ctx context.Context, contentType st
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /customers (the `CreateCustomer` operationId).
-func (c *WriteClient) CreateCustomer(ctx context.Context, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomerRequest(c.Server, body)
+func (c *WriteClient) CreateCustomer(ctx context.Context, params *CreateCustomerParams, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomerRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5945,8 +7281,8 @@ func (c *WriteClient) CreateCustomer(ctx context.Context, body CreateCustomerJSO
 // Delete a specific customer identified by its unique ID.
 //
 // Corresponds with DELETE /customers/{customerId} (the `DeleteCustomersCustomerId` operationId).
-func (c *WriteClient) DeleteCustomersCustomerId(ctx context.Context, customerId CustomerId, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteCustomersCustomerIdRequest(c.Server, customerId)
+func (c *WriteClient) DeleteCustomersCustomerId(ctx context.Context, customerId CustomerId, params *DeleteCustomersCustomerIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCustomersCustomerIdRequest(c.Server, customerId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -5981,8 +7317,8 @@ func (c *WriteClient) GetCustomersCustomerId(ctx context.Context, customerId Cus
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-func (c *WriteClient) UpdateCustomerWithBody(ctx context.Context, customerId CustomerId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomerRequestWithBody(c.Server, customerId, contentType, body)
+func (c *WriteClient) UpdateCustomerWithBody(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCustomerRequestWithBody(c.Server, customerId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6000,8 +7336,8 @@ func (c *WriteClient) UpdateCustomerWithBody(ctx context.Context, customerId Cus
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-func (c *WriteClient) UpdateCustomer(ctx context.Context, customerId CustomerId, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomerRequest(c.Server, customerId, body)
+func (c *WriteClient) UpdateCustomer(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCustomerRequest(c.Server, customerId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6036,8 +7372,8 @@ func (c *WriteClient) GetCustomerBankAccounts(ctx context.Context, customerId st
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-func (c *WriteClient) CreateCustomerBankAccountWithBody(ctx context.Context, customerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomerBankAccountRequestWithBody(c.Server, customerId, contentType, body)
+func (c *WriteClient) CreateCustomerBankAccountWithBody(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomerBankAccountRequestWithBody(c.Server, customerId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6055,8 +7391,8 @@ func (c *WriteClient) CreateCustomerBankAccountWithBody(ctx context.Context, cus
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-func (c *WriteClient) CreateCustomerBankAccount(ctx context.Context, customerId string, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCustomerBankAccountRequest(c.Server, customerId, body)
+func (c *WriteClient) CreateCustomerBankAccount(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCustomerBankAccountRequest(c.Server, customerId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6091,8 +7427,8 @@ func (c *WriteClient) GetCustomerBankAccount(ctx context.Context, customerId str
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-func (c *WriteClient) UpdateCustomerBankAccountWithBody(ctx context.Context, customerId string, accountNumber string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomerBankAccountRequestWithBody(c.Server, customerId, accountNumber, contentType, body)
+func (c *WriteClient) UpdateCustomerBankAccountWithBody(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCustomerBankAccountRequestWithBody(c.Server, customerId, accountNumber, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6110,8 +7446,8 @@ func (c *WriteClient) UpdateCustomerBankAccountWithBody(ctx context.Context, cus
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-func (c *WriteClient) UpdateCustomerBankAccount(ctx context.Context, customerId string, accountNumber string, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCustomerBankAccountRequest(c.Server, customerId, accountNumber, body)
+func (c *WriteClient) UpdateCustomerBankAccount(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCustomerBankAccountRequest(c.Server, customerId, accountNumber, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6204,8 +7540,8 @@ func (c *WriteClient) GetDocumentsDocumentId(ctx context.Context, documentId int
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-func (c *WriteClient) PostFileUploadWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostFileUploadRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) PostFileUploadWithBody(ctx context.Context, params *PostFileUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostFileUploadRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6221,8 +7557,8 @@ func (c *WriteClient) PostFileUploadWithBody(ctx context.Context, contentType st
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-func (c *WriteClient) PostFileUpload(ctx context.Context, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostFileUploadRequest(c.Server, body)
+func (c *WriteClient) PostFileUpload(ctx context.Context, params *PostFileUploadParams, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostFileUploadRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6287,6 +7623,28 @@ func (c *WriteClient) GetFiscalperiods(ctx context.Context, params *GetFiscalper
 // Corresponds with GET /me (the `GetMe` operationId).
 func (c *WriteClient) GetMe(ctx context.Context, params *GetMeParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetMeRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetApplicationClients Read clients that granted access
+//
+// Read the organizations that have granted the calling application access.
+//
+// The application is identified by the access token used for the request, so an application
+// can only ever read its own grants. There is no way to ask on behalf of another application.
+//
+// An application with no grants gets an empty array.
+//
+// Corresponds with GET /me/application/clients (the `GetApplicationClients` operationId).
+func (c *WriteClient) GetApplicationClients(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetApplicationClientsRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -6531,8 +7889,8 @@ func (c *WriteClient) GetCategories(ctx context.Context, reqEditors ...RequestEd
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /productcategories (the `CreateCategory` operationId).
-func (c *WriteClient) CreateCategoryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCategoryRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) CreateCategoryWithBody(ctx context.Context, params *CreateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCategoryRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6550,8 +7908,8 @@ func (c *WriteClient) CreateCategoryWithBody(ctx context.Context, contentType st
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /productcategories (the `CreateCategory` operationId).
-func (c *WriteClient) CreateCategory(ctx context.Context, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateCategoryRequest(c.Server, body)
+func (c *WriteClient) CreateCategory(ctx context.Context, params *CreateCategoryParams, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateCategoryRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6567,8 +7925,8 @@ func (c *WriteClient) CreateCategory(ctx context.Context, body CreateCategoryJSO
 // Delete a specific product category identified by its unique ID.
 //
 // Corresponds with DELETE /productcategories/{id} (the `DeleteCategory` operationId).
-func (c *WriteClient) DeleteCategory(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteCategoryRequest(c.Server, id)
+func (c *WriteClient) DeleteCategory(ctx context.Context, id int32, params *DeleteCategoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCategoryRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6603,8 +7961,8 @@ func (c *WriteClient) GetProductcategoriesId(ctx context.Context, id int32, reqE
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-func (c *WriteClient) UpdateCategoryWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCategoryRequestWithBody(c.Server, id, contentType, body)
+func (c *WriteClient) UpdateCategoryWithBody(ctx context.Context, id int32, params *UpdateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCategoryRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6622,8 +7980,8 @@ func (c *WriteClient) UpdateCategoryWithBody(ctx context.Context, id int32, cont
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-func (c *WriteClient) UpdateCategory(ctx context.Context, id int32, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateCategoryRequest(c.Server, id, body)
+func (c *WriteClient) UpdateCategory(ctx context.Context, id int32, params *UpdateCategoryParams, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateCategoryRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6658,8 +8016,8 @@ func (c *WriteClient) GetProducts(ctx context.Context, params *GetProductsParams
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /products (the `CreateProduct` operationId).
-func (c *WriteClient) CreateProductWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProductRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) CreateProductWithBody(ctx context.Context, params *CreateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProductRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6677,8 +8035,8 @@ func (c *WriteClient) CreateProductWithBody(ctx context.Context, contentType str
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /products (the `CreateProduct` operationId).
-func (c *WriteClient) CreateProduct(ctx context.Context, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateProductRequest(c.Server, body)
+func (c *WriteClient) CreateProduct(ctx context.Context, params *CreateProductParams, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateProductRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6694,8 +8052,8 @@ func (c *WriteClient) CreateProduct(ctx context.Context, body CreateProductJSONR
 // Delete a specific product identified by its unique ID.
 //
 // Corresponds with DELETE /products/{id} (the `DeleteProduct` operationId).
-func (c *WriteClient) DeleteProduct(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteProductRequest(c.Server, id)
+func (c *WriteClient) DeleteProduct(ctx context.Context, id int32, params *DeleteProductParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteProductRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6730,8 +8088,8 @@ func (c *WriteClient) GetProductsId(ctx context.Context, id int32, reqEditors ..
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-func (c *WriteClient) UpdateProductWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProductRequestWithBody(c.Server, id, contentType, body)
+func (c *WriteClient) UpdateProductWithBody(ctx context.Context, id int32, params *UpdateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProductRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6749,8 +8107,8 @@ func (c *WriteClient) UpdateProductWithBody(ctx context.Context, id int32, conte
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-func (c *WriteClient) UpdateProduct(ctx context.Context, id int32, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProductRequest(c.Server, id, body)
+func (c *WriteClient) UpdateProduct(ctx context.Context, id int32, params *UpdateProductParams, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProductRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6783,8 +8141,8 @@ func (c *WriteClient) GetProductDimensions(ctx context.Context, id int, reqEdito
 // Delete a specific dimension-association from a product in the system.
 //
 // Corresponds with DELETE /products/{id}/dimensions/{dimensionId} (the `DeleteProductDimension` operationId).
-func (c *WriteClient) DeleteProductDimension(ctx context.Context, id int, dimensionId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteProductDimensionRequest(c.Server, id, dimensionId)
+func (c *WriteClient) DeleteProductDimension(ctx context.Context, id int, dimensionId int, params *DeleteProductDimensionParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteProductDimensionRequest(c.Server, id, dimensionId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6802,8 +8160,8 @@ func (c *WriteClient) DeleteProductDimension(ctx context.Context, id int, dimens
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-func (c *WriteClient) UpdateProductDimensionWithBody(ctx context.Context, id int, dimensionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProductDimensionRequestWithBody(c.Server, id, dimensionId, contentType, body)
+func (c *WriteClient) UpdateProductDimensionWithBody(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProductDimensionRequestWithBody(c.Server, id, dimensionId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6821,8 +8179,8 @@ func (c *WriteClient) UpdateProductDimensionWithBody(ctx context.Context, id int
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-func (c *WriteClient) UpdateProductDimension(ctx context.Context, id int, dimensionId int, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateProductDimensionRequest(c.Server, id, dimensionId, body)
+func (c *WriteClient) UpdateProductDimension(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateProductDimensionRequest(c.Server, id, dimensionId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6836,8 +8194,8 @@ func (c *WriteClient) UpdateProductDimension(ctx context.Context, id int, dimens
 // GetProductSalesTypeOverrides Get the sales type overrides for a product
 //
 // Corresponds with GET /products/{id}/salestypeOverrides (the `GetProductSalesTypeOverrides` operationId).
-func (c *WriteClient) GetProductSalesTypeOverrides(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetProductSalesTypeOverridesRequest(c.Server, id)
+func (c *WriteClient) GetProductSalesTypeOverrides(ctx context.Context, id int, params *GetProductSalesTypeOverridesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetProductSalesTypeOverridesRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6851,8 +8209,8 @@ func (c *WriteClient) GetProductSalesTypeOverrides(ctx context.Context, id int, 
 // DeleteProductSalesTypeOverride Delete a sales type override for a product
 //
 // Corresponds with DELETE /products/{id}/salestypeOverrides/{salesTypeId} (the `DeleteProductSalesTypeOverride` operationId).
-func (c *WriteClient) DeleteProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteProductSalesTypeOverrideRequest(c.Server, id, salesTypeId)
+func (c *WriteClient) DeleteProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, params *DeleteProductSalesTypeOverrideParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteProductSalesTypeOverrideRequest(c.Server, id, salesTypeId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6868,8 +8226,8 @@ func (c *WriteClient) DeleteProductSalesTypeOverride(ctx context.Context, id int
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-func (c *WriteClient) PutProductSalesTypeOverrideWithBody(ctx context.Context, id int, salesTypeId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutProductSalesTypeOverrideRequestWithBody(c.Server, id, salesTypeId, contentType, body)
+func (c *WriteClient) PutProductSalesTypeOverrideWithBody(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutProductSalesTypeOverrideRequestWithBody(c.Server, id, salesTypeId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6885,8 +8243,8 @@ func (c *WriteClient) PutProductSalesTypeOverrideWithBody(ctx context.Context, i
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-func (c *WriteClient) PutProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPutProductSalesTypeOverrideRequest(c.Server, id, salesTypeId, body)
+func (c *WriteClient) PutProductSalesTypeOverride(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutProductSalesTypeOverrideRequest(c.Server, id, salesTypeId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6938,8 +8296,8 @@ func (c *WriteClient) GetSalesorders(ctx context.Context, params *GetSalesorders
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-func (c *WriteClient) PostSalesordersWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostSalesordersRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) PostSalesordersWithBody(ctx context.Context, params *PostSalesordersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostSalesordersRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6957,8 +8315,8 @@ func (c *WriteClient) PostSalesordersWithBody(ctx context.Context, contentType s
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-func (c *WriteClient) PostSalesorders(ctx context.Context, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostSalesordersRequest(c.Server, body)
+func (c *WriteClient) PostSalesorders(ctx context.Context, params *PostSalesordersParams, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostSalesordersRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6974,8 +8332,8 @@ func (c *WriteClient) PostSalesorders(ctx context.Context, body PostSalesordersJ
 // Delete a specific sales order identified by its unique sales order ID.
 //
 // Corresponds with DELETE /salesorders/{id} (the `DeleteSalesordersId` operationId).
-func (c *WriteClient) DeleteSalesordersId(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSalesordersIdRequest(c.Server, id)
+func (c *WriteClient) DeleteSalesordersId(ctx context.Context, id int32, params *DeleteSalesordersIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSalesordersIdRequest(c.Server, id, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7010,8 +8368,8 @@ func (c *WriteClient) GetSalesordersId(ctx context.Context, id int32, reqEditors
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-func (c *WriteClient) PatchSalesordersIdWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchSalesordersIdRequestWithBody(c.Server, id, contentType, body)
+func (c *WriteClient) PatchSalesordersIdWithBody(ctx context.Context, id int32, params *PatchSalesordersIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchSalesordersIdRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7029,8 +8387,8 @@ func (c *WriteClient) PatchSalesordersIdWithBody(ctx context.Context, id int32, 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-func (c *WriteClient) PatchSalesordersId(ctx context.Context, id int32, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchSalesordersIdRequest(c.Server, id, body)
+func (c *WriteClient) PatchSalesordersId(ctx context.Context, id int32, params *PatchSalesordersIdParams, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchSalesordersIdRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7101,8 +8459,8 @@ func (c *WriteClient) GetSalesordersIdLines(ctx context.Context, id int32, reqEd
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-func (c *WriteClient) PostSalesordersIdLinesWithBody(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostSalesordersIdLinesRequestWithBody(c.Server, id, contentType, body)
+func (c *WriteClient) PostSalesordersIdLinesWithBody(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostSalesordersIdLinesRequestWithBody(c.Server, id, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7120,8 +8478,8 @@ func (c *WriteClient) PostSalesordersIdLinesWithBody(ctx context.Context, id int
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-func (c *WriteClient) PostSalesordersIdLines(ctx context.Context, id int32, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostSalesordersIdLinesRequest(c.Server, id, body)
+func (c *WriteClient) PostSalesordersIdLines(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostSalesordersIdLinesRequest(c.Server, id, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7137,8 +8495,8 @@ func (c *WriteClient) PostSalesordersIdLines(ctx context.Context, id int32, body
 // Delete a specific line from a sales order identified by its unique sales order ID and line ID.
 //
 // Corresponds with DELETE /salesorders/{id}/lines/{lineId} (the `DeleteSalesordersIdLinesLineId` operationId).
-func (c *WriteClient) DeleteSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteSalesordersIdLinesLineIdRequest(c.Server, id, lineId)
+func (c *WriteClient) DeleteSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, params *DeleteSalesordersIdLinesLineIdParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteSalesordersIdLinesLineIdRequest(c.Server, id, lineId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7173,8 +8531,8 @@ func (c *WriteClient) GetSalesordersIdLinesLineId(ctx context.Context, id int32,
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-func (c *WriteClient) PatchSalesordersIdLinesLineIdWithBody(ctx context.Context, id int32, lineId int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchSalesordersIdLinesLineIdRequestWithBody(c.Server, id, lineId, contentType, body)
+func (c *WriteClient) PatchSalesordersIdLinesLineIdWithBody(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchSalesordersIdLinesLineIdRequestWithBody(c.Server, id, lineId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7192,8 +8550,8 @@ func (c *WriteClient) PatchSalesordersIdLinesLineIdWithBody(ctx context.Context,
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-func (c *WriteClient) PatchSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchSalesordersIdLinesLineIdRequest(c.Server, id, lineId, body)
+func (c *WriteClient) PatchSalesordersIdLinesLineId(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchSalesordersIdLinesLineIdRequest(c.Server, id, lineId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7311,8 +8669,8 @@ func (c *WriteClient) GetTransactionlinesId(ctx context.Context, id string, reqE
 // Takes any type of body and a specified content type.
 //
 // Corresponds with POST /transactions (the `PostTransactions` operationId).
-func (c *WriteClient) PostTransactionsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostTransactionsRequestWithBody(c.Server, contentType, body)
+func (c *WriteClient) PostTransactionsWithBody(ctx context.Context, params *PostTransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostTransactionsRequestWithBody(c.Server, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7328,8 +8686,8 @@ func (c *WriteClient) PostTransactionsWithBody(ctx context.Context, contentType 
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with POST /transactions (the `PostTransactions` operationId).
-func (c *WriteClient) PostTransactions(ctx context.Context, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPostTransactionsRequest(c.Server, body)
+func (c *WriteClient) PostTransactions(ctx context.Context, params *PostTransactionsParams, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostTransactionsRequest(c.Server, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7347,6 +8705,42 @@ func (c *WriteClient) PostTransactions(ctx context.Context, body PostTransaction
 // Corresponds with GET /transactiontypes (the `GetTransactiontypes` operationId).
 func (c *WriteClient) GetTransactiontypes(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetTransactiontypesRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVouchers Read vouchers
+//
+// Read a list of vouchers.
+//
+// Corresponds with GET /vouchers (the `GetVouchers` operationId).
+func (c *WriteClient) GetVouchers(ctx context.Context, params *GetVouchersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVouchersRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetVouchersVoucherIdPages Read the attachment pages of a voucher
+//
+// Read the pages of the source file attached to a voucher, with pre-signed thumbnail and preview URLs.
+// Pages are not included in `GET /vouchers`. Call this endpoint using the voucher ID regardless of whether `documentId` is present; a voucher without pages returns an empty list.
+// The URLs expire after a limited time; re-fetch the pages to obtain fresh ones.
+//
+// Corresponds with GET /vouchers/{voucherId}/pages (the `GetVouchersVoucherIdPages` operationId).
+func (c *WriteClient) GetVouchersVoucherIdPages(ctx context.Context, voucherId VoucherId, params *GetVouchersVoucherIdPagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetVouchersVoucherIdPagesRequest(c.Server, voucherId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7695,18 +9089,18 @@ func NewGetBankaccountsRequest(server string, params *GetBankaccountsParams) (*h
 }
 
 // NewPostBankaccountsRequest calls the generic PostBankaccounts builder with application/json body
-func NewPostBankaccountsRequest(server string, body PostBankaccountsJSONRequestBody) (*http.Request, error) {
+func NewPostBankaccountsRequest(server string, params *PostBankaccountsParams, body PostBankaccountsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostBankaccountsRequestWithBody(server, "application/json", bodyReader)
+	return NewPostBankaccountsRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewPostBankaccountsRequestWithBody constructs an http.Request for the PostBankaccounts method, with any body, and a specified content type
-func NewPostBankaccountsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostBankaccountsRequestWithBody(server string, params *PostBankaccountsParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -7730,6 +9124,21 @@ func NewPostBankaccountsRequestWithBody(server string, contentType string, body 
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -7796,18 +9205,18 @@ func NewGetBankaccountsIdRequest(server string, id string, params *GetBankaccoun
 }
 
 // NewPostBankaccountsIdBalancesRequest calls the generic PostBankaccountsIdBalances builder with application/json body
-func NewPostBankaccountsIdBalancesRequest(server string, id string, body PostBankaccountsIdBalancesJSONRequestBody) (*http.Request, error) {
+func NewPostBankaccountsIdBalancesRequest(server string, id string, params *PostBankaccountsIdBalancesParams, body PostBankaccountsIdBalancesJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostBankaccountsIdBalancesRequestWithBody(server, id, "application/json", bodyReader)
+	return NewPostBankaccountsIdBalancesRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewPostBankaccountsIdBalancesRequestWithBody constructs an http.Request for the PostBankaccountsIdBalances method, with any body, and a specified content type
-func NewPostBankaccountsIdBalancesRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostBankaccountsIdBalancesRequestWithBody(server string, id string, params *PostBankaccountsIdBalancesParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -7838,6 +9247,21 @@ func NewPostBankaccountsIdBalancesRequestWithBody(server string, id string, cont
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -7937,18 +9361,18 @@ func NewGetBanktransactionsRequest(server string, params *GetBanktransactionsPar
 }
 
 // NewPostBanktransactionsRequest calls the generic PostBanktransactions builder with application/json body
-func NewPostBanktransactionsRequest(server string, body PostBanktransactionsJSONRequestBody) (*http.Request, error) {
+func NewPostBanktransactionsRequest(server string, params *PostBanktransactionsParams, body PostBanktransactionsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostBanktransactionsRequestWithBody(server, "application/json", bodyReader)
+	return NewPostBanktransactionsRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewPostBanktransactionsRequestWithBody constructs an http.Request for the PostBanktransactions method, with any body, and a specified content type
-func NewPostBanktransactionsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostBanktransactionsRequestWithBody(server string, params *PostBanktransactionsParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -7972,6 +9396,21 @@ func NewPostBanktransactionsRequestWithBody(server string, contentType string, b
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -8200,18 +9639,18 @@ func NewGetCustomersRequest(server string, params *GetCustomersParams) (*http.Re
 }
 
 // NewCreateCustomerRequest calls the generic CreateCustomer builder with application/json body
-func NewCreateCustomerRequest(server string, body CreateCustomerJSONRequestBody) (*http.Request, error) {
+func NewCreateCustomerRequest(server string, params *CreateCustomerParams, body CreateCustomerJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateCustomerRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateCustomerRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreateCustomerRequestWithBody constructs an http.Request for the CreateCustomer method, with any body, and a specified content type
-func NewCreateCustomerRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateCustomerRequestWithBody(server string, params *CreateCustomerParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -8236,11 +9675,26 @@ func NewCreateCustomerRequestWithBody(server string, contentType string, body io
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteCustomersCustomerIdRequest constructs an http.Request for the DeleteCustomersCustomerId method
-func NewDeleteCustomersCustomerIdRequest(server string, customerId CustomerId) (*http.Request, error) {
+func NewDeleteCustomersCustomerIdRequest(server string, customerId CustomerId, params *DeleteCustomersCustomerIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -8268,6 +9722,21 @@ func NewDeleteCustomersCustomerIdRequest(server string, customerId CustomerId) (
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -8308,18 +9777,18 @@ func NewGetCustomersCustomerIdRequest(server string, customerId CustomerId) (*ht
 }
 
 // NewUpdateCustomerRequest calls the generic UpdateCustomer builder with application/json body
-func NewUpdateCustomerRequest(server string, customerId CustomerId, body UpdateCustomerJSONRequestBody) (*http.Request, error) {
+func NewUpdateCustomerRequest(server string, customerId CustomerId, params *UpdateCustomerParams, body UpdateCustomerJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateCustomerRequestWithBody(server, customerId, "application/json", bodyReader)
+	return NewUpdateCustomerRequestWithBody(server, customerId, params, "application/json", bodyReader)
 }
 
 // NewUpdateCustomerRequestWithBody constructs an http.Request for the UpdateCustomer method, with any body, and a specified content type
-func NewUpdateCustomerRequestWithBody(server string, customerId CustomerId, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateCustomerRequestWithBody(server string, customerId CustomerId, params *UpdateCustomerParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -8350,6 +9819,21 @@ func NewUpdateCustomerRequestWithBody(server string, customerId CustomerId, cont
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -8389,18 +9873,18 @@ func NewGetCustomerBankAccountsRequest(server string, customerId string) (*http.
 }
 
 // NewCreateCustomerBankAccountRequest calls the generic CreateCustomerBankAccount builder with application/json body
-func NewCreateCustomerBankAccountRequest(server string, customerId string, body CreateCustomerBankAccountJSONRequestBody) (*http.Request, error) {
+func NewCreateCustomerBankAccountRequest(server string, customerId string, params *CreateCustomerBankAccountParams, body CreateCustomerBankAccountJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateCustomerBankAccountRequestWithBody(server, customerId, "application/json", bodyReader)
+	return NewCreateCustomerBankAccountRequestWithBody(server, customerId, params, "application/json", bodyReader)
 }
 
 // NewCreateCustomerBankAccountRequestWithBody constructs an http.Request for the CreateCustomerBankAccount method, with any body, and a specified content type
-func NewCreateCustomerBankAccountRequestWithBody(server string, customerId string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateCustomerBankAccountRequestWithBody(server string, customerId string, params *CreateCustomerBankAccountParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -8431,6 +9915,21 @@ func NewCreateCustomerBankAccountRequestWithBody(server string, customerId strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -8477,18 +9976,18 @@ func NewGetCustomerBankAccountRequest(server string, customerId string, accountN
 }
 
 // NewUpdateCustomerBankAccountRequest calls the generic UpdateCustomerBankAccount builder with application/json body
-func NewUpdateCustomerBankAccountRequest(server string, customerId string, accountNumber string, body UpdateCustomerBankAccountJSONRequestBody) (*http.Request, error) {
+func NewUpdateCustomerBankAccountRequest(server string, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, body UpdateCustomerBankAccountJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateCustomerBankAccountRequestWithBody(server, customerId, accountNumber, "application/json", bodyReader)
+	return NewUpdateCustomerBankAccountRequestWithBody(server, customerId, accountNumber, params, "application/json", bodyReader)
 }
 
 // NewUpdateCustomerBankAccountRequestWithBody constructs an http.Request for the UpdateCustomerBankAccount method, with any body, and a specified content type
-func NewUpdateCustomerBankAccountRequestWithBody(server string, customerId string, accountNumber string, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateCustomerBankAccountRequestWithBody(server string, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -8526,6 +10025,21 @@ func NewUpdateCustomerBankAccountRequestWithBody(server string, customerId strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -8740,18 +10254,18 @@ func NewGetDocumentsDocumentIdRequest(server string, documentId int) (*http.Requ
 }
 
 // NewPostFileUploadRequest calls the generic PostFileUpload builder with application/json body
-func NewPostFileUploadRequest(server string, body PostFileUploadJSONRequestBody) (*http.Request, error) {
+func NewPostFileUploadRequest(server string, params *PostFileUploadParams, body PostFileUploadJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostFileUploadRequestWithBody(server, "application/json", bodyReader)
+	return NewPostFileUploadRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewPostFileUploadRequestWithBody constructs an http.Request for the PostFileUpload method, with any body, and a specified content type
-func NewPostFileUploadRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostFileUploadRequestWithBody(server string, params *PostFileUploadParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -8775,6 +10289,21 @@ func NewPostFileUploadRequestWithBody(server string, contentType string, body io
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -8935,6 +10464,33 @@ func NewGetMeRequest(server string, params *GetMeParams) (*http.Request, error) 
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
 		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetApplicationClientsRequest constructs an http.Request for the GetApplicationClients method
+func NewGetApplicationClientsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/me/application/clients")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -9464,18 +11020,18 @@ func NewGetCategoriesRequest(server string) (*http.Request, error) {
 }
 
 // NewCreateCategoryRequest calls the generic CreateCategory builder with application/json body
-func NewCreateCategoryRequest(server string, body CreateCategoryJSONRequestBody) (*http.Request, error) {
+func NewCreateCategoryRequest(server string, params *CreateCategoryParams, body CreateCategoryJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateCategoryRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateCategoryRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreateCategoryRequestWithBody constructs an http.Request for the CreateCategory method, with any body, and a specified content type
-func NewCreateCategoryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateCategoryRequestWithBody(server string, params *CreateCategoryParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -9500,11 +11056,26 @@ func NewCreateCategoryRequestWithBody(server string, contentType string, body io
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteCategoryRequest constructs an http.Request for the DeleteCategory method
-func NewDeleteCategoryRequest(server string, id int32) (*http.Request, error) {
+func NewDeleteCategoryRequest(server string, id int32, params *DeleteCategoryParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9532,6 +11103,21 @@ func NewDeleteCategoryRequest(server string, id int32) (*http.Request, error) {
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -9572,18 +11158,18 @@ func NewGetProductcategoriesIdRequest(server string, id int32) (*http.Request, e
 }
 
 // NewUpdateCategoryRequest calls the generic UpdateCategory builder with application/json body
-func NewUpdateCategoryRequest(server string, id int32, body UpdateCategoryJSONRequestBody) (*http.Request, error) {
+func NewUpdateCategoryRequest(server string, id int32, params *UpdateCategoryParams, body UpdateCategoryJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateCategoryRequestWithBody(server, id, "application/json", bodyReader)
+	return NewUpdateCategoryRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewUpdateCategoryRequestWithBody constructs an http.Request for the UpdateCategory method, with any body, and a specified content type
-func NewUpdateCategoryRequestWithBody(server string, id int32, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateCategoryRequestWithBody(server string, id int32, params *UpdateCategoryParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9614,6 +11200,21 @@ func NewUpdateCategoryRequestWithBody(server string, id int32, contentType strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -9718,6 +11319,18 @@ func NewGetProductsRequest(server string, params *GetProductsParams) (*http.Requ
 
 		}
 
+		if params.Ean != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "ean", *params.Ean, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -9733,18 +11346,18 @@ func NewGetProductsRequest(server string, params *GetProductsParams) (*http.Requ
 }
 
 // NewCreateProductRequest calls the generic CreateProduct builder with application/json body
-func NewCreateProductRequest(server string, body CreateProductJSONRequestBody) (*http.Request, error) {
+func NewCreateProductRequest(server string, params *CreateProductParams, body CreateProductJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewCreateProductRequestWithBody(server, "application/json", bodyReader)
+	return NewCreateProductRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewCreateProductRequestWithBody constructs an http.Request for the CreateProduct method, with any body, and a specified content type
-func NewCreateProductRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewCreateProductRequestWithBody(server string, params *CreateProductParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -9769,11 +11382,26 @@ func NewCreateProductRequestWithBody(server string, contentType string, body io.
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteProductRequest constructs an http.Request for the DeleteProduct method
-func NewDeleteProductRequest(server string, id int32) (*http.Request, error) {
+func NewDeleteProductRequest(server string, id int32, params *DeleteProductParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9801,6 +11429,21 @@ func NewDeleteProductRequest(server string, id int32) (*http.Request, error) {
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -9841,18 +11484,18 @@ func NewGetProductsIdRequest(server string, id int32) (*http.Request, error) {
 }
 
 // NewUpdateProductRequest calls the generic UpdateProduct builder with application/json body
-func NewUpdateProductRequest(server string, id int32, body UpdateProductJSONRequestBody) (*http.Request, error) {
+func NewUpdateProductRequest(server string, id int32, params *UpdateProductParams, body UpdateProductJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateProductRequestWithBody(server, id, "application/json", bodyReader)
+	return NewUpdateProductRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewUpdateProductRequestWithBody constructs an http.Request for the UpdateProduct method, with any body, and a specified content type
-func NewUpdateProductRequestWithBody(server string, id int32, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateProductRequestWithBody(server string, id int32, params *UpdateProductParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9883,6 +11526,21 @@ func NewUpdateProductRequestWithBody(server string, id int32, contentType string
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -9922,7 +11580,7 @@ func NewGetProductDimensionsRequest(server string, id int) (*http.Request, error
 }
 
 // NewDeleteProductDimensionRequest constructs an http.Request for the DeleteProductDimension method
-func NewDeleteProductDimensionRequest(server string, id int, dimensionId int) (*http.Request, error) {
+func NewDeleteProductDimensionRequest(server string, id int, dimensionId int, params *DeleteProductDimensionParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -9959,22 +11617,37 @@ func NewDeleteProductDimensionRequest(server string, id int, dimensionId int) (*
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewUpdateProductDimensionRequest calls the generic UpdateProductDimension builder with application/json body
-func NewUpdateProductDimensionRequest(server string, id int, dimensionId int, body UpdateProductDimensionJSONRequestBody) (*http.Request, error) {
+func NewUpdateProductDimensionRequest(server string, id int, dimensionId int, params *UpdateProductDimensionParams, body UpdateProductDimensionJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateProductDimensionRequestWithBody(server, id, dimensionId, "application/json", bodyReader)
+	return NewUpdateProductDimensionRequestWithBody(server, id, dimensionId, params, "application/json", bodyReader)
 }
 
 // NewUpdateProductDimensionRequestWithBody constructs an http.Request for the UpdateProductDimension method, with any body, and a specified content type
-func NewUpdateProductDimensionRequestWithBody(server string, id int, dimensionId int, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateProductDimensionRequestWithBody(server string, id int, dimensionId int, params *UpdateProductDimensionParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10013,11 +11686,26 @@ func NewUpdateProductDimensionRequestWithBody(server string, id int, dimensionId
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewGetProductSalesTypeOverridesRequest constructs an http.Request for the GetProductSalesTypeOverrides method
-func NewGetProductSalesTypeOverridesRequest(server string, id int) (*http.Request, error) {
+func NewGetProductSalesTypeOverridesRequest(server string, id int, params *GetProductSalesTypeOverridesParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10042,6 +11730,33 @@ func NewGetProductSalesTypeOverridesRequest(server string, id int) (*http.Reques
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Resolved != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "resolved", *params.Resolved, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -10051,7 +11766,7 @@ func NewGetProductSalesTypeOverridesRequest(server string, id int) (*http.Reques
 }
 
 // NewDeleteProductSalesTypeOverrideRequest constructs an http.Request for the DeleteProductSalesTypeOverride method
-func NewDeleteProductSalesTypeOverrideRequest(server string, id int, salesTypeId int) (*http.Request, error) {
+func NewDeleteProductSalesTypeOverrideRequest(server string, id int, salesTypeId int, params *DeleteProductSalesTypeOverrideParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10088,22 +11803,37 @@ func NewDeleteProductSalesTypeOverrideRequest(server string, id int, salesTypeId
 		return nil, err
 	}
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewPutProductSalesTypeOverrideRequest calls the generic PutProductSalesTypeOverride builder with application/json body
-func NewPutProductSalesTypeOverrideRequest(server string, id int, salesTypeId int, body PutProductSalesTypeOverrideJSONRequestBody) (*http.Request, error) {
+func NewPutProductSalesTypeOverrideRequest(server string, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, body PutProductSalesTypeOverrideJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPutProductSalesTypeOverrideRequestWithBody(server, id, salesTypeId, "application/json", bodyReader)
+	return NewPutProductSalesTypeOverrideRequestWithBody(server, id, salesTypeId, params, "application/json", bodyReader)
 }
 
 // NewPutProductSalesTypeOverrideRequestWithBody constructs an http.Request for the PutProductSalesTypeOverride method, with any body, and a specified content type
-func NewPutProductSalesTypeOverrideRequestWithBody(server string, id int, salesTypeId int, contentType string, body io.Reader) (*http.Request, error) {
+func NewPutProductSalesTypeOverrideRequestWithBody(server string, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10141,6 +11871,21 @@ func NewPutProductSalesTypeOverrideRequestWithBody(server string, id int, salesT
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -10296,6 +12041,18 @@ func NewGetSalesordersRequest(server string, params *GetSalesordersParams) (*htt
 
 		}
 
+		if params.ReferenceNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "referenceNumber", *params.ReferenceNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if params.CreatedFrom != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdFrom", *params.CreatedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
@@ -10359,18 +12116,18 @@ func NewGetSalesordersRequest(server string, params *GetSalesordersParams) (*htt
 }
 
 // NewPostSalesordersRequest calls the generic PostSalesorders builder with application/json body
-func NewPostSalesordersRequest(server string, body PostSalesordersJSONRequestBody) (*http.Request, error) {
+func NewPostSalesordersRequest(server string, params *PostSalesordersParams, body PostSalesordersJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostSalesordersRequestWithBody(server, "application/json", bodyReader)
+	return NewPostSalesordersRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewPostSalesordersRequestWithBody constructs an http.Request for the PostSalesorders method, with any body, and a specified content type
-func NewPostSalesordersRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostSalesordersRequestWithBody(server string, params *PostSalesordersParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -10395,11 +12152,26 @@ func NewPostSalesordersRequestWithBody(server string, contentType string, body i
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteSalesordersIdRequest constructs an http.Request for the DeleteSalesordersId method
-func NewDeleteSalesordersIdRequest(server string, id int32) (*http.Request, error) {
+func NewDeleteSalesordersIdRequest(server string, id int32, params *DeleteSalesordersIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10427,6 +12199,21 @@ func NewDeleteSalesordersIdRequest(server string, id int32) (*http.Request, erro
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -10467,18 +12254,18 @@ func NewGetSalesordersIdRequest(server string, id int32) (*http.Request, error) 
 }
 
 // NewPatchSalesordersIdRequest calls the generic PatchSalesordersId builder with application/json body
-func NewPatchSalesordersIdRequest(server string, id int32, body PatchSalesordersIdJSONRequestBody) (*http.Request, error) {
+func NewPatchSalesordersIdRequest(server string, id int32, params *PatchSalesordersIdParams, body PatchSalesordersIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchSalesordersIdRequestWithBody(server, id, "application/json", bodyReader)
+	return NewPatchSalesordersIdRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewPatchSalesordersIdRequestWithBody constructs an http.Request for the PatchSalesordersId method, with any body, and a specified content type
-func NewPatchSalesordersIdRequestWithBody(server string, id int32, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchSalesordersIdRequestWithBody(server string, id int32, params *PatchSalesordersIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10509,6 +12296,21 @@ func NewPatchSalesordersIdRequestWithBody(server string, id int32, contentType s
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -10602,6 +12404,17 @@ func NewPostSalesordersIdAttachmentsRequestWithBody(server string, id int32, par
 
 		req.Header.Set("Content-Type", headerParam1)
 
+		if params.IdempotencyKey != nil {
+			var headerParam2 string
+
+			headerParam2, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam2)
+		}
+
 	}
 
 	return req, nil
@@ -10642,18 +12455,18 @@ func NewGetSalesordersIdLinesRequest(server string, id int32) (*http.Request, er
 }
 
 // NewPostSalesordersIdLinesRequest calls the generic PostSalesordersIdLines builder with application/json body
-func NewPostSalesordersIdLinesRequest(server string, id int32, body PostSalesordersIdLinesJSONRequestBody) (*http.Request, error) {
+func NewPostSalesordersIdLinesRequest(server string, id int32, params *PostSalesordersIdLinesParams, body PostSalesordersIdLinesJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostSalesordersIdLinesRequestWithBody(server, id, "application/json", bodyReader)
+	return NewPostSalesordersIdLinesRequestWithBody(server, id, params, "application/json", bodyReader)
 }
 
 // NewPostSalesordersIdLinesRequestWithBody constructs an http.Request for the PostSalesordersIdLines method, with any body, and a specified content type
-func NewPostSalesordersIdLinesRequestWithBody(server string, id int32, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostSalesordersIdLinesRequestWithBody(server string, id int32, params *PostSalesordersIdLinesParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10685,11 +12498,26 @@ func NewPostSalesordersIdLinesRequestWithBody(server string, id int32, contentTy
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
 // NewDeleteSalesordersIdLinesLineIdRequest constructs an http.Request for the DeleteSalesordersIdLinesLineId method
-func NewDeleteSalesordersIdLinesLineIdRequest(server string, id int32, lineId int32) (*http.Request, error) {
+func NewDeleteSalesordersIdLinesLineIdRequest(server string, id int32, lineId int32, params *DeleteSalesordersIdLinesLineIdParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10724,6 +12552,21 @@ func NewDeleteSalesordersIdLinesLineIdRequest(server string, id int32, lineId in
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
 	}
 
 	return req, nil
@@ -10771,18 +12614,18 @@ func NewGetSalesordersIdLinesLineIdRequest(server string, id int32, lineId int32
 }
 
 // NewPatchSalesordersIdLinesLineIdRequest calls the generic PatchSalesordersIdLinesLineId builder with application/json body
-func NewPatchSalesordersIdLinesLineIdRequest(server string, id int32, lineId int32, body PatchSalesordersIdLinesLineIdJSONRequestBody) (*http.Request, error) {
+func NewPatchSalesordersIdLinesLineIdRequest(server string, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, body PatchSalesordersIdLinesLineIdJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPatchSalesordersIdLinesLineIdRequestWithBody(server, id, lineId, "application/json", bodyReader)
+	return NewPatchSalesordersIdLinesLineIdRequestWithBody(server, id, lineId, params, "application/json", bodyReader)
 }
 
 // NewPatchSalesordersIdLinesLineIdRequestWithBody constructs an http.Request for the PatchSalesordersIdLinesLineId method, with any body, and a specified content type
-func NewPatchSalesordersIdLinesLineIdRequestWithBody(server string, id int32, lineId int32, contentType string, body io.Reader) (*http.Request, error) {
+func NewPatchSalesordersIdLinesLineIdRequestWithBody(server string, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -10820,6 +12663,21 @@ func NewPatchSalesordersIdLinesLineIdRequestWithBody(server string, id int32, li
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
 
 	return req, nil
 }
@@ -11052,7 +12910,7 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.TransactionNumber != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionNumber", *params.TransactionNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionNumber", *params.TransactionNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11064,7 +12922,7 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.TransactionTypeId != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionTypeId", *params.TransactionTypeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionTypeId", *params.TransactionTypeId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11076,7 +12934,7 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.CustomerId != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customerId", *params.CustomerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customerId", *params.CustomerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11088,7 +12946,7 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.AccountId != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "accountId", *params.AccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "accountId", *params.AccountId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11100,7 +12958,19 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.AccountNumber != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "accountNumber", *params.AccountNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "accountNumber", *params.AccountNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.LinkId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "linkId", *params.LinkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11113,6 +12983,18 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 		if params.InvoiceNumber != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "invoiceNumber", *params.InvoiceNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InvoiceRemittanceReference != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "invoiceRemittanceReference", *params.InvoiceRemittanceReference, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11136,7 +13018,7 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.Limit != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11160,7 +13042,7 @@ func NewGetTransactionlinesRequest(server string, params *GetTransactionlinesPar
 
 		if params.Page != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page", *params.Page, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -11219,18 +13101,18 @@ func NewGetTransactionlinesIdRequest(server string, id string) (*http.Request, e
 }
 
 // NewPostTransactionsRequest calls the generic PostTransactions builder with application/json body
-func NewPostTransactionsRequest(server string, body PostTransactionsJSONRequestBody) (*http.Request, error) {
+func NewPostTransactionsRequest(server string, params *PostTransactionsParams, body PostTransactionsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewPostTransactionsRequestWithBody(server, "application/json", bodyReader)
+	return NewPostTransactionsRequestWithBody(server, params, "application/json", bodyReader)
 }
 
 // NewPostTransactionsRequestWithBody constructs an http.Request for the PostTransactions method, with any body, and a specified content type
-func NewPostTransactionsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+func NewPostTransactionsRequestWithBody(server string, params *PostTransactionsParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -11255,6 +13137,21 @@ func NewPostTransactionsRequestWithBody(server string, contentType string, body 
 
 	req.Header.Add("Content-Type", contentType)
 
+	if params != nil {
+
+		if params.IdempotencyKey != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Idempotency-Key", *params.IdempotencyKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Idempotency-Key", headerParam0)
+		}
+
+	}
+
 	return req, nil
 }
 
@@ -11275,6 +13172,325 @@ func NewGetTransactiontypesRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetVouchersRequest constructs an http.Request for the GetVouchers method
+func NewGetVouchersRequest(server string, params *GetVouchersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/vouchers")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ContinuationToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "continuationToken", *params.ContinuationToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Status != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "status", *params.Status, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.DocumentType != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "documentType", *params.DocumentType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TransactionTypeNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionTypeNumber", *params.TransactionTypeNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CustomerId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "customerId", *params.CustomerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InvoiceNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "invoiceNumber", *params.InvoiceNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InvoiceDueDateFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "invoiceDueDateFrom", *params.InvoiceDueDateFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.InvoiceDueDateTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "invoiceDueDateTo", *params.InvoiceDueDateTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CurrencyCode != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "currencyCode", *params.CurrencyCode, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Comment != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "comment", *params.Comment, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TransactionDateFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionDateFrom", *params.TransactionDateFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.TransactionDateTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "transactionDateTo", *params.TransactionDateTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdFrom", *params.CreatedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.CreatedTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "createdTo", *params.CreatedTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ModifiedFrom != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "modifiedFrom", *params.ModifiedFrom, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ModifiedTo != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "modifiedTo", *params.ModifiedTo, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetVouchersVoucherIdPagesRequest constructs an http.Request for the GetVouchersVoucherIdPages method
+func NewGetVouchersVoucherIdPagesRequest(server string, voucherId VoucherId, params *GetVouchersVoucherIdPagesParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "voucherId", voucherId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/vouchers/%s/pages", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "limit", *params.Limit, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: "int32"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ContinuationToken != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "continuationToken", *params.ContinuationToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -11381,7 +13597,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-	PostBankaccountsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error)
+	PostBankaccountsWithBodyWithResponse(ctx context.Context, params *PostBankaccountsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error)
 
 	// PostBankaccountsWithResponse Create a bank account
 	//
@@ -11390,7 +13606,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-	PostBankaccountsWithResponse(ctx context.Context, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error)
+	PostBankaccountsWithResponse(ctx context.Context, params *PostBankaccountsParams, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error)
 
 	// GetBankaccountsIdWithResponse Read a bank account by ID
 	//
@@ -11408,7 +13624,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-	PostBankaccountsIdBalancesWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error)
+	PostBankaccountsIdBalancesWithBodyWithResponse(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error)
 
 	// PostBankaccountsIdBalancesWithResponse Create a new bank account balance
 	//
@@ -11417,7 +13633,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-	PostBankaccountsIdBalancesWithResponse(ctx context.Context, id string, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error)
+	PostBankaccountsIdBalancesWithResponse(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error)
 
 	// GetBanktransactionsWithResponse Read bank transactions
 	//
@@ -11442,7 +13658,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-	PostBanktransactionsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error)
+	PostBanktransactionsWithBodyWithResponse(ctx context.Context, params *PostBanktransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error)
 
 	// PostBanktransactionsWithResponse Create a new bank transaction
 	//
@@ -11458,7 +13674,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-	PostBanktransactionsWithResponse(ctx context.Context, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error)
+	PostBanktransactionsWithResponse(ctx context.Context, params *PostBanktransactionsParams, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error)
 
 	// GetBanktransactionsBankTransactionReferenceWithResponse Read a bank transaction by bank transaction reference
 	//
@@ -11498,7 +13714,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /customers (the `CreateCustomer` operationId).
-	CreateCustomerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error)
+	CreateCustomerWithBodyWithResponse(ctx context.Context, params *CreateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error)
 
 	// CreateCustomerWithResponse Create a customer
 	//
@@ -11511,7 +13727,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /customers (the `CreateCustomer` operationId).
-	CreateCustomerWithResponse(ctx context.Context, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error)
+	CreateCustomerWithResponse(ctx context.Context, params *CreateCustomerParams, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error)
 
 	// DeleteCustomersCustomerIdWithResponse Delete a customer
 	//
@@ -11520,7 +13736,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /customers/{customerId} (the `DeleteCustomersCustomerId` operationId).
-	DeleteCustomersCustomerIdWithResponse(ctx context.Context, customerId CustomerId, reqEditors ...RequestEditorFn) (*DeleteCustomersCustomerIdResponse, error)
+	DeleteCustomersCustomerIdWithResponse(ctx context.Context, customerId CustomerId, params *DeleteCustomersCustomerIdParams, reqEditors ...RequestEditorFn) (*DeleteCustomersCustomerIdResponse, error)
 
 	// GetCustomersCustomerIdWithResponse Read a customer by ID
 	//
@@ -11538,7 +13754,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-	UpdateCustomerWithBodyWithResponse(ctx context.Context, customerId CustomerId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error)
+	UpdateCustomerWithBodyWithResponse(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error)
 
 	// UpdateCustomerWithResponse Update a customer
 	//
@@ -11547,7 +13763,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-	UpdateCustomerWithResponse(ctx context.Context, customerId CustomerId, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error)
+	UpdateCustomerWithResponse(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error)
 
 	// GetCustomerBankAccountsWithResponse Read customer bank accounts
 	//
@@ -11565,7 +13781,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-	CreateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error)
+	CreateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error)
 
 	// CreateCustomerBankAccountWithResponse Create customer bank account
 	//
@@ -11574,7 +13790,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-	CreateCustomerBankAccountWithResponse(ctx context.Context, customerId string, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error)
+	CreateCustomerBankAccountWithResponse(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error)
 
 	// GetCustomerBankAccountWithResponse Read specific customer bank account
 	//
@@ -11592,7 +13808,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-	UpdateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, accountNumber string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error)
+	UpdateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error)
 
 	// UpdateCustomerBankAccountWithResponse Update customer bank account
 	//
@@ -11601,7 +13817,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-	UpdateCustomerBankAccountWithResponse(ctx context.Context, customerId string, accountNumber string, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error)
+	UpdateCustomerBankAccountWithResponse(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error)
 
 	// GetDimensionsWithResponse performs a GET /dimensions (the `GetDimensions` operationId) request.
 	//
@@ -11645,14 +13861,14 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-	PostFileUploadWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error)
+	PostFileUploadWithBodyWithResponse(ctx context.Context, params *PostFileUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error)
 
 	// PostFileUploadWithResponse Initiate a file upload process
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-	PostFileUploadWithResponse(ctx context.Context, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error)
+	PostFileUploadWithResponse(ctx context.Context, params *PostFileUploadParams, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error)
 
 	// GetFileUploadStatusWithResponse Get the status of a file upload
 	//
@@ -11693,6 +13909,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /me (the `GetMe` operationId).
 	GetMeWithResponse(ctx context.Context, params *GetMeParams, reqEditors ...RequestEditorFn) (*GetMeResponse, error)
+
+	// GetApplicationClientsWithResponse Read clients that granted access
+	//
+	// Read the organizations that have granted the calling application access.
+	//
+	// The application is identified by the access token used for the request, so an application
+	// can only ever read its own grants. There is no way to ask on behalf of another application.
+	//
+	// An application with no grants gets an empty array.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /me/application/clients (the `GetApplicationClients` operationId).
+	GetApplicationClientsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApplicationClientsResponse, error)
 
 	// GetMeIdentifiersWithResponse Read identifiers
 	//
@@ -11832,7 +14062,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /productcategories (the `CreateCategory` operationId).
-	CreateCategoryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error)
+	CreateCategoryWithBodyWithResponse(ctx context.Context, params *CreateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error)
 
 	// CreateCategoryWithResponse Create a product category
 	//
@@ -11841,7 +14071,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /productcategories (the `CreateCategory` operationId).
-	CreateCategoryWithResponse(ctx context.Context, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error)
+	CreateCategoryWithResponse(ctx context.Context, params *CreateCategoryParams, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error)
 
 	// DeleteCategoryWithResponse Delete a product category
 	//
@@ -11850,7 +14080,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /productcategories/{id} (the `DeleteCategory` operationId).
-	DeleteCategoryWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteCategoryResponse, error)
+	DeleteCategoryWithResponse(ctx context.Context, id int32, params *DeleteCategoryParams, reqEditors ...RequestEditorFn) (*DeleteCategoryResponse, error)
 
 	// GetProductcategoriesIdWithResponse Read a product category by ID
 	//
@@ -11868,7 +14098,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-	UpdateCategoryWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error)
+	UpdateCategoryWithBodyWithResponse(ctx context.Context, id int32, params *UpdateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error)
 
 	// UpdateCategoryWithResponse Update a product category
 	//
@@ -11877,7 +14107,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-	UpdateCategoryWithResponse(ctx context.Context, id int32, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error)
+	UpdateCategoryWithResponse(ctx context.Context, id int32, params *UpdateCategoryParams, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error)
 
 	// GetProductsWithResponse Read products
 	//
@@ -11895,7 +14125,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /products (the `CreateProduct` operationId).
-	CreateProductWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductResponse, error)
+	CreateProductWithBodyWithResponse(ctx context.Context, params *CreateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductResponse, error)
 
 	// CreateProductWithResponse Create a product
 	//
@@ -11904,7 +14134,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /products (the `CreateProduct` operationId).
-	CreateProductWithResponse(ctx context.Context, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProductResponse, error)
+	CreateProductWithResponse(ctx context.Context, params *CreateProductParams, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProductResponse, error)
 
 	// DeleteProductWithResponse Delete a product
 	//
@@ -11913,7 +14143,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /products/{id} (the `DeleteProduct` operationId).
-	DeleteProductWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteProductResponse, error)
+	DeleteProductWithResponse(ctx context.Context, id int32, params *DeleteProductParams, reqEditors ...RequestEditorFn) (*DeleteProductResponse, error)
 
 	// GetProductsIdWithResponse Read a product by ID
 	//
@@ -11931,7 +14161,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-	UpdateProductWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error)
+	UpdateProductWithBodyWithResponse(ctx context.Context, id int32, params *UpdateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error)
 
 	// UpdateProductWithResponse Update a product
 	//
@@ -11940,7 +14170,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-	UpdateProductWithResponse(ctx context.Context, id int32, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error)
+	UpdateProductWithResponse(ctx context.Context, id int32, params *UpdateProductParams, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error)
 
 	// GetProductDimensionsWithResponse Read product dimensions
 	//
@@ -11958,7 +14188,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /products/{id}/dimensions/{dimensionId} (the `DeleteProductDimension` operationId).
-	DeleteProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, reqEditors ...RequestEditorFn) (*DeleteProductDimensionResponse, error)
+	DeleteProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, params *DeleteProductDimensionParams, reqEditors ...RequestEditorFn) (*DeleteProductDimensionResponse, error)
 
 	// UpdateProductDimensionWithBodyWithResponse Update a product dimension
 	//
@@ -11967,7 +14197,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-	UpdateProductDimensionWithBodyWithResponse(ctx context.Context, id int, dimensionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error)
+	UpdateProductDimensionWithBodyWithResponse(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error)
 
 	// UpdateProductDimensionWithResponse Update a product dimension
 	//
@@ -11976,35 +14206,35 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-	UpdateProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error)
+	UpdateProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error)
 
 	// GetProductSalesTypeOverridesWithResponse Get the sales type overrides for a product
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /products/{id}/salestypeOverrides (the `GetProductSalesTypeOverrides` operationId).
-	GetProductSalesTypeOverridesWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*GetProductSalesTypeOverridesResponse, error)
+	GetProductSalesTypeOverridesWithResponse(ctx context.Context, id int, params *GetProductSalesTypeOverridesParams, reqEditors ...RequestEditorFn) (*GetProductSalesTypeOverridesResponse, error)
 
 	// DeleteProductSalesTypeOverrideWithResponse Delete a sales type override for a product
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /products/{id}/salestypeOverrides/{salesTypeId} (the `DeleteProductSalesTypeOverride` operationId).
-	DeleteProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, reqEditors ...RequestEditorFn) (*DeleteProductSalesTypeOverrideResponse, error)
+	DeleteProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, params *DeleteProductSalesTypeOverrideParams, reqEditors ...RequestEditorFn) (*DeleteProductSalesTypeOverrideResponse, error)
 
 	// PutProductSalesTypeOverrideWithBodyWithResponse Create or update a sales type override for a product
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-	PutProductSalesTypeOverrideWithBodyWithResponse(ctx context.Context, id int, salesTypeId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error)
+	PutProductSalesTypeOverrideWithBodyWithResponse(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error)
 
 	// PutProductSalesTypeOverrideWithResponse Create or update a sales type override for a product
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-	PutProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error)
+	PutProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error)
 
 	// GetUnitsWithResponse Read product units
 	//
@@ -12031,7 +14261,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-	PostSalesordersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error)
+	PostSalesordersWithBodyWithResponse(ctx context.Context, params *PostSalesordersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error)
 
 	// PostSalesordersWithResponse Create a sales order
 	//
@@ -12040,7 +14270,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-	PostSalesordersWithResponse(ctx context.Context, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error)
+	PostSalesordersWithResponse(ctx context.Context, params *PostSalesordersParams, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error)
 
 	// DeleteSalesordersIdWithResponse Delete a sales order
 	//
@@ -12049,7 +14279,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /salesorders/{id} (the `DeleteSalesordersId` operationId).
-	DeleteSalesordersIdWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdResponse, error)
+	DeleteSalesordersIdWithResponse(ctx context.Context, id int32, params *DeleteSalesordersIdParams, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdResponse, error)
 
 	// GetSalesordersIdWithResponse Read a sales order by ID
 	//
@@ -12067,7 +14297,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-	PatchSalesordersIdWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error)
+	PatchSalesordersIdWithBodyWithResponse(ctx context.Context, id int32, params *PatchSalesordersIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error)
 
 	// PatchSalesordersIdWithResponse Update a sales order
 	//
@@ -12076,7 +14306,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-	PatchSalesordersIdWithResponse(ctx context.Context, id int32, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error)
+	PatchSalesordersIdWithResponse(ctx context.Context, id int32, params *PatchSalesordersIdParams, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error)
 
 	// GetSalesordersIdAttachmentsWithResponse Read sales order attachments
 	//
@@ -12112,7 +14342,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-	PostSalesordersIdLinesWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error)
+	PostSalesordersIdLinesWithBodyWithResponse(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error)
 
 	// PostSalesordersIdLinesWithResponse Create a sales order line
 	//
@@ -12121,7 +14351,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-	PostSalesordersIdLinesWithResponse(ctx context.Context, id int32, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error)
+	PostSalesordersIdLinesWithResponse(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error)
 
 	// DeleteSalesordersIdLinesLineIdWithResponse Delete a sales order line
 	//
@@ -12130,7 +14360,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /salesorders/{id}/lines/{lineId} (the `DeleteSalesordersIdLinesLineId` operationId).
-	DeleteSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdLinesLineIdResponse, error)
+	DeleteSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, params *DeleteSalesordersIdLinesLineIdParams, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdLinesLineIdResponse, error)
 
 	// GetSalesordersIdLinesLineIdWithResponse Read a sales order line by ID
 	//
@@ -12148,7 +14378,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-	PatchSalesordersIdLinesLineIdWithBodyWithResponse(ctx context.Context, id int32, lineId int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error)
+	PatchSalesordersIdLinesLineIdWithBodyWithResponse(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error)
 
 	// PatchSalesordersIdLinesLineIdWithResponse Update a sales order line
 	//
@@ -12157,7 +14387,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-	PatchSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error)
+	PatchSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error)
 
 	// GetSalestypesWithResponse Read sales types
 	//
@@ -12218,14 +14448,14 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /transactions (the `PostTransactions` operationId).
-	PostTransactionsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error)
+	PostTransactionsWithBodyWithResponse(ctx context.Context, params *PostTransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error)
 
 	// PostTransactionsWithResponse Post a transaction to the general ledger
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /transactions (the `PostTransactions` operationId).
-	PostTransactionsWithResponse(ctx context.Context, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error)
+	PostTransactionsWithResponse(ctx context.Context, params *PostTransactionsParams, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error)
 
 	// GetTransactiontypesWithResponse Read transaction types
 	//
@@ -12235,6 +14465,26 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /transactiontypes (the `GetTransactiontypes` operationId).
 	GetTransactiontypesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTransactiontypesResponse, error)
+
+	// GetVouchersWithResponse Read vouchers
+	//
+	// Read a list of vouchers.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /vouchers (the `GetVouchers` operationId).
+	GetVouchersWithResponse(ctx context.Context, params *GetVouchersParams, reqEditors ...RequestEditorFn) (*GetVouchersResponse, error)
+
+	// GetVouchersVoucherIdPagesWithResponse Read the attachment pages of a voucher
+	//
+	// Read the pages of the source file attached to a voucher, with pre-signed thumbnail and preview URLs.
+	// Pages are not included in `GET /vouchers`. Call this endpoint using the voucher ID regardless of whether `documentId` is present; a voucher without pages returns an empty list.
+	// The URLs expire after a limited time; re-fetch the pages to obtain fresh ones.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /vouchers/{voucherId}/pages (the `GetVouchersVoucherIdPages` operationId).
+	GetVouchersVoucherIdPagesWithResponse(ctx context.Context, voucherId VoucherId, params *GetVouchersVoucherIdPagesParams, reqEditors ...RequestEditorFn) (*GetVouchersVoucherIdPagesResponse, error)
 }
 
 // GetAccountbalancesResponse200Headers the declared response headers of an HTTP 200 response for GetAccountbalances
@@ -12491,6 +14741,44 @@ func (r GetBankaccountsResponse) ContentType() string {
 type PostBankaccountsResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsResponse400Headers the declared response headers of an HTTP 400 response for PostBankaccounts
+type PostBankaccountsResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsResponse409Headers the declared response headers of an HTTP 409 response for PostBankaccounts
+type PostBankaccountsResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsResponse422Headers the declared response headers of an HTTP 422 response for PostBankaccounts
+type PostBankaccountsResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsResponse503Headers the declared response headers of an HTTP 503 response for PostBankaccounts
+type PostBankaccountsResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -12499,13 +14787,49 @@ type PostBankaccountsResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *BankAccountResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *PostBankaccountsResponse201Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *PostBankaccountsResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostBankaccountsResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostBankaccountsResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostBankaccountsResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r PostBankaccountsResponse) GetJSON201() *BankAccountResponse {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostBankaccountsResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostBankaccountsResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostBankaccountsResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostBankaccountsResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -12591,6 +14915,44 @@ func (r GetBankaccountsIdResponse) ContentType() string {
 type PostBankaccountsIdBalancesResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsIdBalancesResponse400Headers the declared response headers of an HTTP 400 response for PostBankaccountsIdBalances
+type PostBankaccountsIdBalancesResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsIdBalancesResponse409Headers the declared response headers of an HTTP 409 response for PostBankaccountsIdBalances
+type PostBankaccountsIdBalancesResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsIdBalancesResponse422Headers the declared response headers of an HTTP 422 response for PostBankaccountsIdBalances
+type PostBankaccountsIdBalancesResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBankaccountsIdBalancesResponse503Headers the declared response headers of an HTTP 503 response for PostBankaccountsIdBalances
+type PostBankaccountsIdBalancesResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -12599,13 +14961,49 @@ type PostBankaccountsIdBalancesResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *BankAccountBalanceResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *PostBankaccountsIdBalancesResponse201Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *PostBankaccountsIdBalancesResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostBankaccountsIdBalancesResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostBankaccountsIdBalancesResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostBankaccountsIdBalancesResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r PostBankaccountsIdBalancesResponse) GetJSON201() *BankAccountBalanceResponse {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostBankaccountsIdBalancesResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostBankaccountsIdBalancesResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostBankaccountsIdBalancesResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostBankaccountsIdBalancesResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -12692,6 +15090,44 @@ func (r GetBanktransactionsResponse) ContentType() string {
 type PostBanktransactionsResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBanktransactionsResponse400Headers the declared response headers of an HTTP 400 response for PostBanktransactions
+type PostBanktransactionsResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBanktransactionsResponse409Headers the declared response headers of an HTTP 409 response for PostBanktransactions
+type PostBanktransactionsResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBanktransactionsResponse422Headers the declared response headers of an HTTP 422 response for PostBanktransactions
+type PostBanktransactionsResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostBanktransactionsResponse503Headers the declared response headers of an HTTP 503 response for PostBanktransactions
+type PostBanktransactionsResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -12700,13 +15136,49 @@ type PostBanktransactionsResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *BankTransactionResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *PostBanktransactionsResponse201Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *PostBanktransactionsResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostBanktransactionsResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostBanktransactionsResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostBanktransactionsResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r PostBanktransactionsResponse) GetJSON201() *BankTransactionResponse {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostBanktransactionsResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostBanktransactionsResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostBanktransactionsResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostBanktransactionsResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -12902,6 +15374,17 @@ func (r GetCustomersResponse) ContentType() string {
 type CreateCustomerResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerResponse400Headers the declared response headers of an HTTP 400 response for CreateCustomer
+type CreateCustomerResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -12909,6 +15392,35 @@ type CreateCustomerResponse200Headers struct {
 type CreateCustomerResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerResponse409Headers the declared response headers of an HTTP 409 response for CreateCustomer
+type CreateCustomerResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerResponse422Headers the declared response headers of an HTTP 422 response for CreateCustomer
+type CreateCustomerResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerResponse503Headers the declared response headers of an HTTP 503 response for CreateCustomer
+type CreateCustomerResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -12917,15 +15429,51 @@ type CreateCustomerResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CustomerResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *CreateCustomerResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *CreateCustomerResponse400Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *CreateCustomerResponse401Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *CreateCustomerResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *CreateCustomerResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *CreateCustomerResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r CreateCustomerResponse) GetJSON200() *CustomerResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateCustomerResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateCustomerResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateCustomerResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateCustomerResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -12961,6 +15509,17 @@ func (r CreateCustomerResponse) ContentType() string {
 type DeleteCustomersCustomerIdResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCustomersCustomerIdResponse400Headers the declared response headers of an HTTP 400 response for DeleteCustomersCustomerId
+type DeleteCustomersCustomerIdResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -12968,16 +15527,81 @@ type DeleteCustomersCustomerIdResponse204Headers struct {
 type DeleteCustomersCustomerIdResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCustomersCustomerIdResponse409Headers the declared response headers of an HTTP 409 response for DeleteCustomersCustomerId
+type DeleteCustomersCustomerIdResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCustomersCustomerIdResponse422Headers the declared response headers of an HTTP 422 response for DeleteCustomersCustomerId
+type DeleteCustomersCustomerIdResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCustomersCustomerIdResponse503Headers the declared response headers of an HTTP 503 response for DeleteCustomersCustomerId
+type DeleteCustomersCustomerIdResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteCustomersCustomerIdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteCustomersCustomerIdResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteCustomersCustomerIdResponse400Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *DeleteCustomersCustomerIdResponse401Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DeleteCustomersCustomerIdResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteCustomersCustomerIdResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteCustomersCustomerIdResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteCustomersCustomerIdResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteCustomersCustomerIdResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteCustomersCustomerIdResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteCustomersCustomerIdResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -13072,6 +15696,17 @@ func (r GetCustomersCustomerIdResponse) ContentType() string {
 type UpdateCustomerResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerResponse400Headers the declared response headers of an HTTP 400 response for UpdateCustomer
+type UpdateCustomerResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13079,6 +15714,35 @@ type UpdateCustomerResponse200Headers struct {
 type UpdateCustomerResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerResponse409Headers the declared response headers of an HTTP 409 response for UpdateCustomer
+type UpdateCustomerResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerResponse422Headers the declared response headers of an HTTP 422 response for UpdateCustomer
+type UpdateCustomerResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerResponse503Headers the declared response headers of an HTTP 503 response for UpdateCustomer
+type UpdateCustomerResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13087,15 +15751,51 @@ type UpdateCustomerResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CustomerResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *UpdateCustomerResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *UpdateCustomerResponse400Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *UpdateCustomerResponse401Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *UpdateCustomerResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *UpdateCustomerResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *UpdateCustomerResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateCustomerResponse) GetJSON200() *CustomerResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateCustomerResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateCustomerResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateCustomerResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateCustomerResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -13190,6 +15890,8 @@ func (r GetCustomerBankAccountsResponse) ContentType() string {
 type CreateCustomerBankAccountResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13197,6 +15899,8 @@ type CreateCustomerBankAccountResponse201Headers struct {
 type CreateCustomerBankAccountResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13204,6 +15908,35 @@ type CreateCustomerBankAccountResponse400Headers struct {
 type CreateCustomerBankAccountResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerBankAccountResponse409Headers the declared response headers of an HTTP 409 response for CreateCustomerBankAccount
+type CreateCustomerBankAccountResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerBankAccountResponse422Headers the declared response headers of an HTTP 422 response for CreateCustomerBankAccount
+type CreateCustomerBankAccountResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCustomerBankAccountResponse503Headers the declared response headers of an HTTP 503 response for CreateCustomerBankAccount
+type CreateCustomerBankAccountResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13212,17 +15945,51 @@ type CreateCustomerBankAccountResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CustomerBankAccount
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *CreateCustomerBankAccountResponse201Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
 	Headers400 *CreateCustomerBankAccountResponse400Headers
 	// Headers401 the parsed response headers for an HTTP 401 response
 	Headers401 *CreateCustomerBankAccountResponse401Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *CreateCustomerBankAccountResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *CreateCustomerBankAccountResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *CreateCustomerBankAccountResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateCustomerBankAccountResponse) GetJSON201() *CustomerBankAccount {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateCustomerBankAccountResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateCustomerBankAccountResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateCustomerBankAccountResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateCustomerBankAccountResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -13326,6 +16093,8 @@ func (r GetCustomerBankAccountResponse) ContentType() string {
 type UpdateCustomerBankAccountResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13333,6 +16102,8 @@ type UpdateCustomerBankAccountResponse200Headers struct {
 type UpdateCustomerBankAccountResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13340,6 +16111,8 @@ type UpdateCustomerBankAccountResponse400Headers struct {
 type UpdateCustomerBankAccountResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13347,6 +16120,35 @@ type UpdateCustomerBankAccountResponse401Headers struct {
 type UpdateCustomerBankAccountResponse404Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerBankAccountResponse409Headers the declared response headers of an HTTP 409 response for UpdateCustomerBankAccount
+type UpdateCustomerBankAccountResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerBankAccountResponse422Headers the declared response headers of an HTTP 422 response for UpdateCustomerBankAccount
+type UpdateCustomerBankAccountResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCustomerBankAccountResponse503Headers the declared response headers of an HTTP 503 response for UpdateCustomerBankAccount
+type UpdateCustomerBankAccountResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13355,6 +16157,14 @@ type UpdateCustomerBankAccountResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CustomerBankAccount
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *UpdateCustomerBankAccountResponse200Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
@@ -13363,11 +16173,37 @@ type UpdateCustomerBankAccountResponse struct {
 	Headers401 *UpdateCustomerBankAccountResponse401Headers
 	// Headers404 the parsed response headers for an HTTP 404 response
 	Headers404 *UpdateCustomerBankAccountResponse404Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *UpdateCustomerBankAccountResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *UpdateCustomerBankAccountResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *UpdateCustomerBankAccountResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateCustomerBankAccountResponse) GetJSON200() *CustomerBankAccount {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateCustomerBankAccountResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateCustomerBankAccountResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateCustomerBankAccountResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateCustomerBankAccountResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -13507,6 +16343,13 @@ type GetDimensionsDimensionTypeElementsResponse200Headers struct {
 	XTraceId                      *string
 }
 
+// GetDimensionsDimensionTypeElementsResponse400Headers the declared response headers of an HTTP 400 response for GetDimensionsDimensionTypeElements
+type GetDimensionsDimensionTypeElementsResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
 type GetDimensionsDimensionTypeElementsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13514,6 +16357,8 @@ type GetDimensionsDimensionTypeElementsResponse struct {
 	JSON200 *[]DimensionElement
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetDimensionsDimensionTypeElementsResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *GetDimensionsDimensionTypeElementsResponse400Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -13654,6 +16499,8 @@ func (r GetDocumentsDocumentIdResponse) ContentType() string {
 type PostFileUploadResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13661,6 +16508,8 @@ type PostFileUploadResponse200Headers struct {
 type PostFileUploadResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13668,6 +16517,8 @@ type PostFileUploadResponse400Headers struct {
 type PostFileUploadResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13675,6 +16526,35 @@ type PostFileUploadResponse401Headers struct {
 type PostFileUploadResponse403Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostFileUploadResponse409Headers the declared response headers of an HTTP 409 response for PostFileUpload
+type PostFileUploadResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostFileUploadResponse422Headers the declared response headers of an HTTP 422 response for PostFileUpload
+type PostFileUploadResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostFileUploadResponse503Headers the declared response headers of an HTTP 503 response for PostFileUpload
+type PostFileUploadResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -13683,6 +16563,14 @@ type PostFileUploadResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *FileUploadResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *PostFileUploadResponse200Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
@@ -13691,11 +16579,37 @@ type PostFileUploadResponse struct {
 	Headers401 *PostFileUploadResponse401Headers
 	// Headers403 the parsed response headers for an HTTP 403 response
 	Headers403 *PostFileUploadResponse403Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostFileUploadResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostFileUploadResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostFileUploadResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PostFileUploadResponse) GetJSON200() *FileUploadResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostFileUploadResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostFileUploadResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostFileUploadResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostFileUploadResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -13898,6 +16812,57 @@ func (r GetMeResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetMeResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetApplicationClientsResponse200Headers the declared response headers of an HTTP 200 response for GetApplicationClients
+type GetApplicationClientsResponse200Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	Link                          *string
+	XTraceId                      *string
+}
+
+type GetApplicationClientsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]ApplicationClientModel
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetApplicationClientsResponse200Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetApplicationClientsResponse) GetJSON200() *[]ApplicationClientModel {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetApplicationClientsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetApplicationClientsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetApplicationClientsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetApplicationClientsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -14563,6 +17528,44 @@ func (r GetCategoriesResponse) ContentType() string {
 type CreateCategoryResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCategoryResponse400Headers the declared response headers of an HTTP 400 response for CreateCategory
+type CreateCategoryResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCategoryResponse409Headers the declared response headers of an HTTP 409 response for CreateCategory
+type CreateCategoryResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCategoryResponse422Headers the declared response headers of an HTTP 422 response for CreateCategory
+type CreateCategoryResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateCategoryResponse503Headers the declared response headers of an HTTP 503 response for CreateCategory
+type CreateCategoryResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -14571,13 +17574,49 @@ type CreateCategoryResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *CategoryResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *CreateCategoryResponse201Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *CreateCategoryResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *CreateCategoryResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *CreateCategoryResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *CreateCategoryResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateCategoryResponse) GetJSON201() *CategoryResponse {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateCategoryResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateCategoryResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateCategoryResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateCategoryResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -14613,14 +17652,88 @@ func (r CreateCategoryResponse) ContentType() string {
 type DeleteCategoryResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCategoryResponse400Headers the declared response headers of an HTTP 400 response for DeleteCategory
+type DeleteCategoryResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCategoryResponse409Headers the declared response headers of an HTTP 409 response for DeleteCategory
+type DeleteCategoryResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCategoryResponse422Headers the declared response headers of an HTTP 422 response for DeleteCategory
+type DeleteCategoryResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteCategoryResponse503Headers the declared response headers of an HTTP 503 response for DeleteCategory
+type DeleteCategoryResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteCategoryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteCategoryResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteCategoryResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DeleteCategoryResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteCategoryResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteCategoryResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteCategoryResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteCategoryResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteCategoryResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteCategoryResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -14706,6 +17819,44 @@ func (r GetProductcategoriesIdResponse) ContentType() string {
 type UpdateCategoryResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCategoryResponse400Headers the declared response headers of an HTTP 400 response for UpdateCategory
+type UpdateCategoryResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCategoryResponse409Headers the declared response headers of an HTTP 409 response for UpdateCategory
+type UpdateCategoryResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCategoryResponse422Headers the declared response headers of an HTTP 422 response for UpdateCategory
+type UpdateCategoryResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateCategoryResponse503Headers the declared response headers of an HTTP 503 response for UpdateCategory
+type UpdateCategoryResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -14714,13 +17865,49 @@ type UpdateCategoryResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *CategoryResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *UpdateCategoryResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *UpdateCategoryResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *UpdateCategoryResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *UpdateCategoryResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *UpdateCategoryResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateCategoryResponse) GetJSON200() *CategoryResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateCategoryResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateCategoryResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateCategoryResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateCategoryResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -14807,6 +17994,44 @@ func (r GetProductsResponse) ContentType() string {
 type CreateProductResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateProductResponse400Headers the declared response headers of an HTTP 400 response for CreateProduct
+type CreateProductResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateProductResponse409Headers the declared response headers of an HTTP 409 response for CreateProduct
+type CreateProductResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateProductResponse422Headers the declared response headers of an HTTP 422 response for CreateProduct
+type CreateProductResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// CreateProductResponse503Headers the declared response headers of an HTTP 503 response for CreateProduct
+type CreateProductResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -14815,13 +18040,49 @@ type CreateProductResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *ProductResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *CreateProductResponse201Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *CreateProductResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *CreateProductResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *CreateProductResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *CreateProductResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r CreateProductResponse) GetJSON201() *ProductResponse {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r CreateProductResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r CreateProductResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateProductResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r CreateProductResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -14857,14 +18118,88 @@ func (r CreateProductResponse) ContentType() string {
 type DeleteProductResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductResponse400Headers the declared response headers of an HTTP 400 response for DeleteProduct
+type DeleteProductResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductResponse409Headers the declared response headers of an HTTP 409 response for DeleteProduct
+type DeleteProductResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductResponse422Headers the declared response headers of an HTTP 422 response for DeleteProduct
+type DeleteProductResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductResponse503Headers the declared response headers of an HTTP 503 response for DeleteProduct
+type DeleteProductResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteProductResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteProductResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteProductResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DeleteProductResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteProductResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteProductResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteProductResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteProductResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteProductResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteProductResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -14950,6 +18285,44 @@ func (r GetProductsIdResponse) ContentType() string {
 type UpdateProductResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductResponse400Headers the declared response headers of an HTTP 400 response for UpdateProduct
+type UpdateProductResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductResponse409Headers the declared response headers of an HTTP 409 response for UpdateProduct
+type UpdateProductResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductResponse422Headers the declared response headers of an HTTP 422 response for UpdateProduct
+type UpdateProductResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductResponse503Headers the declared response headers of an HTTP 503 response for UpdateProduct
+type UpdateProductResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -14958,13 +18331,49 @@ type UpdateProductResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ProductResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *UpdateProductResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *UpdateProductResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *UpdateProductResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *UpdateProductResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *UpdateProductResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateProductResponse) GetJSON200() *ProductResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateProductResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateProductResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateProductResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateProductResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15050,14 +18459,88 @@ func (r GetProductDimensionsResponse) ContentType() string {
 type DeleteProductDimensionResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductDimensionResponse400Headers the declared response headers of an HTTP 400 response for DeleteProductDimension
+type DeleteProductDimensionResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductDimensionResponse409Headers the declared response headers of an HTTP 409 response for DeleteProductDimension
+type DeleteProductDimensionResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductDimensionResponse422Headers the declared response headers of an HTTP 422 response for DeleteProductDimension
+type DeleteProductDimensionResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductDimensionResponse503Headers the declared response headers of an HTTP 503 response for DeleteProductDimension
+type DeleteProductDimensionResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteProductDimensionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteProductDimensionResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteProductDimensionResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DeleteProductDimensionResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteProductDimensionResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteProductDimensionResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteProductDimensionResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteProductDimensionResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteProductDimensionResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteProductDimensionResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15093,6 +18576,44 @@ func (r DeleteProductDimensionResponse) ContentType() string {
 type UpdateProductDimensionResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductDimensionResponse400Headers the declared response headers of an HTTP 400 response for UpdateProductDimension
+type UpdateProductDimensionResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductDimensionResponse409Headers the declared response headers of an HTTP 409 response for UpdateProductDimension
+type UpdateProductDimensionResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductDimensionResponse422Headers the declared response headers of an HTTP 422 response for UpdateProductDimension
+type UpdateProductDimensionResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// UpdateProductDimensionResponse503Headers the declared response headers of an HTTP 503 response for UpdateProductDimension
+type UpdateProductDimensionResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15101,13 +18622,49 @@ type UpdateProductDimensionResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ProductDimensionsResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *UpdateProductDimensionResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *UpdateProductDimensionResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *UpdateProductDimensionResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *UpdateProductDimensionResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *UpdateProductDimensionResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r UpdateProductDimensionResponse) GetJSON200() *ProductDimensionsResponse {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r UpdateProductDimensionResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r UpdateProductDimensionResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateProductDimensionResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r UpdateProductDimensionResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15193,14 +18750,88 @@ func (r GetProductSalesTypeOverridesResponse) ContentType() string {
 type DeleteProductSalesTypeOverrideResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductSalesTypeOverrideResponse400Headers the declared response headers of an HTTP 400 response for DeleteProductSalesTypeOverride
+type DeleteProductSalesTypeOverrideResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductSalesTypeOverrideResponse409Headers the declared response headers of an HTTP 409 response for DeleteProductSalesTypeOverride
+type DeleteProductSalesTypeOverrideResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductSalesTypeOverrideResponse422Headers the declared response headers of an HTTP 422 response for DeleteProductSalesTypeOverride
+type DeleteProductSalesTypeOverrideResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteProductSalesTypeOverrideResponse503Headers the declared response headers of an HTTP 503 response for DeleteProductSalesTypeOverride
+type DeleteProductSalesTypeOverrideResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteProductSalesTypeOverrideResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteProductSalesTypeOverrideResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteProductSalesTypeOverrideResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *DeleteProductSalesTypeOverrideResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteProductSalesTypeOverrideResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteProductSalesTypeOverrideResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteProductSalesTypeOverrideResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteProductSalesTypeOverrideResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteProductSalesTypeOverrideResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteProductSalesTypeOverrideResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15236,6 +18867,8 @@ func (r DeleteProductSalesTypeOverrideResponse) ContentType() string {
 type PutProductSalesTypeOverrideResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15243,6 +18876,44 @@ type PutProductSalesTypeOverrideResponse200Headers struct {
 type PutProductSalesTypeOverrideResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PutProductSalesTypeOverrideResponse400Headers the declared response headers of an HTTP 400 response for PutProductSalesTypeOverride
+type PutProductSalesTypeOverrideResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PutProductSalesTypeOverrideResponse409Headers the declared response headers of an HTTP 409 response for PutProductSalesTypeOverride
+type PutProductSalesTypeOverrideResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PutProductSalesTypeOverrideResponse422Headers the declared response headers of an HTTP 422 response for PutProductSalesTypeOverride
+type PutProductSalesTypeOverrideResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PutProductSalesTypeOverrideResponse503Headers the declared response headers of an HTTP 503 response for PutProductSalesTypeOverride
+type PutProductSalesTypeOverrideResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15251,15 +18922,51 @@ type PutProductSalesTypeOverrideResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *ProductSalesTypeOverride
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *PutProductSalesTypeOverrideResponse200Headers
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *PutProductSalesTypeOverrideResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *PutProductSalesTypeOverrideResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PutProductSalesTypeOverrideResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PutProductSalesTypeOverrideResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PutProductSalesTypeOverrideResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r PutProductSalesTypeOverrideResponse) GetJSON200() *ProductSalesTypeOverride {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PutProductSalesTypeOverrideResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PutProductSalesTypeOverrideResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PutProductSalesTypeOverrideResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PutProductSalesTypeOverrideResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15396,6 +19103,8 @@ func (r GetSalesordersResponse) ContentType() string {
 type PostSalesordersResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15403,6 +19112,35 @@ type PostSalesordersResponse200Headers struct {
 type PostSalesordersResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersResponse409Headers the declared response headers of an HTTP 409 response for PostSalesorders
+type PostSalesordersResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersResponse422Headers the declared response headers of an HTTP 422 response for PostSalesorders
+type PostSalesordersResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersResponse503Headers the declared response headers of an HTTP 503 response for PostSalesorders
+type PostSalesordersResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15413,10 +19151,22 @@ type PostSalesordersResponse struct {
 	JSON200 *SalesOrderExtended
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *PostSalesorders400JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *PostSalesordersResponse200Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
 	Headers400 *PostSalesordersResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostSalesordersResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostSalesordersResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostSalesordersResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15427,6 +19177,21 @@ func (r PostSalesordersResponse) GetJSON200() *SalesOrderExtended {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PostSalesordersResponse) GetJSON400() *PostSalesorders400JSONResponseBody {
 	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostSalesordersResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostSalesordersResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostSalesordersResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15462,6 +19227,17 @@ func (r PostSalesordersResponse) ContentType() string {
 type DeleteSalesordersIdResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteSalesordersIdResponse400Headers the declared response headers of an HTTP 400 response for DeleteSalesordersId
+type DeleteSalesordersIdResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15469,6 +19245,8 @@ type DeleteSalesordersIdResponse204Headers struct {
 type DeleteSalesordersIdResponse404Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15476,18 +19254,72 @@ type DeleteSalesordersIdResponse404Headers struct {
 type DeleteSalesordersIdResponse409Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteSalesordersIdResponse422Headers the declared response headers of an HTTP 422 response for DeleteSalesordersId
+type DeleteSalesordersIdResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteSalesordersIdResponse503Headers the declared response headers of an HTTP 503 response for DeleteSalesordersId
+type DeleteSalesordersIdResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteSalesordersIdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteSalesordersIdResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteSalesordersIdResponse400Headers
 	// Headers404 the parsed response headers for an HTTP 404 response
 	Headers404 *DeleteSalesordersIdResponse404Headers
 	// Headers409 the parsed response headers for an HTTP 409 response
 	Headers409 *DeleteSalesordersIdResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteSalesordersIdResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteSalesordersIdResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteSalesordersIdResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteSalesordersIdResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteSalesordersIdResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteSalesordersIdResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15573,6 +19405,8 @@ func (r GetSalesordersIdResponse) ContentType() string {
 type PatchSalesordersIdResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15580,6 +19414,35 @@ type PatchSalesordersIdResponse200Headers struct {
 type PatchSalesordersIdResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PatchSalesordersIdResponse409Headers the declared response headers of an HTTP 409 response for PatchSalesordersId
+type PatchSalesordersIdResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PatchSalesordersIdResponse422Headers the declared response headers of an HTTP 422 response for PatchSalesordersId
+type PatchSalesordersIdResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PatchSalesordersIdResponse503Headers the declared response headers of an HTTP 503 response for PatchSalesordersId
+type PatchSalesordersIdResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15590,10 +19453,22 @@ type PatchSalesordersIdResponse struct {
 	JSON200 *SalesOrderExtended
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *PatchSalesordersId400JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *PatchSalesordersIdResponse200Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
 	Headers400 *PatchSalesordersIdResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PatchSalesordersIdResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PatchSalesordersIdResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PatchSalesordersIdResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15604,6 +19479,21 @@ func (r PatchSalesordersIdResponse) GetJSON200() *SalesOrderExtended {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PatchSalesordersIdResponse) GetJSON400() *PatchSalesordersId400JSONResponseBody {
 	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchSalesordersIdResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchSalesordersIdResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PatchSalesordersIdResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15639,6 +19529,21 @@ func (r PatchSalesordersIdResponse) ContentType() string {
 type GetSalesordersIdAttachmentsResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	CacheControl                  *string
+	XTraceId                      *string
+}
+
+// GetSalesordersIdAttachmentsResponse400Headers the declared response headers of an HTTP 400 response for GetSalesordersIdAttachments
+type GetSalesordersIdAttachmentsResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetSalesordersIdAttachmentsResponse404Headers the declared response headers of an HTTP 404 response for GetSalesordersIdAttachments
+type GetSalesordersIdAttachmentsResponse404Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
 	XTraceId                      *string
 }
 
@@ -15646,14 +19551,25 @@ type GetSalesordersIdAttachmentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]SalesOrderAttachment
+	JSON200 *[]SalesOrderAttachmentWithDownloadUrl
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *BadRequestError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *GetSalesordersIdAttachmentsResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *GetSalesordersIdAttachmentsResponse400Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *GetSalesordersIdAttachmentsResponse404Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetSalesordersIdAttachmentsResponse) GetJSON200() *[]SalesOrderAttachment {
+func (r GetSalesordersIdAttachmentsResponse) GetJSON200() *[]SalesOrderAttachmentWithDownloadUrl {
 	return r.JSON200
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r GetSalesordersIdAttachmentsResponse) GetJSON400() *BadRequestError {
+	return r.JSON400
 }
 
 // GetBody returns the raw response body bytes
@@ -15689,6 +19605,17 @@ func (r GetSalesordersIdAttachmentsResponse) ContentType() string {
 type PostSalesordersIdAttachmentsResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdAttachmentsResponse400Headers the declared response headers of an HTTP 400 response for PostSalesordersIdAttachments
+type PostSalesordersIdAttachmentsResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15696,6 +19623,35 @@ type PostSalesordersIdAttachmentsResponse201Headers struct {
 type PostSalesordersIdAttachmentsResponse403Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdAttachmentsResponse409Headers the declared response headers of an HTTP 409 response for PostSalesordersIdAttachments
+type PostSalesordersIdAttachmentsResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdAttachmentsResponse422Headers the declared response headers of an HTTP 422 response for PostSalesordersIdAttachments
+type PostSalesordersIdAttachmentsResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdAttachmentsResponse503Headers the declared response headers of an HTTP 503 response for PostSalesordersIdAttachments
+type PostSalesordersIdAttachmentsResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15704,15 +19660,51 @@ type PostSalesordersIdAttachmentsResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *SalesOrderAttachment
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *PostSalesordersIdAttachmentsResponse201Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *PostSalesordersIdAttachmentsResponse400Headers
 	// Headers403 the parsed response headers for an HTTP 403 response
 	Headers403 *PostSalesordersIdAttachmentsResponse403Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostSalesordersIdAttachmentsResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostSalesordersIdAttachmentsResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostSalesordersIdAttachmentsResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r PostSalesordersIdAttachmentsResponse) GetJSON201() *SalesOrderAttachment {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostSalesordersIdAttachmentsResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostSalesordersIdAttachmentsResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostSalesordersIdAttachmentsResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostSalesordersIdAttachmentsResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15798,6 +19790,8 @@ func (r GetSalesordersIdLinesResponse) ContentType() string {
 type PostSalesordersIdLinesResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15805,6 +19799,35 @@ type PostSalesordersIdLinesResponse200Headers struct {
 type PostSalesordersIdLinesResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdLinesResponse409Headers the declared response headers of an HTTP 409 response for PostSalesordersIdLines
+type PostSalesordersIdLinesResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdLinesResponse422Headers the declared response headers of an HTTP 422 response for PostSalesordersIdLines
+type PostSalesordersIdLinesResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostSalesordersIdLinesResponse503Headers the declared response headers of an HTTP 503 response for PostSalesordersIdLines
+type PostSalesordersIdLinesResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15815,10 +19838,22 @@ type PostSalesordersIdLinesResponse struct {
 	JSON200 *Line
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *PostSalesordersIdLines400JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *PostSalesordersIdLinesResponse200Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
 	Headers400 *PostSalesordersIdLinesResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostSalesordersIdLinesResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostSalesordersIdLinesResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostSalesordersIdLinesResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -15829,6 +19864,21 @@ func (r PostSalesordersIdLinesResponse) GetJSON200() *Line {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PostSalesordersIdLinesResponse) GetJSON400() *PostSalesordersIdLines400JSONResponseBody {
 	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostSalesordersIdLinesResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostSalesordersIdLinesResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostSalesordersIdLinesResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15864,6 +19914,17 @@ func (r PostSalesordersIdLinesResponse) ContentType() string {
 type DeleteSalesordersIdLinesLineIdResponse204Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteSalesordersIdLinesLineIdResponse400Headers the declared response headers of an HTTP 400 response for DeleteSalesordersIdLinesLineId
+type DeleteSalesordersIdLinesLineIdResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15871,6 +19932,8 @@ type DeleteSalesordersIdLinesLineIdResponse204Headers struct {
 type DeleteSalesordersIdLinesLineIdResponse404Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15878,18 +19941,72 @@ type DeleteSalesordersIdLinesLineIdResponse404Headers struct {
 type DeleteSalesordersIdLinesLineIdResponse409Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteSalesordersIdLinesLineIdResponse422Headers the declared response headers of an HTTP 422 response for DeleteSalesordersIdLinesLineId
+type DeleteSalesordersIdLinesLineIdResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// DeleteSalesordersIdLinesLineIdResponse503Headers the declared response headers of an HTTP 503 response for DeleteSalesordersIdLinesLineId
+type DeleteSalesordersIdLinesLineIdResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
 type DeleteSalesordersIdLinesLineIdResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers204 the parsed response headers for an HTTP 204 response
 	Headers204 *DeleteSalesordersIdLinesLineIdResponse204Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *DeleteSalesordersIdLinesLineIdResponse400Headers
 	// Headers404 the parsed response headers for an HTTP 404 response
 	Headers404 *DeleteSalesordersIdLinesLineIdResponse404Headers
 	// Headers409 the parsed response headers for an HTTP 409 response
 	Headers409 *DeleteSalesordersIdLinesLineIdResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *DeleteSalesordersIdLinesLineIdResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *DeleteSalesordersIdLinesLineIdResponse503Headers
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r DeleteSalesordersIdLinesLineIdResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r DeleteSalesordersIdLinesLineIdResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteSalesordersIdLinesLineIdResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r DeleteSalesordersIdLinesLineIdResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -15975,6 +20092,8 @@ func (r GetSalesordersIdLinesLineIdResponse) ContentType() string {
 type PatchSalesordersIdLinesLineIdResponse200Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15982,6 +20101,35 @@ type PatchSalesordersIdLinesLineIdResponse200Headers struct {
 type PatchSalesordersIdLinesLineIdResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PatchSalesordersIdLinesLineIdResponse409Headers the declared response headers of an HTTP 409 response for PatchSalesordersIdLinesLineId
+type PatchSalesordersIdLinesLineIdResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PatchSalesordersIdLinesLineIdResponse422Headers the declared response headers of an HTTP 422 response for PatchSalesordersIdLinesLineId
+type PatchSalesordersIdLinesLineIdResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PatchSalesordersIdLinesLineIdResponse503Headers the declared response headers of an HTTP 503 response for PatchSalesordersIdLinesLineId
+type PatchSalesordersIdLinesLineIdResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -15992,10 +20140,22 @@ type PatchSalesordersIdLinesLineIdResponse struct {
 	JSON200 *Line
 	// JSON400 the response for an HTTP 400 `application/json` response
 	JSON400 *PatchSalesordersIdLinesLineId400JSONResponseBody
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers200 the parsed response headers for an HTTP 200 response
 	Headers200 *PatchSalesordersIdLinesLineIdResponse200Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
 	Headers400 *PatchSalesordersIdLinesLineIdResponse400Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PatchSalesordersIdLinesLineIdResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PatchSalesordersIdLinesLineIdResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PatchSalesordersIdLinesLineIdResponse503Headers
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
@@ -16006,6 +20166,21 @@ func (r PatchSalesordersIdLinesLineIdResponse) GetJSON200() *Line {
 // GetJSON400 returns the response for an HTTP 400 `application/json` response
 func (r PatchSalesordersIdLinesLineIdResponse) GetJSON400() *PatchSalesordersIdLinesLineId400JSONResponseBody {
 	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PatchSalesordersIdLinesLineIdResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PatchSalesordersIdLinesLineIdResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PatchSalesordersIdLinesLineIdResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -16342,6 +20517,8 @@ func (r GetTransactionlinesIdResponse) ContentType() string {
 type PostTransactionsResponse201Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -16349,6 +20526,8 @@ type PostTransactionsResponse201Headers struct {
 type PostTransactionsResponse400Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -16356,6 +20535,8 @@ type PostTransactionsResponse400Headers struct {
 type PostTransactionsResponse401Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -16363,6 +20544,35 @@ type PostTransactionsResponse401Headers struct {
 type PostTransactionsResponse403Headers struct {
 	AccessControlAllowCredentials *string
 	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostTransactionsResponse409Headers the declared response headers of an HTTP 409 response for PostTransactions
+type PostTransactionsResponse409Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostTransactionsResponse422Headers the declared response headers of an HTTP 422 response for PostTransactions
+type PostTransactionsResponse422Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
+	XTraceId                      *string
+}
+
+// PostTransactionsResponse503Headers the declared response headers of an HTTP 503 response for PostTransactions
+type PostTransactionsResponse503Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	AccessControlExposeHeaders    *string
+	IdempotentReplayed            *string
 	XTraceId                      *string
 }
 
@@ -16371,6 +20581,14 @@ type PostTransactionsResponse struct {
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
 	JSON201 *TransactionCreatedResponse
+	// JSON400 the response for an HTTP 400 `application/json` response
+	JSON400 *GatewayIdempotencyError
+	// JSON409 the response for an HTTP 409 `application/json` response
+	JSON409 *GatewayIdempotencyError
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *GatewayIdempotencyError
+	// JSON503 the response for an HTTP 503 `application/json` response
+	JSON503 *GatewayIdempotencyError
 	// Headers201 the parsed response headers for an HTTP 201 response
 	Headers201 *PostTransactionsResponse201Headers
 	// Headers400 the parsed response headers for an HTTP 400 response
@@ -16379,11 +20597,37 @@ type PostTransactionsResponse struct {
 	Headers401 *PostTransactionsResponse401Headers
 	// Headers403 the parsed response headers for an HTTP 403 response
 	Headers403 *PostTransactionsResponse403Headers
+	// Headers409 the parsed response headers for an HTTP 409 response
+	Headers409 *PostTransactionsResponse409Headers
+	// Headers422 the parsed response headers for an HTTP 422 response
+	Headers422 *PostTransactionsResponse422Headers
+	// Headers503 the parsed response headers for an HTTP 503 response
+	Headers503 *PostTransactionsResponse503Headers
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
 func (r PostTransactionsResponse) GetJSON201() *TransactionCreatedResponse {
 	return r.JSON201
+}
+
+// GetJSON400 returns the response for an HTTP 400 `application/json` response
+func (r PostTransactionsResponse) GetJSON400() *GatewayIdempotencyError {
+	return r.JSON400
+}
+
+// GetJSON409 returns the response for an HTTP 409 `application/json` response
+func (r PostTransactionsResponse) GetJSON409() *GatewayIdempotencyError {
+	return r.JSON409
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostTransactionsResponse) GetJSON422() *GatewayIdempotencyError {
+	return r.JSON422
+}
+
+// GetJSON503 returns the response for an HTTP 503 `application/json` response
+func (r PostTransactionsResponse) GetJSON503() *GatewayIdempotencyError {
+	return r.JSON503
 }
 
 // GetBody returns the raw response body bytes
@@ -16459,6 +20703,180 @@ func (r GetTransactiontypesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetTransactiontypesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetVouchersResponse200Headers the declared response headers of an HTTP 200 response for GetVouchers
+type GetVouchersResponse200Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+	Link                          *string
+}
+
+// GetVouchersResponse400Headers the declared response headers of an HTTP 400 response for GetVouchers
+type GetVouchersResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetVouchersResponse401Headers the declared response headers of an HTTP 401 response for GetVouchers
+type GetVouchersResponse401Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetVouchersResponse403Headers the declared response headers of an HTTP 403 response for GetVouchers
+type GetVouchersResponse403Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetVouchersResponse413Headers the declared response headers of an HTTP 413 response for GetVouchers
+type GetVouchersResponse413Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+type GetVouchersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]Voucher1
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetVouchersResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *GetVouchersResponse400Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *GetVouchersResponse401Headers
+	// Headers403 the parsed response headers for an HTTP 403 response
+	Headers403 *GetVouchersResponse403Headers
+	// Headers413 the parsed response headers for an HTTP 413 response
+	Headers413 *GetVouchersResponse413Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVouchersResponse) GetJSON200() *[]Voucher1 {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVouchersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVouchersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVouchersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVouchersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+// GetVouchersVoucherIdPagesResponse200Headers the declared response headers of an HTTP 200 response for GetVouchersVoucherIdPages
+type GetVouchersVoucherIdPagesResponse200Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+	Link                          *string
+}
+
+// GetVouchersVoucherIdPagesResponse400Headers the declared response headers of an HTTP 400 response for GetVouchersVoucherIdPages
+type GetVouchersVoucherIdPagesResponse400Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetVouchersVoucherIdPagesResponse401Headers the declared response headers of an HTTP 401 response for GetVouchersVoucherIdPages
+type GetVouchersVoucherIdPagesResponse401Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetVouchersVoucherIdPagesResponse403Headers the declared response headers of an HTTP 403 response for GetVouchersVoucherIdPages
+type GetVouchersVoucherIdPagesResponse403Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+// GetVouchersVoucherIdPagesResponse404Headers the declared response headers of an HTTP 404 response for GetVouchersVoucherIdPages
+type GetVouchersVoucherIdPagesResponse404Headers struct {
+	AccessControlAllowCredentials *string
+	AccessControlAllowOrigin      *string
+	XTraceId                      *string
+}
+
+type GetVouchersVoucherIdPagesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]VoucherDocumentPage
+	// Headers200 the parsed response headers for an HTTP 200 response
+	Headers200 *GetVouchersVoucherIdPagesResponse200Headers
+	// Headers400 the parsed response headers for an HTTP 400 response
+	Headers400 *GetVouchersVoucherIdPagesResponse400Headers
+	// Headers401 the parsed response headers for an HTTP 401 response
+	Headers401 *GetVouchersVoucherIdPagesResponse401Headers
+	// Headers403 the parsed response headers for an HTTP 403 response
+	Headers403 *GetVouchersVoucherIdPagesResponse403Headers
+	// Headers404 the parsed response headers for an HTTP 404 response
+	Headers404 *GetVouchersVoucherIdPagesResponse404Headers
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetVouchersVoucherIdPagesResponse) GetJSON200() *[]VoucherDocumentPage {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r GetVouchersVoucherIdPagesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetVouchersVoucherIdPagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetVouchersVoucherIdPagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetVouchersVoucherIdPagesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -16547,8 +20965,8 @@ func (c *ClientWithResponses) GetBankaccountsWithResponse(ctx context.Context, p
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-func (c *ClientWithResponses) PostBankaccountsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error) {
-	rsp, err := c.PostBankaccountsWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostBankaccountsWithBodyWithResponse(ctx context.Context, params *PostBankaccountsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error) {
+	rsp, err := c.PostBankaccountsWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16562,8 +20980,8 @@ func (c *ClientWithResponses) PostBankaccountsWithBodyWithResponse(ctx context.C
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /bankaccounts (the `PostBankaccounts` operationId).
-func (c *ClientWithResponses) PostBankaccountsWithResponse(ctx context.Context, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error) {
-	rsp, err := c.PostBankaccounts(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostBankaccountsWithResponse(ctx context.Context, params *PostBankaccountsParams, body PostBankaccountsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsResponse, error) {
+	rsp, err := c.PostBankaccounts(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16592,8 +21010,8 @@ func (c *ClientWithResponses) GetBankaccountsIdWithResponse(ctx context.Context,
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-func (c *ClientWithResponses) PostBankaccountsIdBalancesWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error) {
-	rsp, err := c.PostBankaccountsIdBalancesWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostBankaccountsIdBalancesWithBodyWithResponse(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error) {
+	rsp, err := c.PostBankaccountsIdBalancesWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16607,8 +21025,8 @@ func (c *ClientWithResponses) PostBankaccountsIdBalancesWithBodyWithResponse(ctx
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /bankaccounts/{id}/balances (the `PostBankaccountsIdBalances` operationId).
-func (c *ClientWithResponses) PostBankaccountsIdBalancesWithResponse(ctx context.Context, id string, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error) {
-	rsp, err := c.PostBankaccountsIdBalances(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) PostBankaccountsIdBalancesWithResponse(ctx context.Context, id string, params *PostBankaccountsIdBalancesParams, body PostBankaccountsIdBalancesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBankaccountsIdBalancesResponse, error) {
+	rsp, err := c.PostBankaccountsIdBalances(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16644,8 +21062,8 @@ func (c *ClientWithResponses) GetBanktransactionsWithResponse(ctx context.Contex
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-func (c *ClientWithResponses) PostBanktransactionsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error) {
-	rsp, err := c.PostBanktransactionsWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostBanktransactionsWithBodyWithResponse(ctx context.Context, params *PostBanktransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error) {
+	rsp, err := c.PostBanktransactionsWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16666,8 +21084,8 @@ func (c *ClientWithResponses) PostBanktransactionsWithBodyWithResponse(ctx conte
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /banktransactions (the `PostBanktransactions` operationId).
-func (c *ClientWithResponses) PostBanktransactionsWithResponse(ctx context.Context, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error) {
-	rsp, err := c.PostBanktransactions(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostBanktransactionsWithResponse(ctx context.Context, params *PostBanktransactionsParams, body PostBanktransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostBanktransactionsResponse, error) {
+	rsp, err := c.PostBanktransactions(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16730,8 +21148,8 @@ func (c *ClientWithResponses) GetCustomersWithResponse(ctx context.Context, para
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /customers (the `CreateCustomer` operationId).
-func (c *ClientWithResponses) CreateCustomerWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error) {
-	rsp, err := c.CreateCustomerWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateCustomerWithBodyWithResponse(ctx context.Context, params *CreateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error) {
+	rsp, err := c.CreateCustomerWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16749,8 +21167,8 @@ func (c *ClientWithResponses) CreateCustomerWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /customers (the `CreateCustomer` operationId).
-func (c *ClientWithResponses) CreateCustomerWithResponse(ctx context.Context, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error) {
-	rsp, err := c.CreateCustomer(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateCustomerWithResponse(ctx context.Context, params *CreateCustomerParams, body CreateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerResponse, error) {
+	rsp, err := c.CreateCustomer(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16764,8 +21182,8 @@ func (c *ClientWithResponses) CreateCustomerWithResponse(ctx context.Context, bo
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /customers/{customerId} (the `DeleteCustomersCustomerId` operationId).
-func (c *ClientWithResponses) DeleteCustomersCustomerIdWithResponse(ctx context.Context, customerId CustomerId, reqEditors ...RequestEditorFn) (*DeleteCustomersCustomerIdResponse, error) {
-	rsp, err := c.DeleteCustomersCustomerId(ctx, customerId, reqEditors...)
+func (c *ClientWithResponses) DeleteCustomersCustomerIdWithResponse(ctx context.Context, customerId CustomerId, params *DeleteCustomersCustomerIdParams, reqEditors ...RequestEditorFn) (*DeleteCustomersCustomerIdResponse, error) {
+	rsp, err := c.DeleteCustomersCustomerId(ctx, customerId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16794,8 +21212,8 @@ func (c *ClientWithResponses) GetCustomersCustomerIdWithResponse(ctx context.Con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-func (c *ClientWithResponses) UpdateCustomerWithBodyWithResponse(ctx context.Context, customerId CustomerId, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error) {
-	rsp, err := c.UpdateCustomerWithBody(ctx, customerId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateCustomerWithBodyWithResponse(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error) {
+	rsp, err := c.UpdateCustomerWithBody(ctx, customerId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16809,8 +21227,8 @@ func (c *ClientWithResponses) UpdateCustomerWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /customers/{customerId} (the `UpdateCustomer` operationId).
-func (c *ClientWithResponses) UpdateCustomerWithResponse(ctx context.Context, customerId CustomerId, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error) {
-	rsp, err := c.UpdateCustomer(ctx, customerId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateCustomerWithResponse(ctx context.Context, customerId CustomerId, params *UpdateCustomerParams, body UpdateCustomerJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerResponse, error) {
+	rsp, err := c.UpdateCustomer(ctx, customerId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16839,8 +21257,8 @@ func (c *ClientWithResponses) GetCustomerBankAccountsWithResponse(ctx context.Co
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-func (c *ClientWithResponses) CreateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error) {
-	rsp, err := c.CreateCustomerBankAccountWithBody(ctx, customerId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error) {
+	rsp, err := c.CreateCustomerBankAccountWithBody(ctx, customerId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16854,8 +21272,8 @@ func (c *ClientWithResponses) CreateCustomerBankAccountWithBodyWithResponse(ctx 
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /customers/{customerId}/bankaccounts (the `CreateCustomerBankAccount` operationId).
-func (c *ClientWithResponses) CreateCustomerBankAccountWithResponse(ctx context.Context, customerId string, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error) {
-	rsp, err := c.CreateCustomerBankAccount(ctx, customerId, body, reqEditors...)
+func (c *ClientWithResponses) CreateCustomerBankAccountWithResponse(ctx context.Context, customerId string, params *CreateCustomerBankAccountParams, body CreateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCustomerBankAccountResponse, error) {
+	rsp, err := c.CreateCustomerBankAccount(ctx, customerId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16884,8 +21302,8 @@ func (c *ClientWithResponses) GetCustomerBankAccountWithResponse(ctx context.Con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-func (c *ClientWithResponses) UpdateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, accountNumber string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error) {
-	rsp, err := c.UpdateCustomerBankAccountWithBody(ctx, customerId, accountNumber, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateCustomerBankAccountWithBodyWithResponse(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error) {
+	rsp, err := c.UpdateCustomerBankAccountWithBody(ctx, customerId, accountNumber, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16899,8 +21317,8 @@ func (c *ClientWithResponses) UpdateCustomerBankAccountWithBodyWithResponse(ctx 
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /customers/{customerId}/bankaccounts/{accountNumber} (the `UpdateCustomerBankAccount` operationId).
-func (c *ClientWithResponses) UpdateCustomerBankAccountWithResponse(ctx context.Context, customerId string, accountNumber string, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error) {
-	rsp, err := c.UpdateCustomerBankAccount(ctx, customerId, accountNumber, body, reqEditors...)
+func (c *ClientWithResponses) UpdateCustomerBankAccountWithResponse(ctx context.Context, customerId string, accountNumber string, params *UpdateCustomerBankAccountParams, body UpdateCustomerBankAccountJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCustomerBankAccountResponse, error) {
+	rsp, err := c.UpdateCustomerBankAccount(ctx, customerId, accountNumber, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16979,8 +21397,8 @@ func (c *ClientWithResponses) GetDocumentsDocumentIdWithResponse(ctx context.Con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-func (c *ClientWithResponses) PostFileUploadWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error) {
-	rsp, err := c.PostFileUploadWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostFileUploadWithBodyWithResponse(ctx context.Context, params *PostFileUploadParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error) {
+	rsp, err := c.PostFileUploadWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -16992,8 +21410,8 @@ func (c *ClientWithResponses) PostFileUploadWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /fileUpload (the `PostFileUpload` operationId).
-func (c *ClientWithResponses) PostFileUploadWithResponse(ctx context.Context, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error) {
-	rsp, err := c.PostFileUpload(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostFileUploadWithResponse(ctx context.Context, params *PostFileUploadParams, body PostFileUploadJSONRequestBody, reqEditors ...RequestEditorFn) (*PostFileUploadResponse, error) {
+	rsp, err := c.PostFileUpload(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17056,6 +21474,26 @@ func (c *ClientWithResponses) GetMeWithResponse(ctx context.Context, params *Get
 		return nil, err
 	}
 	return ParseGetMeResponse(rsp)
+}
+
+// GetApplicationClientsWithResponse Read clients that granted access
+//
+// Read the organizations that have granted the calling application access.
+//
+// The application is identified by the access token used for the request, so an application
+// can only ever read its own grants. There is no way to ask on behalf of another application.
+//
+// An application with no grants gets an empty array.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /me/application/clients (the `GetApplicationClients` operationId).
+func (c *ClientWithResponses) GetApplicationClientsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetApplicationClientsResponse, error) {
+	rsp, err := c.GetApplicationClients(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetApplicationClientsResponse(rsp)
 }
 
 // GetMeIdentifiersWithResponse Read identifiers
@@ -17268,8 +21706,8 @@ func (c *ClientWithResponses) GetCategoriesWithResponse(ctx context.Context, req
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /productcategories (the `CreateCategory` operationId).
-func (c *ClientWithResponses) CreateCategoryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error) {
-	rsp, err := c.CreateCategoryWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateCategoryWithBodyWithResponse(ctx context.Context, params *CreateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error) {
+	rsp, err := c.CreateCategoryWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17283,8 +21721,8 @@ func (c *ClientWithResponses) CreateCategoryWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /productcategories (the `CreateCategory` operationId).
-func (c *ClientWithResponses) CreateCategoryWithResponse(ctx context.Context, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error) {
-	rsp, err := c.CreateCategory(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateCategoryWithResponse(ctx context.Context, params *CreateCategoryParams, body CreateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCategoryResponse, error) {
+	rsp, err := c.CreateCategory(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17298,8 +21736,8 @@ func (c *ClientWithResponses) CreateCategoryWithResponse(ctx context.Context, bo
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /productcategories/{id} (the `DeleteCategory` operationId).
-func (c *ClientWithResponses) DeleteCategoryWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteCategoryResponse, error) {
-	rsp, err := c.DeleteCategory(ctx, id, reqEditors...)
+func (c *ClientWithResponses) DeleteCategoryWithResponse(ctx context.Context, id int32, params *DeleteCategoryParams, reqEditors ...RequestEditorFn) (*DeleteCategoryResponse, error) {
+	rsp, err := c.DeleteCategory(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17328,8 +21766,8 @@ func (c *ClientWithResponses) GetProductcategoriesIdWithResponse(ctx context.Con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-func (c *ClientWithResponses) UpdateCategoryWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error) {
-	rsp, err := c.UpdateCategoryWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateCategoryWithBodyWithResponse(ctx context.Context, id int32, params *UpdateCategoryParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error) {
+	rsp, err := c.UpdateCategoryWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17343,8 +21781,8 @@ func (c *ClientWithResponses) UpdateCategoryWithBodyWithResponse(ctx context.Con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /productcategories/{id} (the `UpdateCategory` operationId).
-func (c *ClientWithResponses) UpdateCategoryWithResponse(ctx context.Context, id int32, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error) {
-	rsp, err := c.UpdateCategory(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) UpdateCategoryWithResponse(ctx context.Context, id int32, params *UpdateCategoryParams, body UpdateCategoryJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCategoryResponse, error) {
+	rsp, err := c.UpdateCategory(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17373,8 +21811,8 @@ func (c *ClientWithResponses) GetProductsWithResponse(ctx context.Context, param
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /products (the `CreateProduct` operationId).
-func (c *ClientWithResponses) CreateProductWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductResponse, error) {
-	rsp, err := c.CreateProductWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) CreateProductWithBodyWithResponse(ctx context.Context, params *CreateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateProductResponse, error) {
+	rsp, err := c.CreateProductWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17388,8 +21826,8 @@ func (c *ClientWithResponses) CreateProductWithBodyWithResponse(ctx context.Cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /products (the `CreateProduct` operationId).
-func (c *ClientWithResponses) CreateProductWithResponse(ctx context.Context, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProductResponse, error) {
-	rsp, err := c.CreateProduct(ctx, body, reqEditors...)
+func (c *ClientWithResponses) CreateProductWithResponse(ctx context.Context, params *CreateProductParams, body CreateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateProductResponse, error) {
+	rsp, err := c.CreateProduct(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17403,8 +21841,8 @@ func (c *ClientWithResponses) CreateProductWithResponse(ctx context.Context, bod
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /products/{id} (the `DeleteProduct` operationId).
-func (c *ClientWithResponses) DeleteProductWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteProductResponse, error) {
-	rsp, err := c.DeleteProduct(ctx, id, reqEditors...)
+func (c *ClientWithResponses) DeleteProductWithResponse(ctx context.Context, id int32, params *DeleteProductParams, reqEditors ...RequestEditorFn) (*DeleteProductResponse, error) {
+	rsp, err := c.DeleteProduct(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17433,8 +21871,8 @@ func (c *ClientWithResponses) GetProductsIdWithResponse(ctx context.Context, id 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-func (c *ClientWithResponses) UpdateProductWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error) {
-	rsp, err := c.UpdateProductWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateProductWithBodyWithResponse(ctx context.Context, id int32, params *UpdateProductParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error) {
+	rsp, err := c.UpdateProductWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17448,8 +21886,8 @@ func (c *ClientWithResponses) UpdateProductWithBodyWithResponse(ctx context.Cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /products/{id} (the `UpdateProduct` operationId).
-func (c *ClientWithResponses) UpdateProductWithResponse(ctx context.Context, id int32, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error) {
-	rsp, err := c.UpdateProduct(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) UpdateProductWithResponse(ctx context.Context, id int32, params *UpdateProductParams, body UpdateProductJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductResponse, error) {
+	rsp, err := c.UpdateProduct(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17478,8 +21916,8 @@ func (c *ClientWithResponses) GetProductDimensionsWithResponse(ctx context.Conte
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /products/{id}/dimensions/{dimensionId} (the `DeleteProductDimension` operationId).
-func (c *ClientWithResponses) DeleteProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, reqEditors ...RequestEditorFn) (*DeleteProductDimensionResponse, error) {
-	rsp, err := c.DeleteProductDimension(ctx, id, dimensionId, reqEditors...)
+func (c *ClientWithResponses) DeleteProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, params *DeleteProductDimensionParams, reqEditors ...RequestEditorFn) (*DeleteProductDimensionResponse, error) {
+	rsp, err := c.DeleteProductDimension(ctx, id, dimensionId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17493,8 +21931,8 @@ func (c *ClientWithResponses) DeleteProductDimensionWithResponse(ctx context.Con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-func (c *ClientWithResponses) UpdateProductDimensionWithBodyWithResponse(ctx context.Context, id int, dimensionId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error) {
-	rsp, err := c.UpdateProductDimensionWithBody(ctx, id, dimensionId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateProductDimensionWithBodyWithResponse(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error) {
+	rsp, err := c.UpdateProductDimensionWithBody(ctx, id, dimensionId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17508,8 +21946,8 @@ func (c *ClientWithResponses) UpdateProductDimensionWithBodyWithResponse(ctx con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /products/{id}/dimensions/{dimensionId} (the `UpdateProductDimension` operationId).
-func (c *ClientWithResponses) UpdateProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error) {
-	rsp, err := c.UpdateProductDimension(ctx, id, dimensionId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateProductDimensionWithResponse(ctx context.Context, id int, dimensionId int, params *UpdateProductDimensionParams, body UpdateProductDimensionJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateProductDimensionResponse, error) {
+	rsp, err := c.UpdateProductDimension(ctx, id, dimensionId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17521,8 +21959,8 @@ func (c *ClientWithResponses) UpdateProductDimensionWithResponse(ctx context.Con
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /products/{id}/salestypeOverrides (the `GetProductSalesTypeOverrides` operationId).
-func (c *ClientWithResponses) GetProductSalesTypeOverridesWithResponse(ctx context.Context, id int, reqEditors ...RequestEditorFn) (*GetProductSalesTypeOverridesResponse, error) {
-	rsp, err := c.GetProductSalesTypeOverrides(ctx, id, reqEditors...)
+func (c *ClientWithResponses) GetProductSalesTypeOverridesWithResponse(ctx context.Context, id int, params *GetProductSalesTypeOverridesParams, reqEditors ...RequestEditorFn) (*GetProductSalesTypeOverridesResponse, error) {
+	rsp, err := c.GetProductSalesTypeOverrides(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17534,8 +21972,8 @@ func (c *ClientWithResponses) GetProductSalesTypeOverridesWithResponse(ctx conte
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /products/{id}/salestypeOverrides/{salesTypeId} (the `DeleteProductSalesTypeOverride` operationId).
-func (c *ClientWithResponses) DeleteProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, reqEditors ...RequestEditorFn) (*DeleteProductSalesTypeOverrideResponse, error) {
-	rsp, err := c.DeleteProductSalesTypeOverride(ctx, id, salesTypeId, reqEditors...)
+func (c *ClientWithResponses) DeleteProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, params *DeleteProductSalesTypeOverrideParams, reqEditors ...RequestEditorFn) (*DeleteProductSalesTypeOverrideResponse, error) {
+	rsp, err := c.DeleteProductSalesTypeOverride(ctx, id, salesTypeId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17547,8 +21985,8 @@ func (c *ClientWithResponses) DeleteProductSalesTypeOverrideWithResponse(ctx con
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-func (c *ClientWithResponses) PutProductSalesTypeOverrideWithBodyWithResponse(ctx context.Context, id int, salesTypeId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error) {
-	rsp, err := c.PutProductSalesTypeOverrideWithBody(ctx, id, salesTypeId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PutProductSalesTypeOverrideWithBodyWithResponse(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error) {
+	rsp, err := c.PutProductSalesTypeOverrideWithBody(ctx, id, salesTypeId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17560,8 +21998,8 @@ func (c *ClientWithResponses) PutProductSalesTypeOverrideWithBodyWithResponse(ct
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /products/{id}/salestypeOverrides/{salesTypeId} (the `PutProductSalesTypeOverride` operationId).
-func (c *ClientWithResponses) PutProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error) {
-	rsp, err := c.PutProductSalesTypeOverride(ctx, id, salesTypeId, body, reqEditors...)
+func (c *ClientWithResponses) PutProductSalesTypeOverrideWithResponse(ctx context.Context, id int, salesTypeId int, params *PutProductSalesTypeOverrideParams, body PutProductSalesTypeOverrideJSONRequestBody, reqEditors ...RequestEditorFn) (*PutProductSalesTypeOverrideResponse, error) {
+	rsp, err := c.PutProductSalesTypeOverride(ctx, id, salesTypeId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17605,8 +22043,8 @@ func (c *ClientWithResponses) GetSalesordersWithResponse(ctx context.Context, pa
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-func (c *ClientWithResponses) PostSalesordersWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error) {
-	rsp, err := c.PostSalesordersWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostSalesordersWithBodyWithResponse(ctx context.Context, params *PostSalesordersParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error) {
+	rsp, err := c.PostSalesordersWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17620,8 +22058,8 @@ func (c *ClientWithResponses) PostSalesordersWithBodyWithResponse(ctx context.Co
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /salesorders (the `PostSalesorders` operationId).
-func (c *ClientWithResponses) PostSalesordersWithResponse(ctx context.Context, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error) {
-	rsp, err := c.PostSalesorders(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostSalesordersWithResponse(ctx context.Context, params *PostSalesordersParams, body PostSalesordersJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersResponse, error) {
+	rsp, err := c.PostSalesorders(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17635,8 +22073,8 @@ func (c *ClientWithResponses) PostSalesordersWithResponse(ctx context.Context, b
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /salesorders/{id} (the `DeleteSalesordersId` operationId).
-func (c *ClientWithResponses) DeleteSalesordersIdWithResponse(ctx context.Context, id int32, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdResponse, error) {
-	rsp, err := c.DeleteSalesordersId(ctx, id, reqEditors...)
+func (c *ClientWithResponses) DeleteSalesordersIdWithResponse(ctx context.Context, id int32, params *DeleteSalesordersIdParams, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdResponse, error) {
+	rsp, err := c.DeleteSalesordersId(ctx, id, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17665,8 +22103,8 @@ func (c *ClientWithResponses) GetSalesordersIdWithResponse(ctx context.Context, 
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-func (c *ClientWithResponses) PatchSalesordersIdWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error) {
-	rsp, err := c.PatchSalesordersIdWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchSalesordersIdWithBodyWithResponse(ctx context.Context, id int32, params *PatchSalesordersIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error) {
+	rsp, err := c.PatchSalesordersIdWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17680,8 +22118,8 @@ func (c *ClientWithResponses) PatchSalesordersIdWithBodyWithResponse(ctx context
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /salesorders/{id} (the `PatchSalesordersId` operationId).
-func (c *ClientWithResponses) PatchSalesordersIdWithResponse(ctx context.Context, id int32, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error) {
-	rsp, err := c.PatchSalesordersId(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) PatchSalesordersIdWithResponse(ctx context.Context, id int32, params *PatchSalesordersIdParams, body PatchSalesordersIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdResponse, error) {
+	rsp, err := c.PatchSalesordersId(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17740,8 +22178,8 @@ func (c *ClientWithResponses) GetSalesordersIdLinesWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-func (c *ClientWithResponses) PostSalesordersIdLinesWithBodyWithResponse(ctx context.Context, id int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error) {
-	rsp, err := c.PostSalesordersIdLinesWithBody(ctx, id, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostSalesordersIdLinesWithBodyWithResponse(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error) {
+	rsp, err := c.PostSalesordersIdLinesWithBody(ctx, id, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17755,8 +22193,8 @@ func (c *ClientWithResponses) PostSalesordersIdLinesWithBodyWithResponse(ctx con
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /salesorders/{id}/lines (the `PostSalesordersIdLines` operationId).
-func (c *ClientWithResponses) PostSalesordersIdLinesWithResponse(ctx context.Context, id int32, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error) {
-	rsp, err := c.PostSalesordersIdLines(ctx, id, body, reqEditors...)
+func (c *ClientWithResponses) PostSalesordersIdLinesWithResponse(ctx context.Context, id int32, params *PostSalesordersIdLinesParams, body PostSalesordersIdLinesJSONRequestBody, reqEditors ...RequestEditorFn) (*PostSalesordersIdLinesResponse, error) {
+	rsp, err := c.PostSalesordersIdLines(ctx, id, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17770,8 +22208,8 @@ func (c *ClientWithResponses) PostSalesordersIdLinesWithResponse(ctx context.Con
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /salesorders/{id}/lines/{lineId} (the `DeleteSalesordersIdLinesLineId` operationId).
-func (c *ClientWithResponses) DeleteSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdLinesLineIdResponse, error) {
-	rsp, err := c.DeleteSalesordersIdLinesLineId(ctx, id, lineId, reqEditors...)
+func (c *ClientWithResponses) DeleteSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, params *DeleteSalesordersIdLinesLineIdParams, reqEditors ...RequestEditorFn) (*DeleteSalesordersIdLinesLineIdResponse, error) {
+	rsp, err := c.DeleteSalesordersIdLinesLineId(ctx, id, lineId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17800,8 +22238,8 @@ func (c *ClientWithResponses) GetSalesordersIdLinesLineIdWithResponse(ctx contex
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-func (c *ClientWithResponses) PatchSalesordersIdLinesLineIdWithBodyWithResponse(ctx context.Context, id int32, lineId int32, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error) {
-	rsp, err := c.PatchSalesordersIdLinesLineIdWithBody(ctx, id, lineId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PatchSalesordersIdLinesLineIdWithBodyWithResponse(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error) {
+	rsp, err := c.PatchSalesordersIdLinesLineIdWithBody(ctx, id, lineId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17815,8 +22253,8 @@ func (c *ClientWithResponses) PatchSalesordersIdLinesLineIdWithBodyWithResponse(
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PATCH /salesorders/{id}/lines/{lineId} (the `PatchSalesordersIdLinesLineId` operationId).
-func (c *ClientWithResponses) PatchSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error) {
-	rsp, err := c.PatchSalesordersIdLinesLineId(ctx, id, lineId, body, reqEditors...)
+func (c *ClientWithResponses) PatchSalesordersIdLinesLineIdWithResponse(ctx context.Context, id int32, lineId int32, params *PatchSalesordersIdLinesLineIdParams, body PatchSalesordersIdLinesLineIdJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchSalesordersIdLinesLineIdResponse, error) {
+	rsp, err := c.PatchSalesordersIdLinesLineId(ctx, id, lineId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17918,8 +22356,8 @@ func (c *ClientWithResponses) GetTransactionlinesIdWithResponse(ctx context.Cont
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /transactions (the `PostTransactions` operationId).
-func (c *ClientWithResponses) PostTransactionsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error) {
-	rsp, err := c.PostTransactionsWithBody(ctx, contentType, body, reqEditors...)
+func (c *ClientWithResponses) PostTransactionsWithBodyWithResponse(ctx context.Context, params *PostTransactionsParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error) {
+	rsp, err := c.PostTransactionsWithBody(ctx, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17931,8 +22369,8 @@ func (c *ClientWithResponses) PostTransactionsWithBodyWithResponse(ctx context.C
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /transactions (the `PostTransactions` operationId).
-func (c *ClientWithResponses) PostTransactionsWithResponse(ctx context.Context, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error) {
-	rsp, err := c.PostTransactions(ctx, body, reqEditors...)
+func (c *ClientWithResponses) PostTransactionsWithResponse(ctx context.Context, params *PostTransactionsParams, body PostTransactionsJSONRequestBody, reqEditors ...RequestEditorFn) (*PostTransactionsResponse, error) {
+	rsp, err := c.PostTransactions(ctx, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -17952,6 +22390,38 @@ func (c *ClientWithResponses) GetTransactiontypesWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseGetTransactiontypesResponse(rsp)
+}
+
+// GetVouchersWithResponse Read vouchers
+//
+// Read a list of vouchers.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /vouchers (the `GetVouchers` operationId).
+func (c *ClientWithResponses) GetVouchersWithResponse(ctx context.Context, params *GetVouchersParams, reqEditors ...RequestEditorFn) (*GetVouchersResponse, error) {
+	rsp, err := c.GetVouchers(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVouchersResponse(rsp)
+}
+
+// GetVouchersVoucherIdPagesWithResponse Read the attachment pages of a voucher
+//
+// Read the pages of the source file attached to a voucher, with pre-signed thumbnail and preview URLs.
+// Pages are not included in `GET /vouchers`. Call this endpoint using the voucher ID regardless of whether `documentId` is present; a voucher without pages returns an empty list.
+// The URLs expire after a limited time; re-fetch the pages to obtain fresh ones.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /vouchers/{voucherId}/pages (the `GetVouchersVoucherIdPages` operationId).
+func (c *ClientWithResponses) GetVouchersVoucherIdPagesWithResponse(ctx context.Context, voucherId VoucherId, params *GetVouchersVoucherIdPagesParams, reqEditors ...RequestEditorFn) (*GetVouchersVoucherIdPagesResponse, error) {
+	rsp, err := c.GetVouchersVoucherIdPages(ctx, voucherId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetVouchersVoucherIdPagesResponse(rsp)
 }
 
 // ParseGetAccountbalancesResponse parses an HTTP response from a GetAccountbalancesWithResponse call
@@ -18246,6 +22716,34 @@ func ParsePostBankaccountsResponse(rsp *http.Response) (*PostBankaccountsRespons
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -18265,6 +22763,20 @@ func ParsePostBankaccountsResponse(rsp *http.Response) (*PostBankaccountsRespons
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18273,6 +22785,158 @@ func ParsePostBankaccountsResponse(rsp *http.Response) (*PostBankaccountsRespons
 			headers.XTraceId = &value
 		}
 		response.Headers201 = &headers
+	case rsp.StatusCode == 400:
+		var headers PostBankaccountsResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostBankaccountsResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostBankaccountsResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostBankaccountsResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -18352,6 +23016,34 @@ func ParsePostBankaccountsIdBalancesResponse(rsp *http.Response) (*PostBankaccou
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -18371,6 +23063,20 @@ func ParsePostBankaccountsIdBalancesResponse(rsp *http.Response) (*PostBankaccou
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18379,6 +23085,158 @@ func ParsePostBankaccountsIdBalancesResponse(rsp *http.Response) (*PostBankaccou
 			headers.XTraceId = &value
 		}
 		response.Headers201 = &headers
+	case rsp.StatusCode == 400:
+		var headers PostBankaccountsIdBalancesResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostBankaccountsIdBalancesResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostBankaccountsIdBalancesResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostBankaccountsIdBalancesResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -18465,6 +23323,34 @@ func ParsePostBanktransactionsResponse(rsp *http.Response) (*PostBanktransaction
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -18484,6 +23370,20 @@ func ParsePostBanktransactionsResponse(rsp *http.Response) (*PostBanktransaction
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18492,6 +23392,158 @@ func ParsePostBanktransactionsResponse(rsp *http.Response) (*PostBanktransaction
 			headers.XTraceId = &value
 		}
 		response.Headers201 = &headers
+	case rsp.StatusCode == 400:
+		var headers PostBanktransactionsResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostBanktransactionsResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostBanktransactionsResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostBanktransactionsResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -18711,8 +23763,36 @@ func ParseCreateCustomerResponse(rsp *http.Response) (*CreateCustomerResponse, e
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case rsp.StatusCode == 401:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -18733,6 +23813,20 @@ func ParseCreateCustomerResponse(rsp *http.Response) (*CreateCustomerResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18741,6 +23835,44 @@ func ParseCreateCustomerResponse(rsp *http.Response) (*CreateCustomerResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers CreateCustomerResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	case rsp.StatusCode == 401:
 		var headers CreateCustomerResponse401Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
@@ -18757,6 +23889,20 @@ func ParseCreateCustomerResponse(rsp *http.Response) (*CreateCustomerResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18765,6 +23911,120 @@ func ParseCreateCustomerResponse(rsp *http.Response) (*CreateCustomerResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers401 = &headers
+	case rsp.StatusCode == 409:
+		var headers CreateCustomerResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers CreateCustomerResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers CreateCustomerResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -18785,6 +24045,43 @@ func ParseDeleteCustomersCustomerIdResponse(rsp *http.Response) (*DeleteCustomer
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteCustomersCustomerIdResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -18800,6 +24097,20 @@ func ParseDeleteCustomersCustomerIdResponse(rsp *http.Response) (*DeleteCustomer
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18808,6 +24119,44 @@ func ParseDeleteCustomersCustomerIdResponse(rsp *http.Response) (*DeleteCustomer
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteCustomersCustomerIdResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	case rsp.StatusCode == 401:
 		var headers DeleteCustomersCustomerIdResponse401Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
@@ -18824,6 +24173,20 @@ func ParseDeleteCustomersCustomerIdResponse(rsp *http.Response) (*DeleteCustomer
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18832,6 +24195,120 @@ func ParseDeleteCustomersCustomerIdResponse(rsp *http.Response) (*DeleteCustomer
 			headers.XTraceId = &value
 		}
 		response.Headers401 = &headers
+	case rsp.StatusCode == 409:
+		var headers DeleteCustomersCustomerIdResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteCustomersCustomerIdResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteCustomersCustomerIdResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -18938,8 +24415,36 @@ func ParseUpdateCustomerResponse(rsp *http.Response) (*UpdateCustomerResponse, e
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case rsp.StatusCode == 401:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -18960,6 +24465,20 @@ func ParseUpdateCustomerResponse(rsp *http.Response) (*UpdateCustomerResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18968,6 +24487,44 @@ func ParseUpdateCustomerResponse(rsp *http.Response) (*UpdateCustomerResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers UpdateCustomerResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	case rsp.StatusCode == 401:
 		var headers UpdateCustomerResponse401Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
@@ -18984,6 +24541,20 @@ func ParseUpdateCustomerResponse(rsp *http.Response) (*UpdateCustomerResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -18992,6 +24563,120 @@ func ParseUpdateCustomerResponse(rsp *http.Response) (*UpdateCustomerResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers401 = &headers
+	case rsp.StatusCode == 409:
+		var headers UpdateCustomerResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers UpdateCustomerResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers UpdateCustomerResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -19098,11 +24783,36 @@ func ParseCreateCustomerBankAccountResponse(rsp *http.Response) (*CreateCustomer
 		}
 		response.JSON201 = &dest
 
-	case rsp.StatusCode == 400:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case rsp.StatusCode == 401:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -19122,6 +24832,20 @@ func ParseCreateCustomerBankAccountResponse(rsp *http.Response) (*CreateCustomer
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -19147,6 +24871,20 @@ func ParseCreateCustomerBankAccountResponse(rsp *http.Response) (*CreateCustomer
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -19171,6 +24909,20 @@ func ParseCreateCustomerBankAccountResponse(rsp *http.Response) (*CreateCustomer
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -19179,6 +24931,120 @@ func ParseCreateCustomerBankAccountResponse(rsp *http.Response) (*CreateCustomer
 			headers.XTraceId = &value
 		}
 		response.Headers401 = &headers
+	case rsp.StatusCode == 409:
+		var headers CreateCustomerBankAccountResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers CreateCustomerBankAccountResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers CreateCustomerBankAccountResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -19312,14 +25178,39 @@ func ParseUpdateCustomerBankAccountResponse(rsp *http.Response) (*UpdateCustomer
 		}
 		response.JSON200 = &dest
 
-	case rsp.StatusCode == 400:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case rsp.StatusCode == 401:
 		break // No content-type
 
 	case rsp.StatusCode == 404:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -19339,6 +25230,20 @@ func ParseUpdateCustomerBankAccountResponse(rsp *http.Response) (*UpdateCustomer
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -19364,6 +25269,20 @@ func ParseUpdateCustomerBankAccountResponse(rsp *http.Response) (*UpdateCustomer
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -19387,6 +25306,20 @@ func ParseUpdateCustomerBankAccountResponse(rsp *http.Response) (*UpdateCustomer
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -19412,6 +25345,20 @@ func ParseUpdateCustomerBankAccountResponse(rsp *http.Response) (*UpdateCustomer
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -19420,6 +25367,120 @@ func ParseUpdateCustomerBankAccountResponse(rsp *http.Response) (*UpdateCustomer
 			headers.XTraceId = &value
 		}
 		response.Headers404 = &headers
+	case rsp.StatusCode == 409:
+		var headers UpdateCustomerBankAccountResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers UpdateCustomerBankAccountResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers UpdateCustomerBankAccountResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -19552,6 +25613,9 @@ func ParseGetDimensionsDimensionTypeElementsResponse(rsp *http.Response) (*GetDi
 		}
 		response.JSON200 = &dest
 
+	case rsp.StatusCode == 400:
+		break // No content-type
+
 	}
 
 	switch {
@@ -19586,6 +25650,30 @@ func ParseGetDimensionsDimensionTypeElementsResponse(rsp *http.Response) (*GetDi
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers GetDimensionsDimensionTypeElementsResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	}
 
 	return response, nil
@@ -19718,14 +25806,39 @@ func ParsePostFileUploadResponse(rsp *http.Response) (*PostFileUploadResponse, e
 		}
 		response.JSON200 = &dest
 
-	case rsp.StatusCode == 400:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case rsp.StatusCode == 401:
 		break // No content-type
 
 	case rsp.StatusCode == 403:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -19745,6 +25858,20 @@ func ParsePostFileUploadResponse(rsp *http.Response) (*PostFileUploadResponse, e
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -19770,6 +25897,20 @@ func ParsePostFileUploadResponse(rsp *http.Response) (*PostFileUploadResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -19793,6 +25934,20 @@ func ParsePostFileUploadResponse(rsp *http.Response) (*PostFileUploadResponse, e
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -19818,6 +25973,20 @@ func ParsePostFileUploadResponse(rsp *http.Response) (*PostFileUploadResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -19826,6 +25995,120 @@ func ParsePostFileUploadResponse(rsp *http.Response) (*PostFileUploadResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers403 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostFileUploadResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostFileUploadResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostFileUploadResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -20057,6 +26340,66 @@ func ParseGetMeResponse(rsp *http.Response) (*GetMeResponse, error) {
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetApplicationClientsResponse parses an HTTP response from a GetApplicationClientsWithResponse call
+func ParseGetApplicationClientsResponse(rsp *http.Response) (*GetApplicationClientsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetApplicationClientsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []ApplicationClientModel
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetApplicationClientsResponse200Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Link"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Link", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Link = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -20903,6 +27246,34 @@ func ParseCreateCategoryResponse(rsp *http.Response) (*CreateCategoryResponse, e
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -20922,6 +27293,20 @@ func ParseCreateCategoryResponse(rsp *http.Response) (*CreateCategoryResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -20930,6 +27315,158 @@ func ParseCreateCategoryResponse(rsp *http.Response) (*CreateCategoryResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers201 = &headers
+	case rsp.StatusCode == 400:
+		var headers CreateCategoryResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers CreateCategoryResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers CreateCategoryResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers CreateCategoryResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -20950,6 +27487,40 @@ func ParseDeleteCategoryResponse(rsp *http.Response) (*DeleteCategoryResponse, e
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteCategoryResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -20965,6 +27536,20 @@ func ParseDeleteCategoryResponse(rsp *http.Response) (*DeleteCategoryResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -20973,6 +27558,158 @@ func ParseDeleteCategoryResponse(rsp *http.Response) (*DeleteCategoryResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteCategoryResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers DeleteCategoryResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteCategoryResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteCategoryResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21052,6 +27789,34 @@ func ParseUpdateCategoryResponse(rsp *http.Response) (*UpdateCategoryResponse, e
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -21071,6 +27836,20 @@ func ParseUpdateCategoryResponse(rsp *http.Response) (*UpdateCategoryResponse, e
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21079,6 +27858,158 @@ func ParseUpdateCategoryResponse(rsp *http.Response) (*UpdateCategoryResponse, e
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers UpdateCategoryResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers UpdateCategoryResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers UpdateCategoryResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers UpdateCategoryResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21165,6 +28096,34 @@ func ParseCreateProductResponse(rsp *http.Response) (*CreateProductResponse, err
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -21184,6 +28143,20 @@ func ParseCreateProductResponse(rsp *http.Response) (*CreateProductResponse, err
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21192,6 +28165,158 @@ func ParseCreateProductResponse(rsp *http.Response) (*CreateProductResponse, err
 			headers.XTraceId = &value
 		}
 		response.Headers201 = &headers
+	case rsp.StatusCode == 400:
+		var headers CreateProductResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers CreateProductResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers CreateProductResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers CreateProductResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21212,6 +28337,40 @@ func ParseDeleteProductResponse(rsp *http.Response) (*DeleteProductResponse, err
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteProductResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -21227,6 +28386,20 @@ func ParseDeleteProductResponse(rsp *http.Response) (*DeleteProductResponse, err
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21235,6 +28408,158 @@ func ParseDeleteProductResponse(rsp *http.Response) (*DeleteProductResponse, err
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteProductResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers DeleteProductResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteProductResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteProductResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21314,6 +28639,34 @@ func ParseUpdateProductResponse(rsp *http.Response) (*UpdateProductResponse, err
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -21333,6 +28686,20 @@ func ParseUpdateProductResponse(rsp *http.Response) (*UpdateProductResponse, err
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21341,6 +28708,158 @@ func ParseUpdateProductResponse(rsp *http.Response) (*UpdateProductResponse, err
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers UpdateProductResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers UpdateProductResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers UpdateProductResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers UpdateProductResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21414,6 +28933,40 @@ func ParseDeleteProductDimensionResponse(rsp *http.Response) (*DeleteProductDime
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteProductDimensionResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -21429,6 +28982,20 @@ func ParseDeleteProductDimensionResponse(rsp *http.Response) (*DeleteProductDime
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21437,6 +29004,158 @@ func ParseDeleteProductDimensionResponse(rsp *http.Response) (*DeleteProductDime
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteProductDimensionResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers DeleteProductDimensionResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteProductDimensionResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteProductDimensionResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21463,6 +29182,34 @@ func ParseUpdateProductDimensionResponse(rsp *http.Response) (*UpdateProductDime
 		}
 		response.JSON200 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -21482,6 +29229,20 @@ func ParseUpdateProductDimensionResponse(rsp *http.Response) (*UpdateProductDime
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21490,6 +29251,158 @@ func ParseUpdateProductDimensionResponse(rsp *http.Response) (*UpdateProductDime
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers UpdateProductDimensionResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers UpdateProductDimensionResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers UpdateProductDimensionResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers UpdateProductDimensionResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21563,6 +29476,40 @@ func ParseDeleteProductSalesTypeOverrideResponse(rsp *http.Response) (*DeletePro
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteProductSalesTypeOverrideResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -21578,6 +29525,20 @@ func ParseDeleteProductSalesTypeOverrideResponse(rsp *http.Response) (*DeletePro
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21586,6 +29547,158 @@ func ParseDeleteProductSalesTypeOverrideResponse(rsp *http.Response) (*DeletePro
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteProductSalesTypeOverrideResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers DeleteProductSalesTypeOverrideResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteProductSalesTypeOverrideResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteProductSalesTypeOverrideResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21615,6 +29728,34 @@ func ParsePutProductSalesTypeOverrideResponse(rsp *http.Response) (*PutProductSa
 	case rsp.StatusCode == 204:
 		break // No content-type
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -21633,6 +29774,20 @@ func ParsePutProductSalesTypeOverrideResponse(rsp *http.Response) (*PutProductSa
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -21658,6 +29813,20 @@ func ParsePutProductSalesTypeOverrideResponse(rsp *http.Response) (*PutProductSa
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21666,6 +29835,158 @@ func ParsePutProductSalesTypeOverrideResponse(rsp *http.Response) (*PutProductSa
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers PutProductSalesTypeOverrideResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PutProductSalesTypeOverrideResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PutProductSalesTypeOverrideResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PutProductSalesTypeOverrideResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21812,6 +30133,27 @@ func ParsePostSalesordersResponse(rsp *http.Response) (*PostSalesordersResponse,
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -21830,6 +30172,20 @@ func ParsePostSalesordersResponse(rsp *http.Response) (*PostSalesordersResponse,
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -21855,6 +30211,20 @@ func ParsePostSalesordersResponse(rsp *http.Response) (*PostSalesordersResponse,
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21863,6 +30233,120 @@ func ParsePostSalesordersResponse(rsp *http.Response) (*PostSalesordersResponse,
 			headers.XTraceId = &value
 		}
 		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostSalesordersResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostSalesordersResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostSalesordersResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -21883,6 +30367,43 @@ func ParseDeleteSalesordersIdResponse(rsp *http.Response) (*DeleteSalesordersIdR
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteSalesordersIdResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -21898,6 +30419,20 @@ func ParseDeleteSalesordersIdResponse(rsp *http.Response) (*DeleteSalesordersIdR
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21906,6 +30441,44 @@ func ParseDeleteSalesordersIdResponse(rsp *http.Response) (*DeleteSalesordersIdR
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteSalesordersIdResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	case rsp.StatusCode == 404:
 		var headers DeleteSalesordersIdResponse404Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
@@ -21921,6 +30494,20 @@ func ParseDeleteSalesordersIdResponse(rsp *http.Response) (*DeleteSalesordersIdR
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -21946,6 +30533,20 @@ func ParseDeleteSalesordersIdResponse(rsp *http.Response) (*DeleteSalesordersIdR
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -21954,6 +30555,82 @@ func ParseDeleteSalesordersIdResponse(rsp *http.Response) (*DeleteSalesordersIdR
 			headers.XTraceId = &value
 		}
 		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteSalesordersIdResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteSalesordersIdResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -22040,6 +30717,27 @@ func ParsePatchSalesordersIdResponse(rsp *http.Response) (*PatchSalesordersIdRes
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -22058,6 +30756,20 @@ func ParsePatchSalesordersIdResponse(rsp *http.Response) (*PatchSalesordersIdRes
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -22083,6 +30795,20 @@ func ParsePatchSalesordersIdResponse(rsp *http.Response) (*PatchSalesordersIdRes
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22091,6 +30817,120 @@ func ParsePatchSalesordersIdResponse(rsp *http.Response) (*PatchSalesordersIdRes
 			headers.XTraceId = &value
 		}
 		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PatchSalesordersIdResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PatchSalesordersIdResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PatchSalesordersIdResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -22111,17 +30951,58 @@ func ParseGetSalesordersIdAttachmentsResponse(rsp *http.Response) (*GetSalesorde
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []SalesOrderAttachment
+		var dest []SalesOrderAttachmentWithDownloadUrl
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
 
 	}
 
 	switch {
 	case rsp.StatusCode == 200:
 		var headers GetSalesordersIdAttachmentsResponse200Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Cache-Control"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Cache-Control", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.CacheControl = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers GetSalesordersIdAttachmentsResponse400Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22143,7 +31024,31 @@ func ParseGetSalesordersIdAttachmentsResponse(rsp *http.Response) (*GetSalesorde
 			}
 			headers.XTraceId = &value
 		}
-		response.Headers200 = &headers
+		response.Headers400 = &headers
+	case rsp.StatusCode == 404:
+		var headers GetSalesordersIdAttachmentsResponse404Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers404 = &headers
 	}
 
 	return response, nil
@@ -22170,8 +31075,36 @@ func ParsePostSalesordersIdAttachmentsResponse(rsp *http.Response) (*PostSalesor
 		}
 		response.JSON201 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
 	case rsp.StatusCode == 403:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -22192,6 +31125,20 @@ func ParsePostSalesordersIdAttachmentsResponse(rsp *http.Response) (*PostSalesor
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22200,6 +31147,44 @@ func ParsePostSalesordersIdAttachmentsResponse(rsp *http.Response) (*PostSalesor
 			headers.XTraceId = &value
 		}
 		response.Headers201 = &headers
+	case rsp.StatusCode == 400:
+		var headers PostSalesordersIdAttachmentsResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	case rsp.StatusCode == 403:
 		var headers PostSalesordersIdAttachmentsResponse403Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
@@ -22216,6 +31201,20 @@ func ParsePostSalesordersIdAttachmentsResponse(rsp *http.Response) (*PostSalesor
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22224,6 +31223,120 @@ func ParsePostSalesordersIdAttachmentsResponse(rsp *http.Response) (*PostSalesor
 			headers.XTraceId = &value
 		}
 		response.Headers403 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostSalesordersIdAttachmentsResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostSalesordersIdAttachmentsResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostSalesordersIdAttachmentsResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -22310,6 +31423,27 @@ func ParsePostSalesordersIdLinesResponse(rsp *http.Response) (*PostSalesordersId
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -22328,6 +31462,20 @@ func ParsePostSalesordersIdLinesResponse(rsp *http.Response) (*PostSalesordersId
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -22353,6 +31501,20 @@ func ParsePostSalesordersIdLinesResponse(rsp *http.Response) (*PostSalesordersId
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22361,6 +31523,120 @@ func ParsePostSalesordersIdLinesResponse(rsp *http.Response) (*PostSalesordersId
 			headers.XTraceId = &value
 		}
 		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostSalesordersIdLinesResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostSalesordersIdLinesResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostSalesordersIdLinesResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -22381,6 +31657,43 @@ func ParseDeleteSalesordersIdLinesLineIdResponse(rsp *http.Response) (*DeleteSal
 
 	switch {
 	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
 		var headers DeleteSalesordersIdLinesLineIdResponse204Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
 			var value string
@@ -22396,6 +31709,20 @@ func ParseDeleteSalesordersIdLinesLineIdResponse(rsp *http.Response) (*DeleteSal
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22404,6 +31731,44 @@ func ParseDeleteSalesordersIdLinesLineIdResponse(rsp *http.Response) (*DeleteSal
 			headers.XTraceId = &value
 		}
 		response.Headers204 = &headers
+	case rsp.StatusCode == 400:
+		var headers DeleteSalesordersIdLinesLineIdResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
 	case rsp.StatusCode == 404:
 		var headers DeleteSalesordersIdLinesLineIdResponse404Headers
 		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
@@ -22419,6 +31784,20 @@ func ParseDeleteSalesordersIdLinesLineIdResponse(rsp *http.Response) (*DeleteSal
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -22444,6 +31823,20 @@ func ParseDeleteSalesordersIdLinesLineIdResponse(rsp *http.Response) (*DeleteSal
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22452,6 +31845,82 @@ func ParseDeleteSalesordersIdLinesLineIdResponse(rsp *http.Response) (*DeleteSal
 			headers.XTraceId = &value
 		}
 		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers DeleteSalesordersIdLinesLineIdResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers DeleteSalesordersIdLinesLineIdResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -22538,6 +32007,27 @@ func ParsePatchSalesordersIdLinesLineIdResponse(rsp *http.Response) (*PatchSales
 		}
 		response.JSON400 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
+
 	}
 
 	switch {
@@ -22556,6 +32046,20 @@ func ParsePatchSalesordersIdLinesLineIdResponse(rsp *http.Response) (*PatchSales
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -22581,6 +32085,20 @@ func ParsePatchSalesordersIdLinesLineIdResponse(rsp *http.Response) (*PatchSales
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -22589,6 +32107,120 @@ func ParsePatchSalesordersIdLinesLineIdResponse(rsp *http.Response) (*PatchSales
 			headers.XTraceId = &value
 		}
 		response.Headers400 = &headers
+	case rsp.StatusCode == 409:
+		var headers PatchSalesordersIdLinesLineIdResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PatchSalesordersIdLinesLineIdResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PatchSalesordersIdLinesLineIdResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -22940,14 +32572,39 @@ func ParsePostTransactionsResponse(rsp *http.Response) (*PostTransactionsRespons
 		}
 		response.JSON201 = &dest
 
-	case rsp.StatusCode == 400:
-		break // No content-type
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
 
 	case rsp.StatusCode == 401:
 		break // No content-type
 
 	case rsp.StatusCode == 403:
 		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 503:
+		var dest GatewayIdempotencyError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON503 = &dest
 
 	}
 
@@ -22967,6 +32624,20 @@ func ParsePostTransactionsResponse(rsp *http.Response) (*PostTransactionsRespons
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -22992,6 +32663,20 @@ func ParsePostTransactionsResponse(rsp *http.Response) (*PostTransactionsRespons
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -23015,6 +32700,20 @@ func ParsePostTransactionsResponse(rsp *http.Response) (*PostTransactionsRespons
 				return nil, err
 			}
 			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
 		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
@@ -23040,6 +32739,20 @@ func ParsePostTransactionsResponse(rsp *http.Response) (*PostTransactionsRespons
 			}
 			headers.AccessControlAllowOrigin = &value
 		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
 		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
 			var value string
 			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
@@ -23048,6 +32761,120 @@ func ParsePostTransactionsResponse(rsp *http.Response) (*PostTransactionsRespons
 			headers.XTraceId = &value
 		}
 		response.Headers403 = &headers
+	case rsp.StatusCode == 409:
+		var headers PostTransactionsResponse409Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers409 = &headers
+	case rsp.StatusCode == 422:
+		var headers PostTransactionsResponse422Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers422 = &headers
+	case rsp.StatusCode == 503:
+		var headers PostTransactionsResponse503Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Expose-Headers"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Expose-Headers", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlExposeHeaders = &value
+		}
+		if values := rsp.Header.Values("Idempotent-Replayed"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Idempotent-Replayed", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.IdempotentReplayed = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers503 = &headers
 	}
 
 	return response, nil
@@ -23101,6 +32928,342 @@ func ParseGetTransactiontypesResponse(rsp *http.Response) (*GetTransactiontypesR
 			headers.XTraceId = &value
 		}
 		response.Headers200 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetVouchersResponse parses an HTTP response from a GetVouchersWithResponse call
+func ParseGetVouchersResponse(rsp *http.Response) (*GetVouchersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVouchersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []Voucher1
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 413:
+		break // No content-type
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetVouchersResponse200Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		if values := rsp.Header.Values("link"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "link", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Link = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers GetVouchersResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 401:
+		var headers GetVouchersResponse401Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 403:
+		var headers GetVouchersResponse403Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers403 = &headers
+	case rsp.StatusCode == 413:
+		var headers GetVouchersResponse413Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers413 = &headers
+	}
+
+	return response, nil
+}
+
+// ParseGetVouchersVoucherIdPagesResponse parses an HTTP response from a GetVouchersVoucherIdPagesWithResponse call
+func ParseGetVouchersVoucherIdPagesResponse(rsp *http.Response) (*GetVouchersVoucherIdPagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetVouchersVoucherIdPagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []VoucherDocumentPage
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case rsp.StatusCode == 400:
+		break // No content-type
+
+	case rsp.StatusCode == 401:
+		break // No content-type
+
+	case rsp.StatusCode == 403:
+		break // No content-type
+
+	case rsp.StatusCode == 404:
+		break // No content-type
+
+	}
+
+	switch {
+	case rsp.StatusCode == 200:
+		var headers GetVouchersVoucherIdPagesResponse200Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		if values := rsp.Header.Values("link"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "link", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.Link = &value
+		}
+		response.Headers200 = &headers
+	case rsp.StatusCode == 400:
+		var headers GetVouchersVoucherIdPagesResponse400Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers400 = &headers
+	case rsp.StatusCode == 401:
+		var headers GetVouchersVoucherIdPagesResponse401Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers401 = &headers
+	case rsp.StatusCode == 403:
+		var headers GetVouchersVoucherIdPagesResponse403Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers403 = &headers
+	case rsp.StatusCode == 404:
+		var headers GetVouchersVoucherIdPagesResponse404Headers
+		if values := rsp.Header.Values("Access-Control-Allow-Credentials"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Credentials", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowCredentials = &value
+		}
+		if values := rsp.Header.Values("Access-Control-Allow-Origin"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "Access-Control-Allow-Origin", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.AccessControlAllowOrigin = &value
+		}
+		if values := rsp.Header.Values("X-Trace-Id"); len(values) > 0 {
+			var value string
+			if err := runtime.BindStyledParameterWithOptions("simple", "X-Trace-Id", values[0], &value, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			}
+			headers.XTraceId = &value
+		}
+		response.Headers404 = &headers
 	}
 
 	return response, nil

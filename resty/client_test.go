@@ -112,7 +112,7 @@ func TestCreatePrivateCustomer(t *testing.T) {
 	})
 	require.NoError(err)
 
-	res, err := c.CreateCustomerWithResponse(t.Context(), cPostRequest)
+	res, err := c.CreateCustomerWithResponse(t.Context(), nil, cPostRequest)
 	require.NoError(err)
 	require.NotNil(res.JSON200, "no private customer was created")
 }
@@ -146,7 +146,7 @@ func TestCreateCompanyCustomer(t *testing.T) {
 	})
 	require.NoError(err)
 
-	res, err := c.CreateCustomerWithResponse(t.Context(), cPostRequest)
+	res, err := c.CreateCustomerWithResponse(t.Context(), nil, cPostRequest)
 	require.NoError(err)
 	require.NotNil(res.JSON200, "no company customer was created")
 }
@@ -188,7 +188,7 @@ func TestCreateProduct(t *testing.T) {
 		OrganizationNumber: u.R("123456789"),
 	})
 	require.NoError(err)
-	resCustomer, err := c.CreateCustomerWithResponse(t.Context(), cPostRequest)
+	resCustomer, err := c.CreateCustomerWithResponse(t.Context(), nil, cPostRequest)
 	require.NoError(err)
 	require.NotNil(resCustomer.JSON200, "no customer was created")
 
@@ -208,7 +208,7 @@ func TestCreateProduct(t *testing.T) {
 		},
 		Category: CategoryRequest{Id: u.R(-1)},
 	}
-	resProduct, err := c.CreateProductWithResponse(t.Context(), pPostRequest)
+	resProduct, err := c.CreateProductWithResponse(t.Context(), nil, pPostRequest)
 	require.NoError(err)
 	require.NotNil(resProduct.JSON201, "no product was created")
 }
@@ -235,7 +235,7 @@ func TestCreateOrder(t *testing.T) {
 		},
 		Category: CategoryRequest{Id: u.R(-1)},
 	}
-	resProduct, err := c.CreateProductWithResponse(t.Context(), pPostRequest)
+	resProduct, err := c.CreateProductWithResponse(t.Context(), nil, pPostRequest)
 	require.NoError(err)
 	require.NotNil(resProduct.JSON201, "no product was created")
 
@@ -261,7 +261,7 @@ func TestCreateOrder(t *testing.T) {
 		OrganizationNumber: u.R("123456789"),
 	})
 	require.NoError(err)
-	resCustomer, err := c.CreateCustomerWithResponse(t.Context(), cPostRequest)
+	resCustomer, err := c.CreateCustomerWithResponse(t.Context(), nil, cPostRequest)
 	require.NoError(err)
 	require.NotNil(resCustomer.JSON200, "no customer was created")
 
@@ -286,11 +286,11 @@ func TestCreateOrder(t *testing.T) {
 			Name: "CoolCustomer: what we know of them at the time of purchase",
 		},
 	}
-	orderRes, err := c.PostSalesordersWithResponse(t.Context(), orderPostRequest)
+	orderRes, err := c.PostSalesordersWithResponse(t.Context(), nil, orderPostRequest)
 	require.NoError(err)
 	require.NotNil(orderRes.JSON200, "no order created")
 
-	salesLineRes, err := c.PostSalesordersIdLinesWithResponse(t.Context(), int32(u.D(orderRes.JSON200.Id)), LineWithoutId{ //nolint:gosec
+	salesLineRes, err := c.PostSalesordersIdLinesWithResponse(t.Context(), int32(u.D(orderRes.JSON200.Id)), nil, LineWithoutId{ //nolint:gosec
 		Type: u.R(LineTypeEnumProduct),
 		Product: &Product{
 			Id: resProduct.JSON201.Id,
