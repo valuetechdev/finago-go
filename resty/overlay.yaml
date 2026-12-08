@@ -698,3 +698,11 @@ actions:
   - target: "$.components.schemas.CustomerPostRequest.discriminator"
     description: Remove invalid non-string discriminator
     remove: true
+
+  - target: "$..[?(@.type == 'number' && (!@.format || @.format == 'float'))]"
+    description: |
+      Read every number as a float64. oapi-codegen makes a number without a
+      format, or with format float, a float32, which holds about 7 significant
+      digits, so amounts from about 100 000 lose their øre.
+    update:
+      format: double

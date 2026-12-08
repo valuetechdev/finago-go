@@ -789,12 +789,12 @@ type AmountElement struct {
 	// Change The change in balance for the account during the specified period.
 	//
 	// Example: 5000
-	Change *float32 `json:"change,omitempty"`
+	Change *float64 `json:"change,omitempty"`
 
 	// Closing The closing balance of the account for the specified period.
 	//
 	// Example: 55000
-	Closing *float32 `json:"closing,omitempty"`
+	Closing *float64 `json:"closing,omitempty"`
 
 	// Date The date corresponding to the balance change.
 	//
@@ -804,7 +804,7 @@ type AmountElement struct {
 	// Opening The opening balance of the account for the specified period.
 	//
 	// Example: 50000
-	Opening *float32 `json:"opening,omitempty"`
+	Opening *float64 `json:"opening,omitempty"`
 }
 
 // ApplicationClientModel defines model for ApplicationClientModel.
@@ -869,7 +869,7 @@ type BankAccountBalance struct {
 	// Amount The amount of the balance.
 	//
 	// Example: 1100
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 
 	// Currency The currency of the balance.
 	Currency *struct {
@@ -890,7 +890,7 @@ type BankAccountBalanceRequestPost struct {
 	// Amount The amount of the balance.
 	//
 	// Example: 1100
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 
 	// Currency The currency of the balance.
 	Currency struct {
@@ -1156,7 +1156,7 @@ type BankTransactionAmountResponse struct {
 	// Value The amount in the currency specified. Must be a positive number.
 	//
 	// Example: 1200
-	Value float32 `json:"value,omitempty"`
+	Value float64 `json:"value,omitempty"`
 }
 
 // BankTransactionBankAccountResponse Details of the bank account involved in the transaction.
@@ -1401,7 +1401,7 @@ type CategoryBase struct {
 	// ParentId A reference to the ID of the parent category.
 	//
 	// Example: 0
-	ParentId *float32 `json:"parentId,omitempty"`
+	ParentId *float64 `json:"parentId,omitempty"`
 }
 
 // CategoryPatchRequest Request body for updating a product category
@@ -1422,7 +1422,7 @@ type CategoryPostRequest struct {
 	// ParentId A reference to the ID of the parent category.
 	//
 	// Example: 0
-	ParentId *float32 `json:"parentId,omitempty"`
+	ParentId *float64 `json:"parentId,omitempty"`
 }
 
 // CategoryRequest Information about the category to which the product belongs.
@@ -1458,7 +1458,7 @@ type CategoryResponse struct {
 	// ParentId A reference to the ID of the parent category.
 	//
 	// Example: 0
-	ParentId *float32 `json:"parentId,omitempty"`
+	ParentId *float64 `json:"parentId,omitempty"`
 }
 
 // CategoryResponseIdAndName Information about the category to which the product belongs.
@@ -1517,7 +1517,7 @@ type CompanyCustomerPostRequest struct {
 	ExternalReference *string `json:"externalReference,omitempty"`
 
 	// Id A unique identifier for the customer within Finago Office CRM. This ID is used for reference and linking transactions to specific customers.
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 
 	// IsCompany Discriminator flag set to true - indicating that the customer is a company.
 	IsCompany CompanyCustomerPostRequestIsCompany `json:"isCompany"`
@@ -1583,7 +1583,7 @@ type Currency struct {
 	// Rate The exchange rate of the currency.
 	//
 	// Example: 1.25
-	Rate *float32 `json:"rate,omitempty"`
+	Rate *float64 `json:"rate,omitempty"`
 }
 
 // CustomerIdOnly Details of a customer used within Finago Office CRM.
@@ -2258,7 +2258,7 @@ type Line struct {
 	// CostPrice The cost of buying a single unit of the product from the supplier.
 	//
 	// Example: 50
-	CostPrice *float32 `json:"costPrice,omitempty"`
+	CostPrice *float64 `json:"costPrice,omitempty"`
 
 	// Description A description for the line item.
 	//
@@ -2271,7 +2271,7 @@ type Line struct {
 	// DiscountRate The discount rate applied to the line item, expressed as a whole number. For example, a discount rate of 10% is represented as 10.
 	//
 	// Example: 10
-	DiscountRate *float32 `json:"discountRate,omitempty"`
+	DiscountRate *float64 `json:"discountRate,omitempty"`
 
 	// Id The unique identifier for the sales order line item within Finago Office ERP.
 	//
@@ -2285,7 +2285,7 @@ type Line struct {
 	// Price The price of a single unit of the product in the line item.
 	//
 	// Example: 49.99
-	Price *float32 `json:"price,omitempty"`
+	Price *float64 `json:"price,omitempty"`
 
 	// Product Product details, if the line item type is 'product'. Note that the `product` object for the `/salesorders/{id}/lines` endpoint is not the same as the product that can be retrieved from the `/products` endpoint, even though both share the same ID reference and their schemas are similar. The `product` object in the context of `/salesorders/{id}/lines` contains the product details as they were at the time the sales order line item was created. In contrast, the `/products` endpoint always provides the latest state values for the product properties.
 	Product *Product `json:"product,omitempty"`
@@ -2293,7 +2293,7 @@ type Line struct {
 	// Quantity The quantity of the product in the line item.
 	//
 	// Example: 2
-	Quantity *float32 `json:"quantity,omitempty"`
+	Quantity *float64 `json:"quantity,omitempty"`
 
 	// Tax Details for the tax applied to the line item.
 	Tax *LineWithoutIdTaxDto `json:"tax,omitempty"`
@@ -2320,7 +2320,7 @@ type LineWithoutId struct {
 	// CostPrice The cost of buying a single unit of the product from the supplier.
 	//
 	// Example: 50
-	CostPrice *float32 `json:"costPrice,omitempty"`
+	CostPrice *float64 `json:"costPrice,omitempty"`
 
 	// Description A description for the line item.
 	//
@@ -2333,7 +2333,7 @@ type LineWithoutId struct {
 	// DiscountRate The discount rate applied to the line item, expressed as a whole number. For example, a discount rate of 10% is represented as 10.
 	//
 	// Example: 10
-	DiscountRate *float32 `json:"discountRate,omitempty"`
+	DiscountRate *float64 `json:"discountRate,omitempty"`
 
 	// IsHidden An optional flag for the old invoicing module, indicating whether the line item is hidden on the generated PDF-invoice. NB! Ignored in new module. NB! Do not use for PEPOL/EHF-distributed invoices.
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -2342,7 +2342,7 @@ type LineWithoutId struct {
 	// Price The price of a single unit of the product in the line item.
 	//
 	// Example: 49.99
-	Price *float32 `json:"price,omitempty"`
+	Price *float64 `json:"price,omitempty"`
 
 	// Product Product details, if the line item type is 'product'. Note that the `product` object for the `/salesorders/{id}/lines` endpoint is not the same as the product that can be retrieved from the `/products` endpoint, even though both share the same ID reference and their schemas are similar. The `product` object in the context of `/salesorders/{id}/lines` contains the product details as they were at the time the sales order line item was created. In contrast, the `/products` endpoint always provides the latest state values for the product properties.
 	Product *Product `json:"product,omitempty"`
@@ -2350,7 +2350,7 @@ type LineWithoutId struct {
 	// Quantity The quantity of the product in the line item.
 	//
 	// Example: 2
-	Quantity *float32 `json:"quantity,omitempty"`
+	Quantity *float64 `json:"quantity,omitempty"`
 
 	// Tax Details for the tax applied to the line item.
 	Tax *LineWithoutIdTaxDto `json:"tax,omitempty"`
@@ -2376,7 +2376,7 @@ type LineWithoutIdTaxDto struct {
 	// Rate The tax rate percentage expressed as a whole number. For example a tax rate of 25% is represented as 25.
 	//
 	// Example: 25
-	Rate *float32 `json:"rate,omitempty"`
+	Rate *float64 `json:"rate,omitempty"`
 }
 
 // Link Details of the link associated with the transaction line.
@@ -2474,7 +2474,7 @@ type OurReferenceContactPersonDto struct {
 	// Id Identifier of the contact person (candidates provided by `/organization/people` endpoint).
 	//
 	// Example: 123
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 }
 
 // OutMonthPlusDaysTerms Due date is calculated as a number of days after the end of the invoicing month.
@@ -2543,7 +2543,7 @@ type PersonCustomerPostRequest struct {
 	ExternalReference *string `json:"externalReference,omitempty"`
 
 	// Id A unique identifier for the customer within Finago Office CRM. This ID is used for reference and linking transactions to specific customers.
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 
 	// IsCompany Discriminator flag set to false - indicating that the customer is a person.
 	IsCompany PersonCustomerPostRequestIsCompany `json:"isCompany"`
@@ -2609,7 +2609,7 @@ type PricelistPrice struct {
 	// Price Price for the product in this pricelist
 	//
 	// Example: 99.99
-	Price float32 `json:"price"`
+	Price float64 `json:"price"`
 
 	// ProductId Product identifier
 	//
@@ -2635,7 +2635,7 @@ type ProductBase struct {
 	// CostPrice The cost of buying the product from the supplier.
 	//
 	// Example: 50
-	CostPrice *float32 `json:"costPrice,omitempty"`
+	CostPrice *float64 `json:"costPrice,omitempty"`
 
 	// Description The description of the product.
 	//
@@ -2655,7 +2655,7 @@ type ProductBase struct {
 	// IndirectCost The sum of indirect costs related to the product.
 	//
 	// Example: 12.77
-	IndirectCost *float32 `json:"indirectCost,omitempty"`
+	IndirectCost *float64 `json:"indirectCost,omitempty"`
 
 	// Name The name of the product.
 	//
@@ -2670,7 +2670,7 @@ type ProductBase struct {
 	// SalesPrice The selling price of the product.
 	//
 	// Example: 400
-	SalesPrice *float32 `json:"salesPrice,omitempty"`
+	SalesPrice *float64 `json:"salesPrice,omitempty"`
 
 	// Status Specifies whether the product's status is active or inactive (expired).
 	//
@@ -2736,7 +2736,7 @@ type ProductRequestPatch struct {
 	// CostPrice The cost of buying the product from the supplier.
 	//
 	// Example: 50
-	CostPrice *float32 `json:"costPrice,omitempty"`
+	CostPrice *float64 `json:"costPrice,omitempty"`
 
 	// Description The description of the product.
 	//
@@ -2756,7 +2756,7 @@ type ProductRequestPatch struct {
 	// IndirectCost The sum of indirect costs related to the product.
 	//
 	// Example: 12.77
-	IndirectCost *float32 `json:"indirectCost,omitempty"`
+	IndirectCost *float64 `json:"indirectCost,omitempty"`
 
 	// Name The name of the product.
 	//
@@ -2771,7 +2771,7 @@ type ProductRequestPatch struct {
 	// SalesPrice The selling price of the product.
 	//
 	// Example: 400
-	SalesPrice *float32 `json:"salesPrice,omitempty"`
+	SalesPrice *float64 `json:"salesPrice,omitempty"`
 
 	// Status Specifies whether the product's status is active or inactive (expired).
 	//
@@ -2809,7 +2809,7 @@ type ProductRequestPost struct {
 	// CostPrice The cost of buying the product from the supplier.
 	//
 	// Example: 50
-	CostPrice *float32 `json:"costPrice,omitempty"`
+	CostPrice *float64 `json:"costPrice,omitempty"`
 
 	// Description The description of the product.
 	//
@@ -2829,7 +2829,7 @@ type ProductRequestPost struct {
 	// IndirectCost The sum of indirect costs related to the product.
 	//
 	// Example: 12.77
-	IndirectCost *float32 `json:"indirectCost,omitempty"`
+	IndirectCost *float64 `json:"indirectCost,omitempty"`
 
 	// Name The name of the product.
 	//
@@ -2844,7 +2844,7 @@ type ProductRequestPost struct {
 	// SalesPrice The selling price of the product.
 	//
 	// Example: 400
-	SalesPrice *float32 `json:"salesPrice,omitempty"`
+	SalesPrice *float64 `json:"salesPrice,omitempty"`
 
 	// Status Specifies whether the product's status is active or inactive (expired).
 	//
@@ -2882,7 +2882,7 @@ type ProductResponse struct {
 	// CostPrice The cost of buying the product from the supplier.
 	//
 	// Example: 50
-	CostPrice *float32 `json:"costPrice,omitempty"`
+	CostPrice *float64 `json:"costPrice,omitempty"`
 
 	// CreatedAt A timestamp for when a record was created, in ISO 8601 format.
 	//
@@ -2912,7 +2912,7 @@ type ProductResponse struct {
 	// IndirectCost The sum of indirect costs related to the product.
 	//
 	// Example: 12.77
-	IndirectCost *float32 `json:"indirectCost,omitempty"`
+	IndirectCost *float64 `json:"indirectCost,omitempty"`
 
 	// ModifiedAt A timestamp for when one of the properties of a record was last modified, in ISO 8601 format.
 	//
@@ -2932,7 +2932,7 @@ type ProductResponse struct {
 	// SalesPrice The selling price of the product.
 	//
 	// Example: 400
-	SalesPrice *float32 `json:"salesPrice,omitempty"`
+	SalesPrice *float64 `json:"salesPrice,omitempty"`
 
 	// Status Specifies whether the product's status is active or inactive (expired).
 	//
@@ -3064,7 +3064,7 @@ type SalesOrder struct {
 	// GrossAmount The total amount for the sales order, including taxes.
 	//
 	// Example: 124.99
-	GrossAmount *float32 `json:"grossAmount,omitempty"`
+	GrossAmount *float64 `json:"grossAmount,omitempty"`
 
 	// Id A unique identifier for the sales order within Finago Office ERP.
 	//
@@ -3092,7 +3092,7 @@ type SalesOrder struct {
 	// NetAmount The total amount for the sales order, excluding taxes.
 	//
 	// Example: 99.99
-	NetAmount *float32 `json:"netAmount,omitempty"`
+	NetAmount *float64 `json:"netAmount,omitempty"`
 
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
@@ -3126,7 +3126,7 @@ type SalesOrder struct {
 	// TaxAmount The total tax amount for the sales order.
 	//
 	// Example: 25
-	TaxAmount *float32 `json:"taxAmount,omitempty"`
+	TaxAmount *float64 `json:"taxAmount,omitempty"`
 
 	// YourReference Details of the contact person at the customer side who is the sales order's point of contact at the customer
 	YourReference *YourReferenceContactPersonDto `json:"yourReference,omitempty"`
@@ -3308,7 +3308,7 @@ type SalesOrderExtended struct {
 	// GrossAmount The total amount for the sales order, including taxes.
 	//
 	// Example: 124.99
-	GrossAmount *float32 `json:"grossAmount,omitempty"`
+	GrossAmount *float64 `json:"grossAmount,omitempty"`
 
 	// Id A unique identifier for the sales order within Finago Office ERP.
 	//
@@ -3336,7 +3336,7 @@ type SalesOrderExtended struct {
 	// NetAmount The total amount for the sales order, excluding taxes.
 	//
 	// Example: 99.99
-	NetAmount *float32 `json:"netAmount,omitempty"`
+	NetAmount *float64 `json:"netAmount,omitempty"`
 
 	// OurReference Details of the person at your organization who is the sales order's point of contact within your organization. It should be one of the people provided by `/organization/people` endpoint.
 	OurReference *OurReferenceContactPersonDto `json:"ourReference,omitempty"`
@@ -3370,7 +3370,7 @@ type SalesOrderExtended struct {
 	// TaxAmount The total tax amount for the sales order.
 	//
 	// Example: 25
-	TaxAmount *float32 `json:"taxAmount,omitempty"`
+	TaxAmount *float64 `json:"taxAmount,omitempty"`
 
 	// YourReference Details of the contact person at the customer side who is the sales order's point of contact at the customer
 	YourReference *YourReferenceContactPersonDto `json:"yourReference,omitempty"`
@@ -3631,7 +3631,7 @@ type StockDto struct {
 	// Quantity The quantity of products that are in stock.
 	//
 	// Example: 146
-	Quantity *float32 `json:"quantity,omitempty"`
+	Quantity *float64 `json:"quantity,omitempty"`
 }
 
 // SupplierProductDto Collection of properties related to the supplier's product.
@@ -3654,7 +3654,7 @@ type SupplierProductDto struct {
 	// Price The price of the supplier product.
 	//
 	// Example: 10.5
-	Price *float32 `json:"price,omitempty"`
+	Price *float64 `json:"price,omitempty"`
 }
 
 // SupplierRequest Information about the supplier of the product.
@@ -3662,7 +3662,7 @@ type SupplierRequest struct {
 	// Id The ID of the supplier. Product suppliers can be retrieved from the separate `/customers` endpoint (suppliers are customers with a flag variable "isSupplier" set to "true").
 	//
 	// Example: 67890
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 }
 
 // SupplierResponse Information about the supplier of the product.
@@ -3670,7 +3670,7 @@ type SupplierResponse struct {
 	// Id The ID of the supplier. Product suppliers can be retrieved from the separate `/customers` endpoint (suppliers are customers with a flag variable "isSupplier" set to "true").
 	//
 	// Example: 67890
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 
 	// Name The name of the supplier.
 	//
@@ -3688,7 +3688,7 @@ type Tax struct {
 	// Rate The tax rate applied to the transaction line.
 	//
 	// Example: 25
-	Rate *float32 `json:"rate,omitempty"`
+	Rate *float64 `json:"rate,omitempty"`
 }
 
 // TaxResponse A single tax code
@@ -3711,7 +3711,7 @@ type TaxResponse struct {
 	// Rate The tax rate percentage, expressed as a whole number. For example, a tax rate of 25% is represented as 25.
 	//
 	// Example: 25
-	Rate *float32 `json:"rate,omitempty"`
+	Rate *float64 `json:"rate,omitempty"`
 }
 
 // TfsoApiOrganizationModelsUserType defines model for TfsoApiOrganizationModelsUserType.
@@ -3754,7 +3754,7 @@ type Transaction struct {
 	// Amount The monetary amount for the transaction line.
 	//
 	// Example: 1500
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 
 	// Comment A brief description of the transaction.
 	//
@@ -3884,7 +3884,7 @@ type TransactionLine struct {
 	//
 	//
 	// Example: 1500
-	Amount float32 `json:"amount"`
+	Amount float64 `json:"amount"`
 
 	// Comment Comment for this transaction line. If omitted, the comment from the parent transaction will be used.
 	//
@@ -3901,7 +3901,7 @@ type TransactionLine struct {
 		// Rate Exchange rate to the system base currency.  (Example: System Currency is NOK, line is in USD, rate is 10.50 means 1 USD = 10.50 NOK).
 		//
 		// Example: 10.5
-		Rate float32 `json:"rate"`
+		Rate float64 `json:"rate"`
 	} `json:"currency,omitempty"`
 
 	// Date Date of the transaction line in ISO 8601 format if different from the parent transaction - NB there must be a financial period open for this date. If omitted, the date from the parent transaction will be used.
@@ -3968,7 +3968,7 @@ type TransactionTax struct {
 	// Amount Tax amount for this line. Positive for debit, negative for credit. If not set, the amount will be inferred based on the tax type.
 	//
 	// Example: 300
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 
 	// BaseRate Base rate for the tax calculation. Applicable for partial deduction ("forholdsmessig fradrag"), otherwise don't set.
 	BaseRate *int `json:"baseRate,omitempty"`
@@ -4022,7 +4022,7 @@ type UnitsRequest struct {
 	// Id The ID of the units of measurement. Product units can be retrieved from the separate `/productunits` endpoint.
 	//
 	// Example: 2
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 }
 
 // UnitsResponse A single unit of measurement.
@@ -4030,7 +4030,7 @@ type UnitsResponse struct {
 	// Id The ID of the unit of measurement.
 	//
 	// Example: 2
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 
 	// Name The name of the unit of measurement.
 	//
@@ -4124,7 +4124,7 @@ type Voucher1 struct {
 	// Amount The total amount of the voucher, in the currency specified by `currency`.
 	//
 	// Example: 1500
-	Amount *float32 `json:"amount,omitempty"`
+	Amount *float64 `json:"amount,omitempty"`
 
 	// Comment Example: Invoice #12345
 	Comment *string `json:"comment,omitempty"`
@@ -4224,7 +4224,7 @@ type VoucherCurrency struct {
 	Code string `json:"code"`
 
 	// Rate Example: 1
-	Rate float32 `json:"rate"`
+	Rate float64 `json:"rate"`
 }
 
 // VoucherCustomer The counterparty associated with the voucher, if applicable. This is the customer for outgoing documents, and the supplier for incoming documents (`documentType` `IncomingInvoice` or `IncomingCreditNote`).
@@ -4405,7 +4405,7 @@ type VoucherTransactionLine struct {
 	AccountNumber *int `json:"accountNumber,omitempty"`
 
 	// Amount Example: 1500
-	Amount  *float32 `json:"amount,omitempty"`
+	Amount  *float64 `json:"amount,omitempty"`
 	Comment *string  `json:"comment,omitempty"`
 
 	// Currency The currency of the voucher or transaction line. A voucher or line without an explicit currency is in the organization's base currency, and is returned with that currency code and rate 1. Omitted only if the organization's base currency cannot be determined.
@@ -4421,7 +4421,7 @@ type YourReferenceContactPersonDto struct {
 	// Id Identifier of the contact person. Used for reference only, as the 'name'-property contains the actual name of the contact person.
 	//
 	// Example: 123
-	Id *float32 `json:"id,omitempty"`
+	Id *float64 `json:"id,omitempty"`
 
 	// Name The name of the person.
 	//
